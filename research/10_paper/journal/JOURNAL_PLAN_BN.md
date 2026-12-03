@@ -51,6 +51,14 @@ Claude, ২০২৬-১২-০৩। দুটি স্বাধীন review-
 4. **Open-weight LLM replication** (pre-registered, freeze করা) → `open_models/`
    - Qwen বা Llama দিয়ে faculty GPU PC-তে চলবে। চালানোর নিয়ম `FACULTY_PC_RUNBOOK_BN.md`-এ।
 
+5. **WP2 শেষ (E14, ২০২৬-১২-০৩)** → `08_experiments/E14_blindall/E14_RESULTS.md`
+   - E10, E12, E13-এর ১৩৭টি item-এ direction-blind, cue-free proposition দিয়ে নতুন blind coding।
+   - **H-E14-1 PASS:** P(SPEC | DELIBERATE) ৩৭/৪৮ বনাম P(SPEC | ACCIDENTAL) ৩/২৬, p = ৪.৪e-০৮, cluster-bootstrap RD [০.৩৭, ০.৮৭]।
+   - **H-E14-2 PASS:** banned-cue মাত্র ৩.৮%।
+   - সব sensitivity analysis PASS। নতুন kind আর পুরোনো GPT kind-এর κ ০.৮৫।
+   - Post-hoc negative control: যেখানে blind writer অন্য একটি divergence বর্ণনা করেছে, সেখানে কোনো association নেই (p = ০.৯০)।
+   - ফলে আপত্তি B-এর উত্তর এখন সব confirmatory নমুনায় আছে।
+
 ## ৪. কাজের পরিকল্পনা (work packages; মূল্য আর পরিশ্রম অনুযায়ী সাজানো)
 
 | WP | কাজ | কোন আপত্তির উত্তর | কে বা কী লাগবে | আনুমানিক সময় |
