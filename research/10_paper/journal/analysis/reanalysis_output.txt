@@ -1,0 +1,37 @@
+POST-HOC JOURNAL RE-ANALYSIS (not pre-registered). n = 223 items; 36 repos; 149 fix clusters
+
+== kinds: gpt_kind
+   X_E7: DELIB->SPEC 26/33  ACCID->SPEC 0/11  OR(Haldane) 81.3 [4.3, 1545.3]
+   W_T47: DELIB->SPEC 23/28  ACCID->SPEC 0/13  OR(Haldane) 115.4 [5.9, 2252.0]
+   V_E10: DELIB->SPEC 19/24  ACCID->SPEC 2/13  OR(Haldane) 16.3 [3.1, 86.0]
+   U_E12: DELIB->SPEC 17/17  ACCID->SPEC 3/19  OR(Haldane) 165.0 [7.9, 3444.6]
+   Q_E13: DELIB->SPEC 33/43  ACCID->SPEC 1/18  OR(Haldane) 37.2 [6.1, 226.5]
+   A. random-effects pooled OR 40.3 [14.9, 109.4]; tau^2 0.000; I^2 0%; Q 2.67 (df 4)
+   B. Mantel-Haenszel pooled OR 83.4
+   pooled table: 118/145 vs 6/74; risk difference 0.733
+   C. repo-cluster bootstrap (within sample): RD 95% [0.618, 0.833]; OR(Haldane) 95% [18.9, 204.8]
+
+== kinds: claude_kind
+   X_E7: DELIB->SPEC 26/33  ACCID->SPEC 0/11  OR(Haldane) 81.3 [4.3, 1545.3]
+   W_T47: DELIB->SPEC 23/26  ACCID->SPEC 0/15  OR(Haldane) 208.1 [10.0, 4316.0]
+   V_E10: DELIB->SPEC 18/22  ACCID->SPEC 1/13  OR(Haldane) 34.3 [4.7, 248.7]
+   U_E12: DELIB->SPEC 17/17  ACCID->SPEC 1/17  OR(Haldane) 385.0 [14.6, 10135.6]
+   Q_E13: DELIB->SPEC 34/40  ACCID->SPEC 0/18  OR(Haldane) 196.4 [10.5, 3683.0]
+   A. random-effects pooled OR 98.2 [29.4, 327.9]; tau^2 0.000; I^2 0%; Q 2.22 (df 4)
+   B. Mantel-Haenszel pooled OR 346.8
+   pooled table: 118/138 vs 2/74; risk difference 0.828
+   C. repo-cluster bootstrap (within sample): RD 95% [0.732, 0.906]; OR(Haldane) 95% [60.6, 1153.7]
+
+== D. BOTH sensitivity (GPT kinds)
+   BOTH items: 1 ([('X_E7', 'UNCLEAR')])
+   BOTH counted as SPEC: 118/145 vs 6/74
+   BOTH counted as IMPL: 118/145 vs 6/74
+
+== E. trivial textual baseline (proposition mentions server error / exception)
+   items with a mention: 19/223
+   gpt_kind x mention: ACCIDENTAL/no-err 71, ACCIDENTAL/err 3, DELIBERATE/no-err 130, DELIBERATE/err 15
+   on 219 kind-decided items: kind rule macro-F1 0.841 acc 0.849 | text baseline macro-F1 0.422 acc 0.557
+   kind association WITHOUT any error mention: 108/130 vs 6/71; OR(Haldane) 48.6 [19.3, 122.6]
+   claude_kind x mention: ACCIDENTAL/no-err 69, ACCIDENTAL/err 6, DELIBERATE/no-err 125, DELIBERATE/err 13
+   on 213 kind-decided items: kind rule macro-F1 0.891 acc 0.896 | text baseline macro-F1 0.423 acc 0.557
+   kind association WITHOUT any error mention: 108/125 vs 2/69; OR(Haldane) 167.4 [43.0, 652.0]
