@@ -1,0 +1,441 @@
+# Source path: documentation/src/main/resources/openapi/ditto-api-2.yml
+openapi: 3.0.0
+info:
+  title: Eclipse Ditto™ HTTP API
+  version: '2'
+  description: |-
+    JSON-based, REST-like API for Eclipse Ditto
+
+    The Eclipse Ditto HTTP API uses response status codes (see [RFC 7231](https://tools.ietf.org/html/rfc7231#section-6))
+    to indicate whether a specific request has been successfully completed, or not.
+
+    The information Ditto provides additionally to the status code (e.g. in API docs, or error codes like. "things:thing.tooLarge") might change without advance notice.
+    These are not be considered as official API, and must therefore not be applied in your applications or tests.
+servers:
+  - url: 'https://ditto.eclipseprojects.io/'
+    description: online Ditto Sandbox
+  - url: /
+    description: local Ditto
+security:
+  - OpenIDConnect: []
+  - NginxBasic: []
+  - Bearer: []
+"paths":
+  "/api/2/policies/{policyId}/entries/{label}":
+    put:
+      summary: Create or modify the entries of a specific Label of a specific policy
+      description: |-
+        Create or modify the policy entry identified by the
+        `policyId` path parameter and with the label identified by the `label`
+        path parameter.
+        * If you specify a new label, the respective policy entry will be created
+        * If you specify an existing label, the respective policy entry will be updated
+      tags:
+        - Policies
+      parameters:
+        - $ref: '#/components/parameters/PolicyIdPathParam'
+        - $ref: '#/components/parameters/LabelPathParam'
+        - $ref: '#/components/parameters/IfMatchHeaderParamHash'
+        - $ref: '#/components/parameters/IfNoneMatchHeaderParam'
+        - $ref: '#/components/parameters/IfEqualHeaderParam'
+        - $ref: '#/components/parameters/TimeoutParam'
+        - $ref: '#/components/parameters/ResponseRequiredParam'
+      responses:
+        '201':
+          description: The policy entry was successfully created.
+          headers:
+            ETag:
+              description: |-
+                The (current server-side) ETag for this (sub-)resource. For top-level resources it is in the format
+                "rev:[revision]", for sub-resources it has the format "hash:[calculated-hash]".
+              schema:
+                type: string
+            Location:
+              description: The location of the created policy entry
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PolicyEntry'
+        '204':
+          description: The policy entry was successfully updated.
+          headers:
+            ETag:
+              description: |-
+                The (current server-side) ETag for this (sub-)resource. For top-level resources it is in the format
+                "rev:[revision]", for sub-resources it has the format "hash:[calculated-hash]".
+              schema:
+                type: string
+        '400':
+          description: |-
+            The request could not be completed. Possible reasons:
+
+              * the `policyId` does not conform to the namespaced entity ID notation (see [Ditto documentation on namespaced entity IDs](https://www.eclipse.dev/ditto/basic-namespaces-and-names.html#namespaced-id))
+            * the JSON body of the policy entry to be created/modified is invalid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdvancedError'
+        '401':
+          description: The request could not be completed due to missing authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdvancedError'
+        '403':
+          description: |-
+            The request could not be completed. Possible reasons:
+              * the caller has insufficient permissions.
+                You need `WRITE` permission on the `policy:/entries/{label}` resource,
+                without any revoke in a deeper path of the policy resource.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdvancedError'
+        '404':
+          description: |-
+            The request could not be completed. The policy with the given ID was
+            not found in the context of the authenticated user.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdvancedError'
+        '412':
+          $ref: '#/components/responses/PreconditionFailed'
+        '413':
+          $ref: '#/components/responses/EntityTooLarge'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PolicyEntry'
+            example:
+              subjects:
+                '{{ request:subjectId }}':
+                  type: the creator
+              resources:
+                'policy:/':
+                  grant:
+                    - READ
+                    - WRITE
+                  revoke: []
+                'thing:/':
+                  grant:
+                    - READ
+                    - WRITE
+                  revoke: []
+                'message:/':
+                  grant:
+                    - READ
+                    - WRITE
+                  revoke: []
+        description: |-
+          JSON representation of the policy entry.
+          Use the placeholder `{{ request:subjectId }}` in order to let the
+          backend insert the authenticated subjectId of the HTTP request.
+          ### Example
+          Given your policy "com.acme.coffeemaker:policy-01" only has the
+          DEFAULT entry, and you want to add a "Consumer" section which additionally allows USER-01
+          (managed within a Nginx reverse proxy) to
+          *read* the thing and to trigger a "makeCoffee" operation (i.e. POST such a message - see
+          POST /things/{thingId}/inbox/messages/{messageSubject}).
+          Set the label value to **Consumer** and the following request body:
+          ```
+          {
+            "subjects": {
+              "nginx:USER-01": {
+                "type": "pre authenticated user from nginx"
+              }
+            },
+            "resources": {
+              "thing:/": {
+                "grant": [
+                  "READ"
+                ],
+                "revoke": []
+              },
+              "message:/": {
+                "grant": [
+                  "WRITE"
+                ],
+                "revoke": []
+              }
+            }
+          }
+          ```
+        required: true
+"components":
+  "responses":
+    EntityTooLarge:
+      description: The created or modified entity is larger than the accepted limit of 100 kB.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/AdvancedError'
+    PreconditionFailed:
+      description: |-
+        A precondition for reading or writing the (sub-)resource failed. This will happen for write requests, if you
+        specified an If-Match or If-None-Match header, which fails the precondition check against the current ETag of
+        the (sub-)resource. For read requests, this error may only happen for a failing If-Match header. In case of a
+        failing If-None-Match header for a read request, status 304 will be returned instead.
+      headers:
+        ETag:
+          description: |-
+            The (current server-side) ETag for this (sub-)resource. For top-level resources it is in the format
+            "rev:[revision]", for sub-resources it has the format "hash:[calculated-hash]".
+          schema:
+            type: string
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/AdvancedError'
+  "parameters":
+    IfMatchHeaderParamHash:
+      name: If-Match
+      in: header
+      description: |-
+        The `If-Match` header which has to conform to RFC-7232 (Conditional Requests). Common usages are:
+          * optimistic locking by specifying the `ETag` from a previous HTTP response, e.g. `If-Match: "hash:a75ece4e"`
+          * retrieving or modifying a resource only if it already exists, e.g. `If-Match: *`
+      required: false
+      schema:
+        type: string
+    IfNoneMatchHeaderParam:
+      name: If-None-Match
+      in: header
+      description: 'The `If-None-Match` header, which has to conform to RFC-7232 (Conditional Requests). A common usage scenario is to modify a resource only if it does not yet exist, thus to create it, by specifying `If-None-Match: *`.'
+      required: false
+      schema:
+        type: string
+    IfEqualHeaderParam:
+      name: if-equal
+      in: header
+      description: 'The `if-equal` header can take the values ''update'' (which is the default if omitted), ''skip'' or ''skip-minimizing-merge''. If ''update'' is defined, the entity will always be updated, even if it is equal before the update. If ''skip'' is defined, the entity not be updated if it is equal before the update.  In this case a ''Precondition Failed'' 412 status is returned. If ''skip-minimizing-merge'' is defined, the entity will not be updated if it is equal before the update.   In this case a ''Precondition Failed'' 412 status is returned. Additionally, merge/patch commands will be minimized to only the fields which actually changed, compared to the current state of the entity.'
+      required: false
+      schema:
+        type: string
+        enum:
+          - update
+          - skip
+          - skip-minimizing-merge
+    LabelPathParam:
+      name: label
+      in: path
+      description: The label of a policy entry
+      required: true
+      schema:
+        type: string
+    PolicyIdPathParam:
+      name: policyId
+      in: path
+      description: |-
+        The ID of the policy needs to follow the namespaced entity ID notation (see [Ditto documentation on namespaced entity IDs](https://www.eclipse.dev/ditto/basic-namespaces-and-names.html#namespaced-id)).
+
+        The namespace needs to:
+        * conform to the reverse domain name notation
+      required: true
+      schema:
+        type: string
+    ResponseRequiredParam:
+      name: response-required
+      in: query
+      description: |-
+        Defines whether a response is required to the API call or not - if set to `false` the response will directly
+        sent back with a status code of `202` (Accepted).
+
+        The default (if ommited) response is `true`.
+      required: false
+      schema:
+        type: boolean
+    TimeoutParam:
+      name: timeout
+      in: query
+      description: |-
+        Defines how long the backend should wait for completion of the request, e.g. applied when waiting for requested
+        acknowledgements via the `requested-acks` param. Can be specified without unit (then seconds are assumed) or
+        together with `s`, `ms` or `m` unit. Example: `42s`, `1m`.
+
+        The default (if omitted) and maximum timeout is `60s`. A value of `0` applies fire and forget semantics for
+        the command resulting in setting `response-required=false`.
+      required: false
+      schema:
+        type: string
+  "schemas":
+    AdvancedError:
+      properties:
+        status:
+          type: integer
+          description: The HTTP status of the error
+        error:
+          type: string
+          description: The error code of the occurred exception
+        message:
+          type: string
+          description: The message of the error - what went wrong
+        description:
+          type: string
+          description: A description how to fix the error or more details
+        href:
+          type: string
+          description: A link to further information about the error and how to fix it
+      required:
+        - status
+        - error
+        - message
+    Importable:
+      type: string
+      description: |-
+        Controls the import behavior of this policy entry i.e. whether this policy entry is implicitly, 
+        explicitly or never imported when referenced from another policy.
+        * `implicit` (default): the policy entry is imported without being listed in the importing policy individually
+        * `explicit`: the policy entry is only imported if it is listed in the importing policy
+        * `never`: the policy entry is not imported, regardless of being listed in the importing policy
+        If the field is not specified, default value is `implicit`.
+      enum:
+        - implicit
+        - explicit
+        - never
+      default: implicit
+      example: explicit
+    PolicyEntry:
+      type: object
+      description: Single policy entry containing Subjects and Resources.
+      properties:
+        subjects:
+          $ref: '#/components/schemas/Subjects'
+        resources:
+          $ref: '#/components/schemas/Resources'
+        importable:
+          $ref: '#/components/schemas/Importable'
+        allowedImportAdditions:
+          type: array
+          description: |-
+            Defines which types of additions are allowed when this entry is imported by other policies
+            via `entriesAdditions`. If omitted or empty, no additions are allowed. This default ensures
+            that existing policies cannot be extended with additional subjects or resources unless the
+            policy author explicitly opts in.
+            * `subjects` — allows importing policies to add additional subjects to this entry
+            * `resources` — allows importing policies to add additional resources to this entry
+          items:
+            type: string
+            enum:
+              - subjects
+              - resources
+          example:
+            - subjects
+      required:
+        - subjects
+        - resources
+    Subjects:
+      type: object
+      description: A SubjectEntry defines who is addressed.
+      properties:
+        'nginx:subjectId1':
+          $ref: '#/components/schemas/SubjectEntry'
+        'nginx:subjectIdN':
+          $ref: '#/components/schemas/SubjectEntry'
+    SubjectEntry:
+      type: object
+      description: Single (Authorization) Subject entry holding its type.
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          description: 'The type is offered only for documentation purposes. You are not restricted to any specific types, but we recommend to use it to specify the kind of the subject as shown in our examples.'
+        expiry:
+          type: string
+          description: The optional expiry timestamp (formatted in ISO-8601) indicates how long this subject should be considered active before it is automatically deleted from the Policy.
+          format: date-time
+        announcement:
+          $ref: '#/components/schemas/SubjectAnnouncement'
+      example:
+        type: 'This is some description for this subject, adjust as needed.'
+        expiry: '<redacted>'
+        announcement:
+          beforeExpiry: 5m
+          whenDeleted: true
+    Resources:
+      type: object
+      description: |-
+        (Authorization) Resources containing one ResourceEntry for each
+        `type:path` key, `type` being one of the following `thing`, `policy`, `message`.
+      additionalProperties:
+        $ref: '#/components/schemas/ResourceEntry'
+      example:
+        'thing:/':
+          grant:
+            - READ
+            - WRITE
+          revoke: null
+        'thing:/attributes/some/path':
+          grant: null
+          revoke:
+            - READ
+        'policy:/':
+          grant:
+            - READ
+            - WRITE
+          revoke: null
+        'message:/':
+          grant:
+            - READ
+            - WRITE
+          revoke: null
+    ResourceEntry:
+      type: object
+      description: |-
+        Single (Authorization) Resource entry defining permissions per effect.
+        Allowed effects are `grant` and `revoke`.
+      properties:
+        grant:
+          type: array
+          items:
+            $ref: '#/components/schemas/Permission'
+        revoke:
+          type: array
+          items:
+            $ref: '#/components/schemas/Permission'
+    Permission:
+      type: string
+      description: A Permission allows a certain action on an entity
+      enum:
+        - READ
+        - WRITE
+    SubjectAnnouncement:
+      type: object
+      description: Settings for announcements to be made about the subject.
+      properties:
+        beforeExpiry:
+          type: string
+          description: |-
+            The duration before expiry when an announcement should be made.
+            Must be a positive integer followed by one of `h` (hour), `m` (minute) or `s` (second).
+        whenDeleted:
+          type: boolean
+          description: Whether an announcement should be made when this subject is deleted.
+        requestedAcks:
+          type: object
+          description: Settings to enable at-least-once delivery for policy announcements.
+          properties:
+            labels:
+              type: array
+              description: Acknowledgement labels to request when an announcement is published.
+              items:
+                type: string
+            timeout:
+              type: string
+              description: How long to wait for requested announcements before retrying publication of an announcement.
+          example:
+            labels:
+              - 'my-connection-id:my-issued-acknowledgement'
+            timeout: 5s
+        randomizationInterval:
+          type: string
+          default: 5m
+          description: 'Interval in which the announcement can be sent earlier than the configured `beforeExpiry`. The actual point in time when the announcement will be sent is `beforeExpire` plus a randomly chosen time within the `randomizationInterval`. E.g assuming `beforeExpiry` is set to 5m and `randomizationInterval` is set to 1m, the announcements will be sent between 5 and 6 minutes before the subject expires. If omitted, the default value will be applied. If set to minimum, no randomization will be applied.'
+      example:
+        beforeExpiry: 5m
+        whenDeleted: true
+        randomizationInterval: 5m

@@ -1,0 +1,359 @@
+# Source path: documentation/src/main/resources/openapi/ditto-api-2.yml
+openapi: 3.0.0
+info:
+  title: Eclipse Ditto™ HTTP API
+  version: '2'
+  description: |-
+    JSON-based, REST-like API for Eclipse Ditto
+
+    The Eclipse Ditto HTTP API uses response status codes (see [RFC 7231](https://tools.ietf.org/html/rfc7231#section-6))
+    to indicate whether a specific request has been successfully completed, or not.
+
+    The information Ditto provides additionally to the status code (e.g. in API docs, or error codes like. "things:thing.tooLarge") might change without advance notice.
+    These are not be considered as official API, and must therefore not be applied in your applications or tests.
+servers:
+  - url: 'https://ditto.eclipseprojects.io/api/2'
+    description: online Ditto Sandbox
+  - url: /api/2
+    description: local Ditto
+security:
+  - Google:
+      - openid
+  - NginxBasic: []
+  - Bearer: []
+"paths":
+  "/things/{thingId}/features":
+    patch:
+      summary: Patch all features of a specific thing
+      description: |-
+        Patch all features of a thing identified by the `thingId` path parameter.
+
+        The existing features will be merged with the JSON content set in the request body.
+
+        Notice that the `null` value has a special meaning and can be used to delete specific features from the thing.
+        For further documentation see [RFC 7396](https://tools.ietf.org/html/rfc7396).
+
+        **Note**: In contrast to the "PUT thing/{thingId}/features" request, a partial update is supported here
+        and request body is merged with the existing features.
+
+        ### Example
+
+        The following example will add/update the properties `brewed-coffees`, `tempToHold` and `failState`.
+        The configuration property `smartMode` will be deleted from the thing.
+
+
+        ```
+        {
+          "coffee-brewer": {
+            "properties": {
+              "brewed-coffees": 10
+            }
+          },
+          "water-tank": {
+            "properties": {
+              "configuration": {
+                "smartMode": null,
+                "tempToHold": 50,
+              },
+              "status": {
+                "failState": true
+              }
+            }
+          }
+        }
+        ```
+      tags:
+        - Features
+      parameters:
+        - $ref: '#/components/parameters/ThingIdPathParam'
+        - $ref: '#/components/parameters/FeatureIdPathPathParam'
+        - $ref: '#/components/parameters/IfMatchHeaderParamHash'
+        - $ref: '#/components/parameters/IfNoneMatchHeaderParam'
+        - $ref: '#/components/parameters/RequestedAcksParam'
+        - $ref: '#/components/parameters/TimeoutParam'
+        - $ref: '#/components/parameters/ResponseRequiredParam'
+        - $ref: '#/components/parameters/ConditionParam'
+        - $ref: '#/components/parameters/ChannelParam'
+      responses:
+        '204':
+          description: The features were successfully patched.
+          headers:
+            ETag:
+              description: |-
+                The (current server-side) ETag for this (sub-)resource. For top-level resources it is in the format
+                "rev:[revision]", for sub-resources it has the format "hash:[calculated-hash]".
+              schema:
+                type: string
+        '400':
+          description: |-
+            The request could not be completed. Possible reasons:
+              * the `thingId` does not conform to the namespaced entity ID notation (see [Ditto documentation on namespaced entity IDs](https://www.eclipse.org/ditto/basic-namespaces-and-names.html#namespaced-id)).
+              * the JSON body of the feature to be created/modified is invalid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdvancedError'
+        '401':
+          description: The request could not be completed due to missing authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdvancedError'
+        '403':
+          description: |-
+            The request could not be completed. Possible reasons:
+              * the caller has insufficient permissions.
+                For modifying all features of an existing thing, `WRITE` permission is required.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdvancedError'
+        '404':
+          description: The request could not be completed. The thing with the given ID was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdvancedError'
+        '412':
+          $ref: '#/components/responses/PreconditionFailed'
+        '413':
+          $ref: '#/components/responses/EntityTooLarge'
+        '424':
+          $ref: '#/components/responses/DependencyFailed'
+      requestBody:
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: '#/components/schemas/Features'
+            example:
+              coffee-brewer:
+                properties:
+                  brewed-coffees: 10
+              water-tank:
+                properties:
+                  configuration:
+                    smartMode: null
+                    tempToHold: 50
+                  status:
+                    failState: true
+        description: |-
+          JSON object of all features to be patched. Consider that the value has to be a [JSON merge patch](https://tools.ietf.org/html/rfc7396).
+
+          Examples:
+          * a nested object with multiple features as shown in the example value field
+
+          * **Note**: To delete certain entries of a feature the `null` value can be used.
+            For further documentation see [RFC 7396](https://tools.ietf.org/html/rfc7396).
+        required: true
+"components":
+  "responses":
+    EntityTooLarge:
+      description: The created or modified entity is larger than the accepted limit of 100 kB.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/AdvancedError'
+    PreconditionFailed:
+      description: |-
+        A precondition for reading or writing the (sub-)resource failed. This will happen for write requests, if you
+        specified an If-Match or If-None-Match header, which fails the precondition check against the current ETag of
+        the (sub-)resource. For read requests, this error may only happen for a failing If-Match header. In case of a
+        failing If-None-Match header for a read request, status 304 will be returned instead.
+      headers:
+        ETag:
+          description: |-
+            The (current server-side) ETag for this (sub-)resource. For top-level resources it is in the format
+            "rev:[revision]", for sub-resources it has the format "hash:[calculated-hash]".
+          schema:
+            type: string
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/AdvancedError'
+    DependencyFailed:
+      description: |-
+        One or more acknowledgement requests in the parameter `requested-acks`
+        were not fulfilled.
+      content:
+        application/json:
+          schema:
+            properties:
+              acknowledgementLabel1:
+                properties:
+                  status:
+                    type: integer
+                    description: The HTTP status of the acknowledgement
+                  payload:
+                    oneOf:
+                      - type: object
+                      - type: string
+                      - type: number
+                      - type: array
+                      - type: boolean
+                    description: The payload of the acknowledgement
+                required:
+                  - status
+                example:
+                  status: 200
+                  payload: OK
+            example:
+              acknowledgementLabel1:
+                status: 200
+                payload: OK
+              acknnowledgementLabelN:
+                status: 403
+                payload: Forbidden
+  "parameters":
+    ChannelParam:
+      name: channel
+      in: query
+      description: |-
+        Defines to which channel to route the command: `twin` (digital twin) or `live` (the device).
+        * If setting the channel parameter is omitted, the `twin` channel is set by default and the command is routed to the persisted representation of a thing in Eclipse Ditto.
+        * When using the `live` channel, the command/message is sent towards the device.
+      required: false
+      schema:
+        type: string
+        enum:
+          - twin
+          - live
+    ConditionParam:
+      name: condition
+      in: query
+      description: |-
+        Defines that the request should only be processed if the given condition is met. The condition can be specified using RQL syntax. 
+        #### Examples
+        E.g. if the temperature is not 23.9 update it to 23.9:
+        * ```PUT /api/2/things/{thingId}/features/temperature/properties/value?condition=ne(features/temperature/properties/value,23.9)```
+
+           `body: 23.9`
+
+        Further example conditions:
+        * ```?condition=eq(features/temperature/properties/unit,"Celsius")```
+        * ```?condition=ge(features/temperature/properties/lastModified,"<redacted>")```
+        * ```?condition=gt(_modified,"<redacted>")```
+        * ```?condition=exists(features/temperature/properties/value)```
+        * ```?condition=and(gt(features/temperature/properties/value,18.5),lt(features/temperature/properties/value,25.2))```
+        * ```?condition=or(gt(features/temperature/properties/value,18.5),not(exists(features/temperature/properties/value))```
+      required: false
+      schema:
+        type: string
+    FeatureIdPathPathParam:
+      name: featureId
+      in: path
+      description: The ID of the feature - has to conform to RFC-3986 (URI)
+      required: true
+      schema:
+        type: string
+    IfMatchHeaderParamHash:
+      name: If-Match
+      in: header
+      description: |-
+        The `If-Match` header which has to conform to RFC-7232 (Conditional Requests). Common usages are:
+          * optimistic locking by specifying the `ETag` from a previous HTTP response, e.g. `If-Match: "hash:a75ece4e"`
+          * retrieving or modifying a resource only if it already exists, e.g. `If-Match: *`
+      required: false
+      schema:
+        type: string
+    IfNoneMatchHeaderParam:
+      name: If-None-Match
+      in: header
+      description: 'The `If-None-Match` header, which has to conform to RFC-7232 (Conditional Requests). A common usage scenario is to modify a resource only if it does not yet exist, thus to create it, by specifying `If-None-Match: *`.'
+      required: false
+      schema:
+        type: string
+    RequestedAcksParam:
+      name: requested-acks
+      in: query
+      description: |-
+        Contains the "requested acknowledgements" for this modifying request as comma separated list. The HTTP call will
+        block until all requested acknowledgements were aggregated or will time out based on the specified `timeout`
+        parameter.
+
+        The default (if omitted) requested acks is `requested-acks=twin-persisted` which will block the
+        HTTP call until the change was persited to the twin.
+      required: false
+      schema:
+        type: string
+    ResponseRequiredParam:
+      name: response-required
+      in: query
+      description: |-
+        Defines whether a response is required to the API call or not - if set to `false` the response will directly
+        sent back with a status code of `202` (Accepted).
+
+        The default (if ommited) response is `true`.
+      required: false
+      schema:
+        type: boolean
+    ThingIdPathParam:
+      name: thingId
+      in: path
+      description: 'The ID of a thing needs to follow the namespaced entity ID notation (see [Ditto documentation on namespaced entity IDs](https://www.eclipse.org/ditto/basic-namespaces-and-names.html#namespaced-id)).'
+      required: true
+      schema:
+        type: string
+    TimeoutParam:
+      name: timeout
+      in: query
+      description: |-
+        Defines how long the backend should wait for completion of the request, e.g. applied when waiting for requested
+        acknowledgements via the `requested-acks` param. Can be specified without unit (then seconds are assumed) or
+        together with `s`, `ms` or `m` unit. Example: `42s`, `1m`.
+
+        The default (if omitted) and maximum timeout is `60s`. A value of `0` applies fire and forget semantics for
+        the command resulting in setting `response-required=false`.
+      required: false
+      schema:
+        type: string
+  "schemas":
+    AdvancedError:
+      properties:
+        status:
+          type: integer
+          description: The HTTP status of the error
+        error:
+          type: string
+          description: The error code of the occurred exception
+        message:
+          type: string
+          description: The message of the error - what went wrong
+        description:
+          type: string
+          description: A description how to fix the error or more details
+        href:
+          type: string
+          description: A link to further information about the error and how to fix it
+      required:
+        - status
+        - error
+        - message
+    FeatureDefinition:
+      type: array
+      description: The definitions of a feature.
+      items:
+        type: string
+        description: 'A single fully qualified identifier of a feature definition in the form ''<namespace>:<name>:<version>'' or a valid HTTP(s) URL'
+        pattern: '([_a-zA-Z0-9\-.]+):([_a-zA-Z0-9\-.]+):([_a-zA-Z0-9\-.]+)'
+    FeatureProperties:
+      type: object
+      description: An arbitrary JSON object describing the properties of a feature.
+    FeatureDesiredProperties:
+      type: object
+      description: An arbitrary JSON object describing the desired properties of a feature.
+    Feature:
+      type: object
+      properties:
+        definition:
+          $ref: '#/components/schemas/FeatureDefinition'
+        properties:
+          $ref: '#/components/schemas/FeatureProperties'
+        desiredProperties:
+          $ref: '#/components/schemas/FeatureDesiredProperties'
+    Features:
+      type: object
+      description: |-
+        List of features where the key represents the `featureId` of each feature.
+        The `featureId` key must be unique in the list.
+      additionalProperties:
+        $ref: '#/components/schemas/Feature'

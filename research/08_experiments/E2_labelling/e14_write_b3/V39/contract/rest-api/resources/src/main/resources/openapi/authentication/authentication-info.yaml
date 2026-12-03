@@ -1,0 +1,34 @@
+openapi: 3.0.3
+
+info:
+  title: Eclipse Kapua REST API - Authentication
+  version: '1.0'
+  contact:
+    name: "<redacted>"
+    url: "<redacted>"
+    email: "<redacted>"
+  license:
+    name: Eclipse Public License 2.0
+    url: https://www.eclipse.org/legal/epl-2.0
+
+paths:
+  /authentication/info:
+    get:
+      description: Returns all the Authentication and Authorization informations about the current session
+      tags:
+        - Authentication
+      summary: Login Info
+      operationId: authenticationLoginInfo
+      responses:
+        200:
+          description: An object conatining all the Authentication and Authorization informations about the current session
+          content:
+            application/json:
+              schema:
+                $ref: './authentication.yaml#/components/schemas/loginInfo'
+        400:
+          $ref: '../openapi.yaml#/components/responses/illegalArgument'
+        401:
+          $ref: '../openapi.yaml#/components/responses/unauthenticated'
+        500:
+          $ref: '../openapi.yaml#/components/responses/kapuaError'

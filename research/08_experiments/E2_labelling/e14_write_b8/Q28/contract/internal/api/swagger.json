@@ -1,0 +1,82 @@
+{
+  "definitions": {
+    "i18n.Response": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "details": {
+          "type": "string"
+        },
+        "error": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "demo.photoprism.app",
+  "info": {
+    "contact": {},
+    "description": "API request bodies and responses are usually JSON-encoded, except for binary data and some of the OAuth2 endpoints. Note that the `Content-Type` header must be set to `application/json` for this, as the request may otherwise fail with error 400.\nWhen clients have a valid access token, e.g. obtained through the `POST /api/v1/session` or `POST /api/v1/oauth/token` endpoint, they can use a standard <redacted> header to authenticate their requests. Submitting the access token with a custom `X-Auth-Token` header is supported as well.",
+    "title": "PhotoPrism API",
+    "version": "v1"
+  },
+  "paths": {
+    "/api/v1/videos/{hash}/{token}/{format}": {
+      "get": {
+        "description": "For more information see:\n- https://docs.photoprism.app/developer-guide/api/thumbnails/#video-endpoint-uri",
+        "operationId": "GetVideo",
+        "parameters": [
+          {
+            "description": "SHA1 video file hash",
+            "in": "path",
+            "name": "thumb",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "user-specific security token provided with session",
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "video format, e.g. mp4",
+            "in": "path",
+            "name": "format",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "video/mp4"
+        ],
+        "responses": {
+          "403": {
+            "description": "Forbidden",
+            "schema": {
+              "$ref": "#/definitions/i18n.Response"
+            }
+          }
+        },
+        "summary": "returns a video, optionally limited to a byte range for streaming",
+        "tags": [
+          "Files",
+          "Videos"
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ],
+  "swagger": "2.0",
+  "x-source-path": "internal/api/swagger.json"
+}

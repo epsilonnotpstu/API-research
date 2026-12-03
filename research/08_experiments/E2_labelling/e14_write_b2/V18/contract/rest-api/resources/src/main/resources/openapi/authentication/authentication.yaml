@@ -1,0 +1,135 @@
+openapi: 3.0.2
+
+info:
+  title: Eclipse Kapua REST API - Authentication
+  version: '1.0'
+  contact:
+    name: "<redacted>"
+    url: "<redacted>"
+    email: "<redacted>"
+  license:
+    name: Eclipse Public License 2.0
+    url: https://www.eclipse.org/legal/epl-2.0
+
+paths: { }
+
+components:
+  schemas:
+    accessToken:
+      allOf:
+        - $ref: '../openapi.yaml#/components/schemas/kapuaUpdatableEntity'
+        - type: object
+          properties:
+            userId:
+              $ref: '../openapi.yaml#/components/schemas/kapuaId'
+            tokenId:
+              $ref: '#/components/schemas/jwt'
+            expiresOn:
+              type: string
+              format: 'date-time'
+            invalidatedOn:
+              type: string
+              format: 'date-time'
+            refreshToken:
+              type: string
+              format: uuid
+            refreshExpiresOn:
+              type: string
+              format: 'date-time'
+            trustKey:
+              type: string
+              description: A long-lived key to be used within an authentication with MFA from a trusted machine
+              pattern: '^[A-Za-z0-9-_=]+\.[A-Za-z0-9-_=]+\.?[A-Za-z0-9-_.+/=]*$'
+    loginInfo:
+      type: object
+      properties:
+        accessPermission:
+          type: array
+          items:
+            $ref: '../accessInfo/accessInfo.yaml#/components/schemas/accessPermission'
+        accessToken:
+          $ref: '#/components/schemas/accessToken'
+        rolePermissions:
+          type: array
+          items:
+            $ref: '../role/role.yaml#/components/schemas/rolePermission'
+      example:
+        type: loginInfo
+        accessPermission:
+          - id: Jfzafs5eUuw
+            scopeId: AQ
+            createdOn: '<redacted>'
+            createdBy: AQ
+            accessInfoId: IKfvOdNER6M
+            permission:
+              domain: datastore
+              action: read
+              targetScopeId: AQ
+              forwardable: false
+        accessToken:
+          id: RSP1npB7wZ4
+          scopeId: AQ
+          createdOn: '<redacted>'
+          createdBy: UlM9TGpJJ-g
+          modifiedOn: '<redacted>'
+          modifiedBy: UlM9TGpJJ-g
+          optlock: 1
+          tokenId: <redacted>
+          userId: UlM9TGpJJ-g
+          expiresOn: '<redacted>'
+          refreshToken: <redacted>
+          refreshExpiresOn: '<redacted>'
+        rolePermission:
+          - id: a716DxmV9TI
+            scopeId: AQ
+            createdOn: '<redacted>'
+            createdBy: AQ
+            roleId: OgkB8tR0kF4
+            permission:
+              domain: device
+              action: read
+              targetScopeId: AQ
+              forwardable: false
+          - id: O0X0yIQo6NU
+            scopeId: AQ
+            createdOn: '<redacted>'
+            createdBy: AQ
+            roleId: EUkieLf-Y8M
+            permission:
+              domain: user
+              targetScopeId: AQ
+              forwardable: false
+    usernamePasswordCredentials:
+      allOf:
+      - type: object
+        properties:
+          user:
+            $ref: '#/components/schemas/username'
+          password:
+            $ref: '#/components/schemas/password'
+          authenticationCode:
+            $ref: '#/components/schemas/authenticationCode'
+          trustKey:
+            $ref: '#/components/schemas/trustKey'
+          trustMe:
+            type: boolean
+            description: Whether to generate a TrustKey or not.
+    username:
+      type: string
+      description: the username of the user
+      pattern: '^[a-zA-Z0-9\_\-]{3,}$'
+    password:
+      type: string
+      description: the password of the user
+      pattern: '^.*(?=.{12,})(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!\"\#$%&''()*+,\-./:;<=>?@\[\]\\^_`{|}~]).*$'
+    authenticationCode:
+      type: string
+      description: The MFA authentication code
+      pattern: '^[A-Za-z0-9-_=]+\.[A-Za-z0-9-_=]+\.?[A-Za-z0-9-_.+/=]*$'
+    trustKey:
+      type: string
+      description: A long-lived key to be used within an authentication with MFA from a trusted machine
+      pattern: '^[A-Za-z0-9-_=]+\.[A-Za-z0-9-_=]+\.?[A-Za-z0-9-_.+/=]*$'
+    jwt:
+      type: string
+      pattern: '^[A-Za-z0-9-_=]+\.[A-Za-z0-9-_=]+\.?[A-Za-z0-9-_.+/=]*$'

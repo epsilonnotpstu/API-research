@@ -1,0 +1,652 @@
+# Source path: documentation/src/main/resources/openapi/ditto-api-2.yml
+openapi: 3.0.0
+info:
+  title: Eclipse Ditto™ HTTP API
+  version: '2'
+  description: |-
+    JSON-based, REST-like API for Eclipse Ditto
+
+    The Eclipse Ditto HTTP API uses response status codes (see [RFC 7231](https://tools.ietf.org/html/rfc7231#section-6))
+    to indicate whether a specific request has been successfully completed, or not.
+
+    The information Ditto provides additionally to the status code (e.g. in API docs, or error codes like. "things:thing.tooLarge") might change without advance notice.
+    These are not be considered as official API, and must therefore not be applied in your applications or tests.
+servers:
+  - url: 'https://ditto.eclipseprojects.io/api/2'
+    description: online Ditto Sandbox
+  - url: /api/2
+    description: local Ditto
+security:
+  - Google:
+      - openid
+  - NginxBasic: []
+  - Bearer: []
+"paths":
+  "/connections/{connectionId}":
+    get:
+      summary: Retrieve a specific Connection
+      description: Returns the connection identified by the `connectionId` path parameter.
+      security:
+        - DevOpsBasic: []
+      tags:
+        - Connections
+      parameters:
+        - $ref: '#/components/parameters/connectionIdPathParam'
+      responses:
+        '200':
+          description: The request successfully returned the connection.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Connection'
+        '400':
+          description: The request could not be completed. The `connectionId` must be an URI.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdvancedError'
+        '401':
+          description: The request could not be completed due to missing authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdvancedError'
+        '403':
+          description: The request could not be completed due to invalid authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdvancedError'
+        '404':
+          description: The request could not be completed. The connection with ID `connectionId` was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdvancedError'
+"components":
+  "parameters":
+    connectionIdPathParam:
+      name: connectionId
+      in: path
+      description: The ID of the connection
+      required: true
+      schema:
+        type: string
+  "schemas":
+    AdvancedError:
+      properties:
+        status:
+          type: integer
+          description: The HTTP status of the error
+        error:
+          type: string
+          description: The error code of the occurred exception
+        message:
+          type: string
+          description: The message of the error - what went wrong
+        description:
+          type: string
+          description: A description how to fix the error or more details
+        href:
+          type: string
+          description: A link to further information about the error and how to fix it
+      required:
+        - status
+        - error
+        - message
+    Connection:
+      allOf:
+        - type: object
+          properties:
+            id:
+              type: string
+              description: The generated unique identifier of the connection
+        - $ref: '#/components/schemas/NewConnection'
+    NewConnection:
+      type: object
+      required:
+        - connectionType
+        - connectionStatus
+        - uri
+        - sources
+        - targets
+      properties:
+        name:
+          type: string
+          description: The name of the connection
+        connectionType:
+          $ref: '#/components/schemas/ConnectionType'
+        connectionStatus:
+          $ref: '#/components/schemas/ConnectionStatus'
+        uri:
+          type: string
+          description: The URI of the connection
+        sources:
+          $ref: '#/components/schemas/Sources'
+        targets:
+          $ref: '#/components/schemas/Targets'
+        specificConfig:
+          type: object
+          description: Configuration which is only applicable for a specific connection type
+        clientCount:
+          type: number
+          description: How many clients on different cluster nodes should establish the connection
+        failoverEnabled:
+          type: boolean
+          description: Whether or not failover is enabled for this connection
+        validateCertificates:
+          type: boolean
+          description: Whether or not to validate server certificates on connection establishment
+        mappingDefinitions:
+          $ref: '#/components/schemas/PayloadMappingDefinitions'
+        mappingContext:
+          $ref: '#/components/schemas/MappingContext'
+        sshTunnel:
+          type: object
+          description: The configuration of a local SSH port forwarding used to tunnel the connection to the actual endpoint.
+          required:
+            - enabled
+            - uri
+            - credentials
+          properties:
+            enabled:
+              type: boolean
+              description: Whether the tunnel is enabled
+              example: true
+            uri:
+              type: string
+              description: 'The URI of the SSH host in the format `ssh://[host]:[port]`.'
+              example: 'ssh://some.host:2222'
+            credentials:
+              type: object
+              description: The credentials used to authenticate at the SSH host. Password and public key authentication are supported.
+              required:
+                - type
+                - username
+              properties:
+                type:
+                  type: string
+                  description: The type of credentials used to authenticate. Either `password` or `public-key`.
+                  enum:
+                    - password
+                    - public-key
+                  example: password
+                username:
+                  type: string
+                  description: The username used for the authentication.
+                  example: user42
+                password:
+                  type: string
+                  description: The password used for authentication when credentials type `password` is used.
+                  example: "<redacted>"
+                publicKey:
+                  type: string
+                  description: |-
+                    Public key in PEM base64-encoded format using X.509 syntax. This field is required for credentials type
+                    `public-key`.
+                  example: |
+                    -----BEGIN PUBLIC KEY-----
+                    ...
+                    -----END PUBLIC KEY-----
+                privateKey:
+                  type: string
+                  description: |-
+                    Private key in PEM base64-encoded format using PKCS #8 syntax. This field is required for credentials type
+                    `public-key`.
+                  example: "<redacted>"
+[REDACTED key material]
+[REDACTED key material]
+[REDACTED key material]
+            validateHost:
+              type: boolean
+              description: Whether the SSH host is validated using the provided fingerprints.
+              example: true
+            knownHosts:
+              type: array
+              description: |-
+                A list of accepted public key fingerprints. One of these fingerprints must match the fingerprint 
+                of the public key the SSH host provides.
+              example:
+                - 'MD5:e0:3a:34:1c:68:ed:c6:bc:7c:ca:a8:67:c7:45:2b:19'
+              items:
+                type: string
+                description: |-
+                  The fingerprint is in the format which the command line tool `ssh-keygen` produces,
+                  e.g. `MD5:e0:3a:34:1c:68:ed:c6:bc:7c:ca:a8:67:c7:45:2b:19`. The fingerprint is prefixed with the hash algorithm
+                  used to calculate the fingerprint. Supported algorithms are `MD5`, `SHA1`, `SHA224`, `SHA256`, `SHA384` and `SHA512`.
+        tags:
+          type: array
+          items:
+            type: string
+          description: The tags of the connection
+    Sources:
+      type: array
+      title: The subscription sources of this connection
+      description: The subscription sources of this connection
+      uniqueItems: true
+      items:
+        $ref: '#/components/schemas/Source'
+    Source:
+      type: object
+      title: Source
+      description: A subscription source subscribed by this connection
+      properties:
+        addresses:
+          type: array
+          uniqueItems: true
+          title: Array of source addresses
+          description: The source addresses this connection consumes messages from
+          items:
+            type: string
+            title: Source address
+            description: A source address to consume messages from
+        consumerCount:
+          type: integer
+          title: Consumer count
+          description: The number of consumers that should be attached to each source address
+          default: 1
+        qos:
+          type: integer
+          title: Quality of service level
+          description: Maximum Quality-of-Service level to request when subscribing for messages
+        authorizationContext:
+          type: array
+          title: The authorization context
+          description: The authorization context defines all authorization subjects associated for this source
+          uniqueItems: true
+          items:
+            type: string
+            title: Authorization Subject
+            description: |-
+              An authorization subject associated with this source.
+              You can either use a fixed subject or use a placeholder that resolves header values from incoming messages.
+              For example to use the `device_id` header in the subject, you can specify the placeholder
+              `{{ header:device_id }}` which is then replaced by Ditto when a message from this source is processed.
+              By using a placeholder you can access any header value: `{{ header:<any-header-name> }}`
+            example:
+              - 'ditto:myAuthorizationSubject'
+              - 'device:{{ header:device_id }}'
+        enforcement:
+          type: object
+          title: Enforcement configuration
+          description: Defines an enforcement for this source to make sure that a device can only access its associated Thing.
+          required:
+            - input
+            - filters
+          properties:
+            input:
+              type: string
+              title: Input value of enforcement
+              description: |-
+                The input value of the enforcement that should identify the origin of the message (e.g. a
+                device id). You can use placeholders within this field depending on the connection type. E.g. for AMQP
+                1.0 connections you can use `{{ header:[any-header-name] }}` to resolve the value from a message header.
+              example: '{{ header:device_id }}'
+            filters:
+              type: array
+              title: The enforcement filters
+              description: An array of filters. One of the defined filters must match the input value from the message otherwise the message is rejected.
+              uniqueItems: true
+              items:
+                type: string
+                title: Enforcement filter
+                description: |-
+                  A filter that must match the input value for a message to be accepted. You can use the placeholders
+                   `{{ thing:id }}`, `{{ thing:name }}` or `{{ thing:namespace }}` in a filter.
+                example:
+                  - '{{ thing:id }}'
+                  - '{{ thing:namespace }}/{{ thing:name }}'
+        acknowledgementRequests:
+          type: object
+          title: Acknowledgement requests configuration
+          description: Contains requests to acknowledgements which must be fulfilled before a message consumed from this source is technically settled/ACKed at the e.g. message broker.
+          additionalProperties: false
+          properties:
+            includes:
+              type: array
+              title: Included acknowledgement requests
+              description: Acknowledgement requests to be included for each message consumed by this source.
+              items:
+                title: String representation of a single acknowledgement request
+                type: string
+            filter:
+              type: string
+              title: Filter expression whether to include acknowledgements at all
+              description: 'Optional filter to be applied to the requested acknowledgements - takes an `fn:filter()` function expression'
+              example:
+                - 'fn:filter(header:qos,''ne'',0)'
+          required:
+            - includes
+        payloadMapping:
+          type: array
+          title: The payload mappings
+          description: A list of payload mappings that are applied to messages received via this source. If no payload mapping is specified the standard Ditto mapping is used as default.
+          items:
+            type: string
+            title: Payload Mapping
+            description: References a payload mapping definition by its ID (the key of the PayloadMappingDefinition)
+            example:
+              - Ditto
+              - status
+        headerMapping:
+          type: object
+          title: Header mapping configuration
+# <redacted>
+        replyTarget:
+          type: object
+          title: Reply target configuration
+          description: Configuration for sending responses of incoming commands.
+          additionalProperties: false
+          properties:
+            enabled:
+              type: boolean
+              title: Whether reply target is enabled
+              description: Whether reply target is enabled.
+            address:
+              type: string
+              title: Reply target address
+              description: |-
+                The target address where responses of incoming commands from the parent source are published to.
+                The following placeholders are allowed within the target address:
+
+                * Thing ID: `{{ thing:id }}`
+
+                * Thing Namespace: `{{ thing:namespace }}`
+
+                * Thing Name: `{{ thing:name }}` (the part of the ID without the namespace)
+
+                * Ditto protocol topic attribute: `{{ topic:[topic-placeholder-attr] }}`
+
+                * Ditto protocol header value: `{{ header:[any-header-name] }}`
+
+                If placeholder resolution fails for a response, then the response is dropped.
+              example:
+                - '{{ header:device_id }}'
+                - '{{ source:address }}'
+            headerMapping:
+              type: object
+              title: Header mapping configuration
+              description: External headers computed from headers and other properties of Ditto protocol messages.
+            expectedResponseTypes:
+              type: array
+              title: Expected response types
+              description: Contains a list of response types that should be published to the reply target.
+              uniqueItems: true
+              items:
+                type: string
+                title: Response types
+                enum:
+                  - response
+                  - error
+                  - nack
+          required:
+            - address
+    Targets:
+      type: array
+      title: The publish targets of this connection
+      description: The publish targets of this connection
+      uniqueItems: true
+      items:
+        $ref: '#/components/schemas/Target'
+    Target:
+      type: object
+      title: Target
+      description: A publish target served by this connection
+      properties:
+        address:
+          type: string
+          title: Target address
+          description: |-
+            The target address where events, commands and messages are published to.
+            The following placeholders are allowed within the target address:
+
+            * Thing ID: `{{ thing:id }}`
+
+            * Thing Namespace: `{{ thing:namespace }}`
+
+            * Thing Name: `{{ thing:name }}` (the part of the ID without the namespace)
+        topics:
+          type: array
+          title: Topics
+          description: The topics to which this target is registered for
+          uniqueItems: true
+          items:
+            type: string
+            enum:
+              - _/_/things/twin/events
+              - _/_/things/live/commands
+              - _/_/things/live/events
+              - _/_/things/live/messages
+              - _/_/policies/announcements
+              - _/_/connections/announcements
+            title: Subscribed topics
+            description: |-
+              Contains the type of messages that are delivered to this target. You can receive
+
+              * Thing events: `_/_/things/twin/events` (notification about twin change)
+
+              * Live events: `_/_/things/live/events`
+
+              * Live commands: `_/_/things/live/commands`
+
+              * Live messages: `_/_/things/live/messages`
+
+              * Policy announcements: `_/_/policies/announcements`
+
+              * Connection announcements: `_/_/connections/announcements`
+        qos:
+          type: integer
+          title: Quality of service level
+          description: Maximum Quality-of-Service level to request when subscribing for messages
+        authorizationContext:
+          type: array
+          title: The authorisation context
+          description: The authorization context defines all authorization subjects associated for this target
+          uniqueItems: true
+          items:
+            type: string
+            title: Authorization Subject
+            description: An authorization subject associated with this target
+            example:
+              - 'ditto:myAuthorizationSubject'
+        issuedAcknowledgementLabel:
+          type: string
+          title: Issued acknowledgement label for this target
+          description: The optional label of an acknowledgement which should automatically be issued by this target based on the technical settlement/ACK the connection channel provides.
+        payloadMapping:
+          type: array
+          title: The payload mappings
+          description: A list of payload mappings that are applied to messages sent via this target. If no payload mapping is specified the standard Ditto mapping is used as default.
+          items:
+            type: string
+            title: Payload Mapping
+            description: References a payload mapping definition by its ID (the key of the PayloadMappingDefinition)
+            example:
+              - javascript
+        headerMapping:
+          type: object
+          title: Header mapping configuration
+          description: External headers computed from headers and other properties of Ditto protocol messages.
+    ConnectionType:
+      type: string
+      description: The type of a connection
+      enum:
+        - amqp-091
+        - amqp-10
+        - http-push
+        - mqtt
+        - mqtt-5
+        - kafka
+    ConnectivityStatus:
+      type: string
+      description: The status of a connection or resource
+      enum:
+        - open
+        - closed
+        - failed
+        - misconfigured
+        - unknown
+    PayloadMappingDefinitions:
+      type: object
+      additionalProperties:
+        $ref: '#/components/schemas/PayloadMappingDefinition'
+      description: |-
+        List of mapping definitions where the key represents the ID of each mapping that can be used in sources and
+        targets to reference a mapping.
+    PayloadMappingDefinition:
+      type: object
+      description: A mapping definition consisting of the used mappingEngine and the options required by this engine.
+      required:
+        - mappingEngine
+        - options
+      properties:
+        mappingEngine:
+          type: string
+          description: |-
+            The mapping engine used to process incoming and outgoing messages. Available mapping engines are
+            `JavaScript`, `Normalized`, `ConnectionStatus`, `RawMessage`, `Ditto`, `ImplicitThingCreation`, and `UpdateTwinWithLiveResponse`.
+        options:
+          type: object
+          description: |-
+            Configuration options specific to the used mapping engine:
+
+            #### JavaScript
+              * `incomingScript` (`string`, required): The mapping script for incoming messages
+              * `outgoingScript` (`string`, required): The mapping script for outgoing messages
+              * `loadBytebufferJS` (`boolean`, optional): Whether or not ByteBufferJS library should be included
+                (default: `false`)
+              * `loadLongJS` (`boolean`, optional): Whether or not LongJS library should be included (default: `false`)
+
+            #### Normalized
+              * `fields` (`string`, optional): Comma separated list of fields included in the normalized message
+                (default: all fields included)
+
+            #### ConnectionStatus
+              * `thingId` (`string`, required): The ID of the thing
+              * `featureId` (`string`, optional): The ID of the modified feature (default: `ConnectionStatus`)
+
+            #### RawMessage
+              * `outgoingContentType` (`string`, optional): The fallback content type for outgoing messages.
+              * `incomingMessageHeaders` (`object`, optional): The fallback headers for incoming messages
+                containing the necessary information to map them to message commands and responses.
+                The relevant header keys are: `content-type`, `ditto-message-subject`, `ditto-message-direction`,
+                `ditto-message-thing-id`, `ditto-message-feature-id` and `status`. The header values may contain
+                placeholder expressions.
+
+            #### Ditto
+              * no options required
+
+            #### ImplicitThingCreation
+              * `thing` (`object`, required): The template of the thing to be implicitly created
+
+            #### UpdateTwinWithLiveResponse
+              * `dittoHeadersForMerge` (`object`, optional): The Ditto headers to use for constructing the "merge thing"
+                 command for updating the twin, may for example add a condition to apply in order to update the twin
+                 (default ditto headers: `response-required: false`, `if-match: "*"`).
+        incomingConditions:
+          type: object
+          description: |-
+            Optional conditions to be checked before applying the mapping engine to inbound messages.
+            Can use placeholders and functional expressions.
+        outgoingConditions:
+          type: object
+          description: |-
+            Optional conditions to be checked before applying the mapping engine to outbound messages.
+            Can use placeholders and functional expressions.
+    MappingContext:
+      type: object
+      deprecated: true
+      description: |-
+        MappingContext to apply in this connection containing JavaScript scripts mapping from external messages to
+        internal Ditto Protocol messages. Usage of MappingContext is deprecated, use PayloadMappingDefinitions instead.
+      required:
+        - incomingScript
+        - outgoingScript
+        - loadBytebufferJS
+        - loadLongJS
+      properties:
+        incomingScript:
+          type: string
+          description: The mapping script for incoming messages
+        outgoingScript:
+          type: string
+          description: The mapping script for outgoing messages
+        loadBytebufferJS:
+          type: boolean
+          description: Whether or not ByteBufferJS library should be included
+        loadLongJS:
+          type: boolean
+          description: Whether or not LongJS library should be included
+    ConnectionStatus:
+      type: object
+      description: Status of a connection and its resources
+      required:
+        - connectionId
+        - connectionStatus
+        - liveStatus
+        - connectedSince
+      properties:
+        connectionId:
+          type: string
+          description: The connection ID
+        connectionStatus:
+          allOf:
+            - $ref: '#/components/schemas/ConnectivityStatus'
+          description: The desired/target status of the connection
+        liveStatus:
+          allOf:
+            - $ref: '#/components/schemas/ConnectivityStatus'
+          description: The current/actual status of the connection
+        connectedSince:
+          type: string
+          description: The timestamp since when the connection is connected
+          example: '<redacted>'
+        clientStatus:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResourceStatus'
+          description: The client states of the of the connection
+        sourceStatus:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResourceStatus'
+          description: The states of the sources the of the connection
+        targetStatus:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResourceStatus'
+          description: The states of the targets the of the connection
+        sshTunnelStatus:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResourceStatus'
+          description: The states of the ssh tunnel the of the connection
+    ResourceStatus:
+      type: object
+      description: The status of a single resource (e.g. a client or a source/target resource)
+      required:
+        - type
+        - client
+        - status
+      properties:
+        type:
+          type: string
+          description: The type of the resource
+          enum:
+            - client
+            - source
+            - target
+        client:
+          type: string
+          description: A client identifier where the resource is held (e.g. a cluster instance ID)
+        address:
+          type: string
+          description: The address information of the resource (optional)
+        status:
+          $ref: '#/components/schemas/ConnectivityStatus'
+        statusDetails:
+          type: string
+          description: Details to the status of the resource
+        inStateSince:
+          type: string
+          description: Date since when the resource is in the present state
