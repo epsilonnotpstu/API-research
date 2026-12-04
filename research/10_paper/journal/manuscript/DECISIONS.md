@@ -157,3 +157,66 @@ Every major and minor point, with its handling. "Not done" and "disputed" give t
 2. m3: the HV placeholder stays in the abstract until HV is complete.
 
 Everything else is done, partly done for a stated reason, or left as a placeholder for an owner decision.
+
+
+## Revision 3 (REFCHECK_P09; HV amendment 1; 2026-12-05)
+
+**Status of the edit.** Revision 3 was prepared in two sessions. The first stopped at a usage limit before anything was written to `R1_emse.md`: all edits up to then were in a scratch copy. They were checked and applied together in the second session. The manuscript was never left half-edited.
+
+- **D33 Citation fixes.** Every OVERSTATED or WRONG row of REFCHECK_P09 (rows 2, 3, 8, 11, 12, 17, 19, 25, 28, 34, 37, 48) uses the suggested wording or a close variant faithful to the source. The minor OK precisions for rows 9, 32 and 35 are also applied. See the table below.
+- **D34 Related work added.** Only REFCHECK-verified entries are used, and only where they serve the argument:
+  - RBCTest strengthens the §3.4 gap claim: it detects mismatches but attributes none to a side.
+  - LogiAgent is cited with RESTifAI.
+  - LlamaRestTest and AutoRestTest are the LLM-based testers in §3.1.
+  - LRASGen covers LLM specification generation in §3.2.
+  - C4RLLaMA (Rong2025) is the comment–code rectifier in §3.3; it implicitly chooses a side.
+  - Bavaresco2025 covers task-dependent LLM–human agreement in §3.5 and supports the human validation.
+  - Not added, for length: RESTSpecIT, DocPrism, OOPS, Colavito2024, Wang2024. They would repeat points already made.
+- **D35 Tan2012 as a data point.** The corrected sentence keeps @tComment's 1-in-code / 4-in-comment split of five confirmed inconsistencies, as REFCHECK suggests. We did not add an interpretive sentence, for length.
+- **D36 HV amendment 1.** The text now follows `HV_AMENDMENT_1.md` (approved and hash-frozen before any human label existed):
+  - A 24-item descriptive cue-free arm, allocated X6/W3/V3/U3/Q9, with the X/W writer caveat.
+  - Joint-discussion adjudication between the two annotators.
+  - Both annotators know the hypothesis. This is stated as a limitation in §6.4 and §9.1.
+  - Per-annotator H-HV-2 analyses as the mitigation.
+  - The revision-2 "planned amendment, pending approval" paragraph and the `[[PENDING-HV-AMEND]]` placeholder are removed.
+  - **Correction:** revision 2 said the annotators never see "the hypotheses", and HV_PLAN describes them as software engineers or graduate students. Per the amendment, the annotators are the owner and their supervisor. The text now says "both members of the project team … both know the hypothesis". The material shown to them still contains neither direction nor LLM codes. The amendment notes that the owner may still switch to a hypothesis-blind third person when annotation starts; if so, §6.4 and §9.1 must be updated.
+  - New placeholders: per-annotator H-HV-2, and cue-free arm results (both PENDING-HV).
+- **D37 Stray code fence.** The duplicate closing fence after Figure 1 (old line 159) is removed. It came from the revision-2 Figure 1 replacement, which kept the original closing fence. The figure now reads "human validation (120 + 24 cue-free)".
+- **D38 Length.** The new text added about 340 words. Cuts:
+  - shortened cue lexicons in §6.3 and §6.5 (the full lists are in the archived scripts);
+  - §3.3 and §3.5 closing sentences, the §4.1 Phase III bullet and the §1 pilot paragraph;
+  - the OM deviation sentence, §8.1 and §8.2 (the "Freeze and disclose" paragraph dropped; C5 covers it);
+  - the conclusion's list of extensions;
+  - redundant sentences in §2.2, §2.3, §3.7, §4.5, §5.3 and §6.7.
+  No number used elsewhere was dropped.
+  Body 13,998 words; abstract 299.
+
+## REFCHECK_P09 responses
+
+| Row | Key | Verdict | Action |
+|---|---|---|---|
+| 2 | Arcuri2019 | OVERSTATED | Applied. "originally in white-box mode [Arcuri2019] and later also black-box [Arcuri2021]"; Arcuri2021 also added to the §1 list. |
+| 3 | P006 | OVERSTATED | Applied. RESTler is moved out of the contract-violation list: "while RESTler reports server errors on stateful request sequences". |
+| 6 | MartinLopez2021 | OK (optional) | Not applied. The demo-track label was not confirmed by REFCHECK. |
+| 8 | P001 | OVERSTATED (minor) | Applied ("half of the 147 faults analysed in 11 of these APIs"). |
+| 9 | P001 | OK (re-anchor) | Applied. The claim is cited from the paper itself (open challenge #1), no longer from the replication package. |
+| 11 | P004 | OVERSTATED | Applied ("a side analysis that ran Schemathesis on over 1,000 public specifications reported some mismatch in almost 99%"). |
+| 12 | P004 | OVERSTATED | Applied (suggested wording). |
+| 14 | P003 | OK | Kept "a main". |
+| 15 | Kim2024 | OK | LLM-based testers added after it (D34). |
+| 17 | Barr2015 | WRONG | Applied. 5xx is an implicit oracle; schema violations are a specified oracle. |
+| 19 | P018 | OVERSTATED | Applied with the exact counts (228 / 2,795 / 502; 4 confirmed constraints). |
+| 21 | arXiv2609_27806 | OK (optional "asymmetrically") | Not applied, for length. "validating each against the other" is not wrong per the row. |
+| 23 | P032 | OK (pin v4) | Applied in the references line. |
+| 25 | DiLauro2021 | OVERSTATED | Applied; DiLauro2022 added. |
+| 28 | Tan2012 | WRONG | Applied (D35). |
+| 29 | Wen2019 | OK (optional) | Not applied, for length. |
+| 32 | Aghajani2019 | OK (minor) | Applied. |
+| 34 | Anvik2006 | OVERSTATED (minor) | Applied ("or components" removed). |
+| 35 | arXiv2512_08706 | OK (precision) | Applied ("classify failing tests with domain experts"; "stem from business rules"). |
+| 37 | Ahmed2025 | OVERSTATED (minor) | Applied (task vs sample signals separated). |
+| 40 | Baltes2026 | bib detail | Applied (32(2), art. 64; online 2026, issue 2027). |
+| 48 | Higgins2002 | OVERSTATED (attribution) | Applied. Q is now attributed to Cochran1954, and Higgins2002 is cited for Q's low power. The suggestion to "also consider reporting I²" is **not applied**: Review 3 (M4.3) asked to de-emphasise I², and with five sparse tables it adds nothing beyond Q. |
+| §2(a) | FDRRestTest, drift tools, test amplification | — | Not reinstated (removed in revision 2). |
+| §2(a) | Mantel–Haenszel, Haldane | — | Not cited. REFCHECK did not verify these references. |
+| §3 | Ed-douibi EDOC 2018 | not verified | Not cited. |

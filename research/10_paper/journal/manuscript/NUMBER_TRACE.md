@@ -304,3 +304,21 @@ Section numbers below are those of revision 2 (old §6 → §5, §7 → §6, §8
 | Intro pilot paragraph: 26 of 161 harness violations; 30 of 112 needed both sides | revision-0 trace for old §5 (E1/E2 sources), unchanged numbers |
 | E15 status "drafted for pre-registration; not run" (§8.5, §9.3, §10) | E15P "Status" paragraph |
 | Removed: "fix-cluster SD ≈ 49"; I² from abstract and §10; within-sample RD as headline; P015 citation sentence in §3.1 | — |
+
+
+## Revision 3: new or changed numbers
+
+**HVA** = `10_paper/journal/human_validation/HV_AMENDMENT_1.md`; **RC** = `manuscript/REFCHECK_P09.md`.
+
+| Claim (section) | Source |
+|---|---|
+| Cue-free arm: 24 items (F01–F24) outside the main 120 and calibration 10; allocation S1 6, S2 3, S3 3, S4 3, S5 9; primary match SAME and no banned cue; descriptive; X/W writer caveat (§6.4, §9.1, Figure 1) | HVA A1 |
+| Joint-discussion adjudication; both annotators know the hypothesis; per-annotator H-HV-2 (§6.4, §9.1) | HVA A2 |
+| P001: 63% of failures; half (73) of 147 faults analysed in 11 APIs (§1) | RC row 8 (P001 §4.1–4.2) |
+| P004: almost 99% of over 1,000 APIs.guru specifications, side analysis (§1, §3.1) | RC rows 11–12 (P004 §4.6) |
+| P018: 228 endpoint methods, 2,795 parameters, 502 responses missing in 15 APIs; 4 confirmed constraints (§3.2) | RC row 19 |
+| Tan2012: 5 confirmed inconsistencies, 1 fixed in code, 4 in comments (§3.3) | RC row 28 / §0 item 1 |
+| RBCTest: 46 mismatches in 19 APIs (§3.4) | RC §3(ii) |
+| Bavaresco2025: 20 NLP evaluation tasks (§3.5) | RC §3(iii) |
+| Cochran's Q 2.67 / 2.22 (unchanged), now attributed to Cochran1954 (§5.3) | RA; RC row 48 |
+| Removed in the trims: the full error-mention and banned lexicons (they are in `leakage_check.py` and `score_e14.py`) | — |

@@ -47,3 +47,35 @@ Existing keys from `10_paper/references.bib` reused unchanged: P001, P002, P003,
 
 - Kochhar, Le, Lo. "It's not a bug, it's a feature: does misclassification affect bug localization?" MSR 2014. 10.1145/2597073.2597105. Could pair with Herzig2013.
 - Wagner, Muñoz Barón, Falessi et al. "Towards Evaluation Guidelines for Empirical Studies Involving LLMs." WSESE 2025. 10.1109/WSESE66602.2025.00011.
+
+
+## Revision 3 (REFCHECK_P09, 2026-12-05)
+
+**Characterisation checks.** `REFCHECK_P09.md` independently checked every characterisation in the manuscript. It supersedes the ⚠️ content flags above: Ahmed2025, Baltes2026, DiLauro2021, MartinLopez2021 and Tan2012 have now been checked and, where the check found a problem, rewritten (see DECISIONS, revision 3). The "Citations still missing" list above is obsolete. FDRRestTest, the drift tools and the test-amplification studies were removed from the text in revision 2 and have not been reinstated.
+
+**Corrected details of existing entries.**
+- **Baltes2026:** EMSE 32(2), article 64. Online in 2026; the issue is dated 2027 (Crossref, per REFCHECK).
+- **Lamothe2021:** ACM Computing Surveys 54(8):1–36; the print issue is dated 2022.
+- **Tan2012:** pp. 260–269. The DOI 10.1109/ICST.2012.106 is confirmed; the alternative .38 does not resolve.
+- **P032:** pinned to arXiv 2507.16044v4. SpecFix was verified in v4 only.
+
+**Added references.** Only entries that REFCHECK_P09 marks as verified are added here; the last column gives its verification note.
+
+| Key | Reference | DOI / URL | Used in | Verification (REFCHECK_P09) |
+|---|---|---|---|---|
+| Arcuri2021 | Arcuri. Automated Black- and White-Box Testing of RESTful APIs With EvoMaster. IEEE Software 38(3):72–78, 2021 | 10.1109/MS.2020.3013820 | §1, §3.1 | Crossref-verified; source for black-box mode |
+| Cochran1954 | Cochran. The Combination of Estimates from Different Experiments. Biometrics 10(1):101–129, 1954 | 10.2307/3001666 | §5.3 | Crossref-verified; origin of Q |
+| DiLauro2022 | Di Lauro, Serbout, Pautasso. A Large-scale Empirical Assessment of Web API Size Evolution. J. Web Engineering 21(6), 2022 | 10.13052/jwe1540-9589.2167 | §3.2 | Crossref-verified; ~164K APIs; 71.3% committed once, the rest change in bursts |
+| Kim2025LlamaRestTest | Kim, Sinha, Orso. LlamaRestTest: Effective REST API Testing with Small Language Models. Proc. ACM Softw. Eng. 2(FSE):465–488, 2025 | 10.1145/3715737 | §3.1 | Crossref |
+| Kim2025AutoRestTest | Kim, Stennett, Sinha, Orso. A Multi-Agent Approach for REST API Testing with Semantic Graphs and LLM-Driven Inputs. ICSE 2025, 1409–1421 | 10.1109/ICSE55347.2025.00179 | §3.1 | Crossref |
+| Huynh2025RBCTest | Huynh, Le, Nguyen, Nguyen, Nguyen, Nguyen. RBCTest: Leveraging LLMs to Mine and Verify Oracles of API Response Bodies for RESTful API Testing. ICSE 2026 (per the arXiv comment) | https://arxiv.org/abs/2504.17287 | §3.4 | arXiv page read; 46 spec-vs-response mismatches in 19 APIs; no side attribution |
+| Zhang2025LogiAgent | Zhang et al. LogiAgent: Automated Logical Testing for REST Systems with LLM-Based Multi-Agents | https://arxiv.org/abs/2503.15079 | §3.4 | arXiv; source of RESTifAI's Bug/Enhancement/Invalid scheme |
+| Deng2025LRASGen | Deng, Huang, Zhang, Cui, Towey, Wang. LRASGen: LLM-based RESTful API Specification Generation. ACM TOSEM, 2025 | 10.1145/3810241 (arXiv:2504.16833) | §3.2 | DOI taken from arXiv |
+| Rong2025 | Rong, Yu, Liu, Tan, Zhang, Shen, Hu. Code Comment Inconsistency Detection and Rectification Using a Large Language Model. ICSE 2025, 1832–1843 | 10.1109/ICSE55347.2025.00035 | §3.3 | Crossref; "rectification" chooses a side (the comment) |
+| Bavaresco2025 | Bavaresco et al. LLMs instead of Human Judges? A Large Scale Empirical Study across 20 NLP Evaluation Tasks. ACL 2025 (Short), 238–255 | 10.18653/v1/2025.acl-short.20 | §3.5 | Crossref; agreement varies by task, so labels must be validated against task-specific human labels |
+
+**Verified but not used** (length limit): RESTSpecIT (arXiv:2402.05102), DocPrism (10.1145/3832248), OOPS (10.1016/j.jss.2026.112914), Colavito et al. MSR 2024 (10.1145/3643991.3644903), Wang et al. CHI 2024 (10.1145/3613904.3641960), Bardakci et al. IEEE Software 2025, Schäfer et al. TSE 2024, FDRRestTest (10.4230/LIPIcs.ESEM.2026.20), and the Beeceptor and Specmatic pages.
+
+**Not verified, so not used:** Mantel & Haenszel 1959; Haldane 1956; Ed-douibi et al. EDOC 2018.
+
+**Removed key:** P015, whose §3.1 sentence was cut in revision 2.

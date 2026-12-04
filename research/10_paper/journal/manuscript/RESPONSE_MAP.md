@@ -211,3 +211,23 @@ Section numbers are those of revision 2 (old §5 → Appendix B; §6–§12 → 
 | Table 6 restructure | Not done |
 | Table 1 D/A/U duplicates Table 3 | Kept (convenience) |
 | Tables A1–A3 to supplementary | Kept as appendix; the decision is the editor's |
+
+
+## Revision 3: citation check (`REFCHECK_P09.md`) and HV amendment 1
+
+| ID | Point | Response | Where |
+|---|---|---|---|
+| RC-1 | Tan2012 WRONG | Fixed. The tool leaves the side to developers; 1 of 5 confirmed inconsistencies was fixed in code, 4 in the comment | §3.3 |
+| RC-2 | Barr2015 WRONG (schema violations) | Fixed. 5xx is an implicit oracle, schema checks a specified oracle | §3.1 |
+| RC-3 | P004 99% figure | Fixed in both places; it is a side analysis | §1, §3.1 |
+| RC-4 | RESTler oracle | Fixed. RESTler is removed from the contract-check list | §1 |
+| RC-5 | EvoMaster black-box | Fixed; Arcuri2021 added | §1, §3.1 |
+| RC-6 | Di Lauro | Fixed; DiLauro2022 added | §3.2 |
+| RC-7 | Respector | Fixed (exact counts) | §3.2 |
+| RC-8 | P001 counts and open challenge | Fixed | §1 |
+| RC-9 | Ahmed2025, Anvik2006, Cochran's Q, Baltes2026 | Fixed | §3.3, §3.5, §5.3, References |
+| RC-(b) | Expected related work | Added RBCTest, LogiAgent, LlamaRestTest, AutoRestTest, LRASGen, C4RLLaMA, Bavaresco2025 | §3.1–§3.5 |
+| HV-A1 | Amendment 1 (approved) | The "pending approval" text is replaced. The 24-item cue-free arm is described (descriptive). Adjudication is by joint discussion between the two annotators, who know the hypothesis (a limitation); per-annotator H-HV-2 analyses are the mitigation. This resolves R3-M8.1 and R3-M8.2 (M8.2 only partly: the adjudication is not hypothesis-blind) | §6.4, §9.1, §9.2, Figure 1 |
+| P08 | Stray code fence | Removed | §4.1 |
+
+The Review 3 rows R3-M8.1 and R3-M8.2 above read "pending approval". They are now superseded by HV-A1.
