@@ -1,0 +1,282 @@
+POST-HOC INCREMENTAL-VALIDITY AND POOLED-CLUSTERING ANALYSES (not pre-registered; answers REVIEW_3_P05 M2, M4, M5).
+n = 223 items; 36 repos; 149 fix clusters; forced-choice LLM labels for 137 items; E14 J3=SAME items with a decided E14 kind 74.
+
+====================================================================================================
+1. KIND x DIRECTION WITHIN AN A-PRIORI COARSE DIVERGENCE TYPE (M2)
+====================================================================================================
+   type_taxonomy.csv (67 miner labels -> 9 coarse types + a 4-level side) was written from the label TEXT ONLY, before any
+   tabulation of direction by type (honour system; order: taxonomy file written and checked for coverage, then this script).
+   Disclosure: before writing it the analyst had read REVIEW_3_P05 M2, which states the direction of 7 fine labels
+   (schema, response_enum, route, security_scope, required_query_parameter all SPEC; resource_scope, request_body all IMPL)
+   and two per-label tables. Those labels were placed by their names (e.g. resource_scope with the other *scope labels).
+   coarse type counts (all 223): {'RESP_SCHEMA': 73, 'REQ_BODY_VALIDATION': 35, 'PARAM_NAME_LOCATION': 27, 'STATUS': 22, 'AUTH_SCOPE': 21, 'ENUM': 13, 'REQUIRED_OPTIONAL': 12, 'ROUTE_METHOD': 11, 'OTHER': 9}
+
+-- gpt_kind: 219 items with decided direction and kind
+   coarse type            n   P(SPEC)      DELIB->SPEC  ACCID->SPEC   OR(Haldane)
+   RESP_SCHEMA             73  50/73 =0.68    48/59         2/14        21.1
+   REQ_BODY_VALIDATION     32  19/32 =0.59    16/17         3/15        39.3
+   PARAM_NAME_LOCATION     27   7/27 =0.26     6/12         1/15        9.7
+   STATUS                  22   8/22 =0.36     8/15         0/7         17.0
+   AUTH_SCOPE              21   9/21 =0.43     9/9          0/12        475.0
+   ENUM                    13  11/13 =0.85    11/11         0/2         115.0
+   ROUTE_METHOD            11  11/11 =1.00    11/11         0/0         (one arm empty)
+   REQUIRED_OPTIONAL       11   7/11 =0.64     7/7          0/4         135.0
+   OTHER                    9   2/9  =0.22     2/4          0/5         11.0
+   crude: 118/145 vs 6/74; RD 0.733; OR(Haldane) 45.4
+   MH OR stratified by coarse type (8 informative strata): 48.7 [RBG 95% 16.7, 141.7]; MH RD 0.695
+   exact stratified conditional test: sum DELIB&SPEC = 107; one-sided p = 7.38e-23; two-sided p = 7.38e-23
+   leave-one-repo-out (35 repos), MH OR by coarse type: OR range 39.3-87.8; weakest when dropping hydra: OR 39.3 [13.2, 117.0], exact one-sided p 1.77e-18
+      tables without hydra: 3/3 vs 0/12; 11/11 vs 0/2; 2/4 vs 0/5; 6/12 vs 1/15; 7/7 vs 0/4; 16/17 vs 3/15; 48/59 vs 2/10; 11/11 vs 0/0; 8/15 vs 0/7
+   (coarser: MH by side REQUEST/RESPONSE/ENDPOINT/OTHER: OR 45.3 [17.8, 114.8]; RD 0.749)
+   (finer: MH by the miner's 67 fine labels, 13 informative strata: OR 52.9 [7.3, 383.1]; RD 0.531; exact one-sided p 3.37e-07)
+   MH-by-type with pooled repository bootstrap (10000 reps, seed 1): OR 95% [15.6, inf] (inf in 561 reps); RD 95% [0.542, 0.813]
+   LOO prediction (smoothed lookup, alpha = 1, shrunk toward the parent model; cell->X = kind cell inside X shrunk to X):
+   gpt_kind: n = 219 items, 35 repos; base rate SPEC 124/219
+     model                          LOO-acc  log-loss
+     null                           0.566    0.689
+     type                           0.689    0.629
+     fine_type                      0.785    0.475
+     kind                           0.849    0.423
+     type+kind (cell->type)         0.776    0.387
+     type+kind (naive Bayes)        0.840    0.397
+     fine+kind (cell->fine)         0.822    0.404
+     fine+kind (naive Bayes)        0.836    0.344
+     unsmoothed LOO majority-class accuracy: fine mismatch_type 0.785; coarse type 0.689; kind 0.849
+     gain of type+kind (cell->type) over type: log-loss +0.242 (repo-boot 95% [+0.141, +0.342]); accuracy +0.087 (95% [-0.012, +0.201])
+     gain of type+kind (naive Bayes) over type: log-loss +0.232 (repo-boot 95% [+0.120, +0.337]); accuracy +0.151 (95% [+0.048, +0.260])
+     gain of fine+kind (cell->fine) over fine_type: log-loss +0.071 (repo-boot 95% [+0.018, +0.124]); accuracy +0.037 (95% [-0.020, +0.093])
+     gain of type+kind (cell->type) over kind: log-loss +0.036 (repo-boot 95% [-0.016, +0.093]); accuracy -0.073 (95% [-0.114, -0.035])
+
+-- claude_kind: 212 items with decided direction and kind
+   coarse type            n   P(SPEC)      DELIB->SPEC  ACCID->SPEC   OR(Haldane)
+   RESP_SCHEMA             71  48/71 =0.68    48/57         0/14        148.1
+   REQ_BODY_VALIDATION     33  18/33 =0.55    17/18         1/15        112.8
+   PARAM_NAME_LOCATION     25   7/25 =0.28     6/9          1/16        19.2
+   AUTH_SCOPE              21   9/21 =0.43     9/9          0/12        475.0
+   STATUS                  21   8/21 =0.38     8/14         0/7         19.6
+   ENUM                    12  10/12 =0.83    10/10         0/2         105.0
+   ROUTE_METHOD            11  11/11 =1.00    11/11         0/0         (one arm empty)
+   REQUIRED_OPTIONAL       11   7/11 =0.64     7/7          0/4         135.0
+   OTHER                    7   2/7  =0.29     2/3          0/4         15.0
+   crude: 118/138 vs 2/74; RD 0.828; OR(Haldane) 167.6
+   MH OR stratified by coarse type (8 informative strata): 222.5 [RBG 95% 38.4, 1290.2]; MH RD 0.814
+   exact stratified conditional test: sum DELIB&SPEC = 107; one-sided p = 9.91e-30; two-sided p = 9.91e-30
+   leave-one-repo-out (35 repos), MH OR by coarse type: OR range 173.5-1019.7; weakest when dropping hydra: OR 188.9 [31.5, 1134.4], exact one-sided p 4.61e-25
+      tables without hydra: 3/3 vs 0/12; 10/10 vs 0/2; 2/3 vs 0/4; 6/9 vs 1/16; 7/7 vs 0/4; 17/18 vs 1/15; 48/57 vs 0/10; 11/11 vs 0/0; 8/14 vs 0/7
+   (coarser: MH by side REQUEST/RESPONSE/ENDPOINT/OTHER: OR 335.0 [58.4, 1920.4]; RD 0.850)
+   (finer: MH by the miner's 67 fine labels, 10 informative strata: OR inf [nan, nan]; RD 0.728; exact one-sided p 1.59e-09)
+   MH-by-type with pooled repository bootstrap (10000 reps, seed 1): OR 95% [48.1, inf] (inf in 2416 reps); RD 95% [0.681, 0.910]
+   LOO prediction (smoothed lookup, alpha = 1, shrunk toward the parent model; cell->X = kind cell inside X shrunk to X):
+   claude_kind: n = 212 items, 35 repos; base rate SPEC 120/212
+     model                          LOO-acc  log-loss
+     null                           0.566    0.689
+     type                           0.670    0.643
+     fine_type                      0.774    0.473
+     kind                           0.896    0.323
+     type+kind (cell->type)         0.887    0.318
+     type+kind (naive Bayes)        0.896    0.318
+     fine+kind (cell->fine)         0.816    0.358
+     fine+kind (naive Bayes)        0.896    0.290
+     unsmoothed LOO majority-class accuracy: fine mismatch_type 0.774; coarse type 0.670; kind 0.896
+     gain of type+kind (cell->type) over type: log-loss +0.325 (repo-boot 95% [+0.208, +0.437]); accuracy +0.217 (95% [+0.111, +0.329])
+     gain of type+kind (naive Bayes) over type: log-loss +0.325 (repo-boot 95% [+0.193, +0.444]); accuracy +0.226 (95% [+0.122, +0.337])
+     gain of fine+kind (cell->fine) over fine_type: log-loss +0.115 (repo-boot 95% [+0.056, +0.178]); accuracy +0.042 (95% [-0.018, +0.101])
+     gain of type+kind (cell->type) over kind: log-loss +0.005 (repo-boot 95% [-0.038, +0.055]); accuracy -0.009 (95% [-0.024, +0.000])
+
+====================================================================================================
+2. KIND x DIRECTION CONDITIONAL ON THE FORCED-CHOICE LLM DIRECTION GUESS (M2; S3-S5 = V_E10, U_E12, Q_E13)
+====================================================================================================
+   forced-choice labels: V = F1, U = F3, Q = F4 (the scorers' primary M1F columns, field L1). F2 (second V run) equals F1 on 40/40 V items, so no separate F2 block.
+
+-- gpt_kind, LLM field llm: 134 items (decided direction, kind and LLM label)
+   V_E10: kind rule == LLM on 22/37; kind-rule acc 30/37, LLM acc 27/37
+   U_E12: kind rule == LLM on 36/36; kind-rule acc 33/36, LLM acc 33/36
+   Q_E13: kind rule == LLM on 54/61; kind-rule acc 50/61, LLM acc 57/61
+   LLM says SPEC: n 68; DELIB->SPEC 60/65, ACCID->SPEC 3/3; OR(Haldane) 1.6
+   LLM says IMPL: n 66; DELIB->SPEC 9/19, ACCID->SPEC 3/47; OR(Haldane) 11.5
+   MH OR across LLM strata 8.9 [RBG 2.5, 31.1]; MH RD 0.325; exact stratified one-sided p 1.11e-03, two-sided 1.11e-03
+   disagreements kind-rule vs LLM: 22/134; kind rule right 9, LLM right 13; exact McNemar p 0.523
+      V_E10 V04 kratos                 V_E10:P2C11176     kind ACCID LLM SPEC truth SPEC (REQ_BODY_VALIDATION)
+      V_E10 V06 open-banking-gateway   V_E10:P2C11674     kind DELIB LLM IMPL truth IMPL (PARAM_NAME_LOCATION)
+      V_E10 V10 open-banking-gateway   V_E10:P2C11674     kind DELIB LLM IMPL truth IMPL (PARAM_NAME_LOCATION)
+      V_E10 V11 open-banking-gateway   V_E10:P2C11695     kind DELIB LLM IMPL truth IMPL (STATUS)
+      V_E10 V12 kratos                 V_E10:P2C11176     kind ACCID LLM SPEC truth SPEC (REQ_BODY_VALIDATION)
+      V_E10 V13 rhsm-subscriptions     V_E10:P2C11972     kind DELIB LLM IMPL truth SPEC (RESP_SCHEMA)
+      V_E10 V15 rhsm-subscriptions     V_E10:P2C11972     kind DELIB LLM IMPL truth SPEC (RESP_SCHEMA)
+      V_E10 V17 rhsm-subscriptions     V_E10:P2C11972     kind DELIB LLM IMPL truth SPEC (RESP_SCHEMA)
+      V_E10 V23 rhsm-subscriptions     V_E10:P2C11972     kind DELIB LLM IMPL truth SPEC (RESP_SCHEMA)
+      V_E10 V24 rhsm-subscriptions     V_E10:P2C11972     kind DELIB LLM IMPL truth SPEC (RESP_SCHEMA)
+      V_E10 V25 rhsm-subscriptions     V_E10:P2C11972     kind DELIB LLM IMPL truth SPEC (RESP_SCHEMA)
+      V_E10 V32 rhsm-subscriptions     V_E10:P2C11972     kind DELIB LLM IMPL truth SPEC (RESP_SCHEMA)
+      V_E10 V36 rhsm-subscriptions     V_E10:P2C11972     kind DELIB LLM IMPL truth SPEC (RESP_SCHEMA)
+      V_E10 V38 rhsm-subscriptions     V_E10:P2C11972     kind DELIB LLM IMPL truth SPEC (RESP_SCHEMA)
+      V_E10 V40 rhsm-subscriptions     V_E10:P2C11968     kind DELIB LLM IMPL truth IMPL (RESP_SCHEMA)
+      Q_E13 Q10 harness                Q_E13:P3C008645    kind DELIB LLM IMPL truth IMPL (RESP_SCHEMA)
+      Q_E13 Q14 dependency-track       Q_E13:P3C006311    kind DELIB LLM IMPL truth IMPL (PARAM_NAME_LOCATION)
+      Q_E13 Q17 dependency-track       Q_E13:P3C006340    kind DELIB LLM IMPL truth IMPL (REQ_BODY_VALIDATION)
+      Q_E13 Q20 authelia               Q_E13:P3C005197    kind DELIB LLM IMPL truth IMPL (STATUS)
+      Q_E13 Q29 datarhei-core          Q_E13:P3C000316    kind DELIB LLM IMPL truth IMPL (STATUS)
+      Q_E13 Q31 answer                 Q_E13:P3C010411    kind ACCID LLM SPEC truth SPEC (REQ_BODY_VALIDATION)
+      Q_E13 Q59 harness                Q_E13:P3C008645    kind DELIB LLM IMPL truth IMPL (RESP_SCHEMA)
+   disagreements by fix: kind right in 1 fixes {'V_E10:P2C11972': 9}; LLM right in 10 fixes
+   leave-one-repo-out (28 repos), MH OR across LLM strata: OR range 0.0-15.8; weakest when dropping rhsm-subscriptions: OR 0.0 [nan, nan], exact one-sided p 1.00e+00
+      tables without rhsm-subscriptions: 60/65 vs 3/3; 0/9 vs 3/47
+   fix-level (86 fixes): LLM SPEC: 39/42 vs 2/2; LLM IMPL: 1/9 vs 2/33; MH OR 1.4 [0.1, 15.5]; exact one-sided p 5.88e-01
+     model                            LOO-acc  log-loss
+     null                             0.560    0.693
+     type                             0.724    0.588
+     kind                             0.843    0.446
+     llm                              0.873    0.382
+     llm+kind (cell->llm)             0.873    0.338
+     llm+type (cell->llm)             0.858    0.285
+     llm+type+kind (cell->llm+type)   0.903    0.276
+     gain of llm+kind (cell->llm) over llm: log-loss +0.044 (repo-boot 95% [-0.063, +0.171]); accuracy +0.000
+     gain of llm+type+kind (cell->llm+type) over llm+type (cell->llm): log-loss +0.009 (repo-boot 95% [-0.071, +0.083]); accuracy +0.045
+     gain of llm+kind (cell->llm) over kind: log-loss +0.108 (repo-boot 95% [-0.033, +0.255]); accuracy +0.030
+
+-- claude_kind, LLM field llm: 127 items (decided direction, kind and LLM label)
+   V_E10: kind rule == LLM on 22/35; kind-rule acc 30/35, LLM acc 25/35
+   U_E12: kind rule == LLM on 34/34; kind-rule acc 33/34, LLM acc 33/34
+   Q_E13: kind rule == LLM on 55/58; kind-rule acc 52/58, LLM acc 55/58
+   LLM says SPEC: n 65; DELIB->SPEC 60/64, ACCID->SPEC 1/1; OR(Haldane) 4.5
+   LLM says IMPL: n 62; DELIB->SPEC 9/15, ACCID->SPEC 1/47; OR(Haldane) 45.3
+   MH OR across LLM strata 42.2 [RBG 7.3, 244.2]; MH RD 0.528; exact stratified one-sided p 6.20e-06, two-sided 6.20e-06
+   disagreements kind-rule vs LLM: 16/127; kind rule right 9, LLM right 7; exact McNemar p 0.804
+      V_E10 V06 open-banking-gateway   V_E10:P2C11674     kind DELIB LLM IMPL truth IMPL (PARAM_NAME_LOCATION)
+      V_E10 V11 open-banking-gateway   V_E10:P2C11695     kind DELIB LLM IMPL truth IMPL (STATUS)
+      V_E10 V12 kratos                 V_E10:P2C11176     kind ACCID LLM SPEC truth SPEC (REQ_BODY_VALIDATION)
+      V_E10 V13 rhsm-subscriptions     V_E10:P2C11972     kind DELIB LLM IMPL truth SPEC (RESP_SCHEMA)
+      V_E10 V15 rhsm-subscriptions     V_E10:P2C11972     kind DELIB LLM IMPL truth SPEC (RESP_SCHEMA)
+      V_E10 V17 rhsm-subscriptions     V_E10:P2C11972     kind DELIB LLM IMPL truth SPEC (RESP_SCHEMA)
+      V_E10 V23 rhsm-subscriptions     V_E10:P2C11972     kind DELIB LLM IMPL truth SPEC (RESP_SCHEMA)
+      V_E10 V24 rhsm-subscriptions     V_E10:P2C11972     kind DELIB LLM IMPL truth SPEC (RESP_SCHEMA)
+      V_E10 V25 rhsm-subscriptions     V_E10:P2C11972     kind DELIB LLM IMPL truth SPEC (RESP_SCHEMA)
+      V_E10 V32 rhsm-subscriptions     V_E10:P2C11972     kind DELIB LLM IMPL truth SPEC (RESP_SCHEMA)
+      V_E10 V36 rhsm-subscriptions     V_E10:P2C11972     kind DELIB LLM IMPL truth SPEC (RESP_SCHEMA)
+      V_E10 V38 rhsm-subscriptions     V_E10:P2C11972     kind DELIB LLM IMPL truth SPEC (RESP_SCHEMA)
+      V_E10 V40 rhsm-subscriptions     V_E10:P2C11968     kind DELIB LLM IMPL truth IMPL (RESP_SCHEMA)
+      Q_E13 Q14 dependency-track       Q_E13:P3C006311    kind DELIB LLM IMPL truth IMPL (PARAM_NAME_LOCATION)
+      Q_E13 Q17 dependency-track       Q_E13:P3C006340    kind DELIB LLM IMPL truth IMPL (REQ_BODY_VALIDATION)
+      Q_E13 Q20 authelia               Q_E13:P3C005197    kind DELIB LLM IMPL truth IMPL (STATUS)
+   disagreements by fix: kind right in 1 fixes {'V_E10:P2C11972': 9}; LLM right in 7 fixes
+   leave-one-repo-out (28 repos), MH OR across LLM strata: OR range 0.0-103.5; weakest when dropping rhsm-subscriptions: OR 0.0 [nan, nan], exact one-sided p 1.00e+00
+      tables without rhsm-subscriptions: 60/64 vs 1/1; 0/5 vs 1/47
+   fix-level (83 fixes): LLM SPEC: 40/43 vs 1/1; LLM IMPL: 1/7 vs 1/32; MH OR 3.6 [0.3, 49.5]; exact one-sided p 3.76e-01
+     model                            LOO-acc  log-loss
+     null                             0.559    0.694
+     type                             0.693    0.609
+     kind                             0.906    0.318
+     llm                              0.890    0.350
+     llm+kind (cell->llm)             0.913    0.269
+     llm+type (cell->llm)             0.890    0.293
+     llm+type+kind (cell->llm+type)   0.953    0.233
+     gain of llm+kind (cell->llm) over llm: log-loss +0.081 (repo-boot 95% [-0.067, +0.261]); accuracy +0.024
+     gain of llm+type+kind (cell->llm+type) over llm+type (cell->llm): log-loss +0.060 (repo-boot 95% [-0.017, +0.147]); accuracy +0.063
+     gain of llm+kind (cell->llm) over kind: log-loss +0.049 (repo-boot 95% [-0.056, +0.163]); accuracy +0.008
+
+====================================================================================================
+3. REPOSITORY BOOTSTRAP POOLED ACROSS SAMPLES (M4): 10000 resamples of repositories, seed 1;
+   a repository that occurs in several samples brings all its items (or fixes) from every sample.
+====================================================================================================
+   repositories 36; in more than one sample 13: Iced-Latte(3), apicurio-registry(3), cwms-data-api(2), ditto(2), dockstore(2), fineract(2), gravitee-api-management(3), harbor(2), hydra(2), kapua(2), kratos(2), open-banking-gateway(2), strimzi-kafka-bridge(2)
+   no fix commit occurs in more than one sample (149 fix commits = 149 clusters).
+
+-- GPT kinds (S1-S5), item-level: 219 units, 35 repos; pooled 118/145 vs 6/74  (valid reps 10000/10000)
+   RD                             0.733   pooled-repo-boot 95% [0.611, 0.840]
+   OR (Haldane, pooled table)      45.4   pooled-repo-boot 95% [18.4, 246.6]
+   MH OR (strata = samples)        83.4   pooled-repo-boot 95% [27.7, inf]  (inf in 1360 reps)
+   MH RD (strata = samples)       0.757   pooled-repo-boot 95% [0.615, 0.855]
+   for comparison, per-sample DerSimonian-Laird OR 40.3 [14.9, 109.4], tau^2 0.000
+
+-- GPT kinds (S1-S5), fix-level: 147 units, 35 repos; pooled 71/92 vs 4/55  (valid reps 10000/10000)
+   RD                             0.699   pooled-repo-boot 95% [0.567, 0.812]
+   OR (Haldane, pooled table)      38.1   pooled-repo-boot 95% [14.9, 169.7]
+   MH OR (strata = samples)        66.2   pooled-repo-boot 95% [23.4, inf]  (inf in 1360 reps)
+   MH RD (strata = samples)       0.718   pooled-repo-boot 95% [0.574, 0.822]
+
+-- Claude kinds (S1-S5), item-level: 212 units, 35 repos; pooled 118/138 vs 2/74  (valid reps 10000/10000)
+   RD                             0.828   pooled-repo-boot 95% [0.721, 0.915]
+   OR (Haldane, pooled table)     167.6   pooled-repo-boot 95% [52.6, 1359.1]
+   MH OR (strata = samples)       346.8   pooled-repo-boot 95% [85.6, inf]  (inf in 3923 reps)
+   MH RD (strata = samples)       0.844   pooled-repo-boot 95% [0.720, 0.920]
+   for comparison, per-sample DerSimonian-Laird OR 98.2 [29.4, 327.9], tau^2 0.000
+
+-- Claude kinds (S1-S5), fix-level: 144 units, 35 repos; pooled 72/90 vs 2/54  (valid reps 10000/10000)
+   RD                             0.763   pooled-repo-boot 95% [0.627, 0.880]
+   OR (Haldane, pooled table)      82.3   pooled-repo-boot 95% [25.0, 681.9]
+   MH OR (strata = samples)       128.1   pooled-repo-boot 95% [34.9, inf]  (inf in 3923 reps)
+   MH RD (strata = samples)       0.775   pooled-repo-boot 95% [0.630, 0.881]
+
+-- E14 direction-blind kinds (S3-S5, J3 = SAME set), item-level: 74 units, 25 repos; pooled 37/48 vs 3/26  (valid reps 10000/10000)
+   RD                             0.655   pooled-repo-boot 95% [0.374, 0.860]
+   OR (Haldane, pooled table)      21.9   pooled-repo-boot 95% [4.8, 258.8]
+   MH OR (strata = samples)         inf   pooled-repo-boot 95% [inf, inf]  (inf in 10000 reps)
+   MH RD (strata = samples)       0.768   pooled-repo-boot 95% [0.523, 0.917]
+
+-- E14 direction-blind kinds (S3-S5, J3 = SAME set), fix-level: 58 units, 25 repos; pooled 29/38 vs 2/20  (valid reps 10000/10000)
+   RD                             0.663   pooled-repo-boot 95% [0.407, 0.853]
+   OR (Haldane, pooled table)      23.0   pooled-repo-boot 95% [5.5, 189.0]
+   MH OR (strata = samples)         inf   pooled-repo-boot 95% [inf, inf]  (inf in 10000 reps)
+   MH RD (strata = samples)       0.756   pooled-repo-boot 95% [0.514, 0.904]
+
+   (reanalysis_output.txt, within-sample repo bootstrap, 5,000 reps: GPT RD [0.618, 0.833], OR [18.9, 204.8]; Claude RD [0.732, 0.906], OR [60.6, 1153.7])
+
+====================================================================================================
+4. COUNTER-EXAMPLES (M5), GPT final kinds: DELIBERATE -> IMPL and ACCIDENTAL -> SPEC
+====================================================================================================
+   description = the miner's proposition, whitespace-normalised and truncated to 200 characters (no new judgement).
+
+-- DELIBERATE -> IMPL: 27 of 145 DELIBERATE items; fixes 21; repos 15
+   by coarse type: RESP_SCHEMA: 11/59, REQ_BODY_VALIDATION: 1/17, STATUS: 7/15, PARAM_NAME_LOCATION: 6/12, ROUTE_METHOD: 0/11, ENUM: 0/11, AUTH_SCOPE: 0/9, REQUIRED_OPTIONAL: 0/7, OTHER: 2/4
+   by contract kind: spec_file: 12/54, openapi: 8/50, annotations: 5/34, jvm_annotations: 2/6, jvm_annotation: 0/1
+   by miner confidence: 3: 15/80, 2: 12/65
+   by sample: Q_E13: 10/43, X_E7: 7/33, W_T47: 5/28, V_E10: 5/24, U_E12: 0/17
+   by Claude kind: DELIBERATE: 20/137, ACCIDENTAL: 4/4, UNCLEAR: 3/4
+   largest fix clusters: [('X_E7:P2C11836', 2), ('W_T47:P2C00531', 2), ('V_E10:P2C11674', 2)]; repos: [('flagr', 4), ('basyx-java-server-sdk', 3), ('open-banking-gateway', 3), ('polaris', 2)]
+   E14 direction-blind kind (J3 = SAME items only): {'DELIBERATE': 10, 'ACCIDENTAL': 3} of 13
+      X_E7   X19 basyx-java-server-sdk  RESP_SCHEMA          response_body            annotations     c3 | POST /submodels/{submodelIdentifier}/submodel-elements: contract says 201 contains a JSON SubmodelElement; imp
+      X_E7   X26 polaris                STATUS               response_status          spec_file       c2 | POST /v1/{prefix}/namespaces/{namespace}/views/{view}: contract says a server-side CommitStateUnknownException
+      X_E7   X35 basyx-java-server-sdk  STATUS               response_status          annotations     c3 | PUT /shells/{aasIdentifier}/asset-information: contract says a successful Asset Information update returns 204
+      X_E7   X39 basyx-java-server-sdk  STATUS               response_status          annotations     c3 | PUT /submodels/{submodelIdentifier}/submodel-elements/{idShortPath}/attachment: contract says a successful fil
+      X_E7   X42 cwms-data-api          RESP_SCHEMA          response_shape           annotations     c2 | GET /basins/{basin-id}: contract says the application/json response is a single basin object; implementation d
+      X_E7   X43 polaris                STATUS               response_status          spec_file       c2 | POST /v1/{prefix}/namespaces/{namespace}/tables/{table}: contract says a server-side CommitStateUnknownExcepti
+      X_E7   X66 kratos                 RESP_SCHEMA          response_shape           spec_file       c3 | GET /admin/identities: contract says a successful identity listing is an array; implementation does write a si
+      W_T47  W03 apicurio-registry      PARAM_NAME_LOCATION  request_header           spec_file       c3 | POST /groups/{groupId}/artifacts: contract says nonempty X-Registry-Name and X-Registry-Description override m
+      W_T47  W06 dockstore              RESP_SCHEMA          response_shape           spec_file       c2 | GET /api/ga4gh/v2/tools/{id}/versions/{version_id}/containerfile: contract says the structured containerfile r
+      W_T47  W09 dockstore              RESP_SCHEMA          response_schema          annotations     c2 | GET /api/ga4gh/v1/tools/{id}/versions/{version-id}/{type}/descriptor/{relative-path}: contract says a non-plai
+      W_T47  W12 apicurio-registry      PARAM_NAME_LOCATION  request_header           spec_file       c3 | PUT /groups/{groupId}/artifacts/{artifactId}: contract says nonempty X-Registry-Name and X-Registry-Descriptio
+      W_T47  W24 Iced-Latte             PARAM_NAME_LOCATION  query_filter             spec_file       c3 | GET /api/v1/products: contract says min_price and max_price independently filter the lower and upper product p
+      V_E10  V06 open-banking-gateway   PARAM_NAME_LOCATION  request_parameter        spec_file       c2 | GET /v1/banking/pis/payments/{payment-product}/status: contract says payment-product selects the requested pro
+      V_E10  V10 open-banking-gateway   PARAM_NAME_LOCATION  request_parameter        spec_file       c2 | GET /v1/banking/pis/payments/{payment-product}: contract says payment-product selects the requested product, i
+      V_E10  V11 open-banking-gateway   STATUS               status_code              spec_file       c2 | GET /v1/banking/search/bankSearch: contract says an authorized bank search returns a 200 BankSearchResult resp
+      V_E10  V26 kapua                  RESP_SCHEMA          response_body            spec_file       c2 | GET /authentication/info: contract says the JSON loginInfo response has rolePermissions, groupPermissions and 
+      V_E10  V40 rhsm-subscriptions     RESP_SCHEMA          response_value           spec_file       c2 | GET /instances/products/{product_id}: contract says each instance measurement corresponds to the unit at the s
+      Q_E13  Q10 harness                RESP_SCHEMA          response                 openapi         c3 | GET /registry/{registry_ref}/artifact/{artifact}/summary: contract says a missing requested resource is report
+      Q_E13  Q12 flagr                  OTHER                evaluation               openapi         c3 | POST /api/v1/evaluation/batch: contract says evaluation result flagID is an integer with minimum 1; implementa
+      Q_E13  Q14 dependency-track       PARAM_NAME_LOCATION  filter                   jvm_annotations c3 | GET /api/v1/finding/project/{uuid}: contract says the endpoint returns all project findings with a total-numbe
+      Q_E13  Q15 flagr                  RESP_SCHEMA          response                 openapi         c2 | GET /api/v1/flags/{flagID}: contract says the returned effective enricher catalog includes the flag-scoped enr
+      Q_E13  Q17 dependency-track       REQ_BODY_VALIDATION  upload                   jvm_annotations c3 | POST /v1/bom: contract says uploaded bill-of-material documents are CycloneDX or SPDX; implementation does the
+      Q_E13  Q20 authelia               STATUS               error                    openapi         c3 | POST /api/oidc/introspection: contract says HTTP 500 responses have application/json content with the generic 
+      Q_E13  Q23 flagr                  OTHER                evaluation               openapi         c3 | POST /api/v1/evaluation: contract says evaluation result flagID is an integer with minimum 1; implementation d
+      Q_E13  Q29 datarhei-core          STATUS               status                   openapi         c3 | PUT /api/v3/process/{id}: contract says 404 Not Found is listed for the process update operation; implementati
+      Q_E13  Q32 flagr                  RESP_SCHEMA          response                 openapi         c2 | GET /api/v1/flags: contract says the returned effective enricher catalog includes the flag-scoped enrichers pl
+      Q_E13  Q59 harness                RESP_SCHEMA          response                 openapi         c3 | GET /registry/{registry_ref}/artifact/{artifact}/version/{version}/details: contract says a missing requested 
+
+-- ACCIDENTAL -> SPEC: 6 of 74 ACCIDENTAL items; fixes 4; repos 4
+   by coarse type: PARAM_NAME_LOCATION: 1/15, REQ_BODY_VALIDATION: 3/15, RESP_SCHEMA: 2/14, AUTH_SCOPE: 0/12, STATUS: 0/7, OTHER: 0/5, REQUIRED_OPTIONAL: 0/4, ENUM: 0/2
+   by contract kind: spec_file: 2/26, annotations: 0/22, openapi: 4/21, jvm_annotation: 0/4, jvm_annotations: 0/1
+   by miner confidence: 2: 5/56, 3: 1/18
+   by sample: U_E12: 3/19, Q_E13: 1/18, W_T47: 0/13, V_E10: 2/13, X_E7: 0/11
+   by Claude kind: ACCIDENTAL: 2/68, UNCLEAR: 3/5, DELIBERATE: 1/1
+   largest fix clusters: [('V_E10:P2C11176', 2), ('U_E12:P2C09226', 2), ('U_E12:P2C01963', 1)]; repos: [('kratos', 2), ('harbor', 2), ('dockstore', 1), ('answer', 1)]
+   E14 direction-blind kind (J3 = SAME items only): {'ACCIDENTAL': 3, 'DELIBERATE': 1} of 4
+      V_E10  V04 kratos                 REQ_BODY_VALIDATION  request_pattern          spec_file       c2 | POST /admin/recovery/code: contract says expires_in consists only of integer duration segments and excludes fr
+      V_E10  V12 kratos                 REQ_BODY_VALIDATION  request_pattern          spec_file       c2 | POST /admin/recovery/link: contract says expires_in consists of exactly one integer duration segment and exclu
+      U_E12  U03 dockstore              PARAM_NAME_LOCATION  request_location         openapi         c2 | POST /workflows/{workflowId}/maxWeeklyExecutionCountForAnyVersion: contract says onOrAfterEpochSecond is a req
+      U_E12  U26 harbor                 RESP_SCHEMA          response_body            openapi         c2 | POST /p2p/preheat/instances: contract says the success response contains the InstanceCreatedResp JSON object; 
+      U_E12  U35 harbor                 RESP_SCHEMA          response_body            openapi         c2 | DELETE /p2p/preheat/instances/{preheat_instance_name}: contract says the success response contains the Instanc
+      Q_E13  Q31 answer                 REQ_BODY_VALIDATION  request                  openapi         c3 | GET /answer/admin/api/siteinfo/interface: contract says a data request body matching AddCommentReq is required
+   miner confidence 2 share, DELIBERATE->SPEC: 53/118
+   miner confidence 2 share, DELIBERATE->IMPL: 12/27
+   miner confidence 2 share, ACCIDENTAL->SPEC: 5/6
+   miner confidence 2 share, ACCIDENTAL->IMPL: 51/68
