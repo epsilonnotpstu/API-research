@@ -65,7 +65,7 @@ Existing keys from `10_paper/references.bib` reused unchanged: P001, P002, P003,
 |---|---|---|---|---|
 | Arcuri2021 | Arcuri. Automated Black- and White-Box Testing of RESTful APIs With EvoMaster. IEEE Software 38(3):72–78, 2021 | 10.1109/MS.2020.3013820 | §1, §3.1 | Crossref-verified; source for black-box mode |
 | Cochran1954 | Cochran. The Combination of Estimates from Different Experiments. Biometrics 10(1):101–129, 1954 | 10.2307/3001666 | §5.3 | Crossref-verified; origin of Q |
-| DiLauro2022 | Di Lauro, Serbout, Pautasso. A Large-scale Empirical Assessment of Web API Size Evolution. J. Web Engineering 21(6), 2022 | 10.13052/jwe1540-9589.2167 | §3.2 | Crossref-verified; ~164K APIs; 71.3% committed once, the rest change in bursts |
+| DiLauro2022 | Di Lauro, Serbout, Pautasso. A Large-scale Empirical Assessment of Web API Size Evolution. Journal of Web Engineering 21(6), 2022 | 10.13052/jwe1540-9589.2167 | §3.2 | Crossref-verified; ~164K APIs; 71.3% committed once, the rest change in bursts |
 | Kim2025LlamaRestTest | Kim, Sinha, Orso. LlamaRestTest: Effective REST API Testing with Small Language Models. Proc. ACM Softw. Eng. 2(FSE):465–488, 2025 | 10.1145/3715737 | §3.1 | Crossref |
 | Kim2025AutoRestTest | Kim, Stennett, Sinha, Orso. A Multi-Agent Approach for REST API Testing with Semantic Graphs and LLM-Driven Inputs. ICSE 2025, 1409–1421 | 10.1109/ICSE55347.2025.00179 | §3.1 | Crossref |
 | Huynh2025RBCTest | Huynh, Le, Nguyen, Nguyen, Nguyen, Nguyen. RBCTest: Leveraging LLMs to Mine and Verify Oracles of API Response Bodies for RESTful API Testing. ICSE 2026 (per the arXiv comment) | https://arxiv.org/abs/2504.17287 | §3.4 | arXiv page read; 46 spec-vs-response mismatches in 19 APIs; no side attribution |
