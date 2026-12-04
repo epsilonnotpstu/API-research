@@ -1,0 +1,24 @@
+# Fix metadata, direction-key check and package coverage (post hoc, 2026-12-05; answers Review 3 M1 and M3.1)
+
+- **`build_fix_meta.py` → `fix_meta.csv`.** Covers all 149 distinct fix commits of the 223 journal items.
+  - Source: the local bare clones (`Shared Data/api_research_upstream`). No network was used.
+  - Columns: owner/name, parents, committer and author dates, subject, changed files.
+  - All 149 commits were found.
+- **`coverage.py` → `coverage_output.txt`, `coverage_items.csv`.**
+  - **Direction keys, checked mechanically.**
+    - Every SPEC fix touches a file in its package's `contract/` tree (124/124).
+    - 97 of 98 IMPL fixes touch a file in the `impl/` tree.
+    - Rule "contract-only touch ⇒ SPEC, impl-only touch ⇒ IMPL", applied to the 180 items where no single file is in both trees:
+      - agrees with the LLM-mined key on 140 items;
+      - is ambiguous on 40 (both trees touched, or neither);
+      - **contradicts it on 0**.
+    - The direction keys are therefore consistent with the developers' diffs wherever the diff alone decides.
+  - **Package coverage.**
+    - IMPL fixes touch the package's `impl/` files almost always: 27/27 DELIBERATE, 67/68 ACCIDENTAL. No difference by kind, so the miner's file choice cannot produce the kind association inside the IMPL arm.
+    - SPEC fixes touch `impl/` files only when they also changed code (49/124, including 20 annotation-style contracts where the contract is the code file).
+    - Package sizes are similar across direction × kind: median 3–4 implementation files and 1 contract file. The only exception is the six SPEC/ACCIDENTAL items, whose median is 1 implementation file.
+- **Caveats.**
+  - Test files are excluded by a path heuristic.
+  - "Touches a package file" is file-level, not hunk-level.
+  - The 40 ambiguous items need a hunk-level or human check (planned with the human validation).
+- **Contamination plan.** `fix_meta.csv` also provides the commit metadata that `open_models/CONTAM_PLAN.md` needs. It was built before the contamination runs, not after as the plan text says. It is not model input and does not depend on any model output. This is logged in `open_models/CONTAM_DEVIATIONS.md`.
