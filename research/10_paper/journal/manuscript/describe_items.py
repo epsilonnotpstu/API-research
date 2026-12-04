@@ -65,6 +65,29 @@ for k in ('gpt_kind', 'claude_kind'):
         rows.append(r)
     t = tab(rows, k)
     print(f"   {k}: DELIB->SPEC {t[0]}/{t[1]}  ACCID->SPEC {t[2]}/{t[3]}; risk difference {t[0]/t[1]-t[2]/t[3]:.3f}")
+print('\n== (6b) repository overlap between samples')
+rs = collections.defaultdict(set)
+for r in D: rs[r['repo']].add(r['sample'])
+multi = {k: sorted(v) for k, v in rs.items() if len(v) > 1}
+print(f"   repos in >1 sample: {len(multi)}; in 3 samples: {sorted(k for k, v in multi.items() if len(v) == 3)}; "
+      f"any overlap involving Q_E13: {any('Q_E13' in v for v in multi.values())}")
+print('   ', dict(sorted(multi.items())))
+
+print('\n== (7) mining funnel units (read-only on 08_experiments/E7_mining/key/review_decisions*.csv)')
+import sys; csv.field_size_limit(sys.maxsize)
+KEY = Path(__file__).resolve().parents[3] / '08_experiments' / 'E7_mining' / 'key'
+t45 = list(csv.DictReader(open(KEY / 'review_decisions.csv', encoding='utf-8')))
+print(f"   T45 (no reason codes): rows {len(t45)}; candidates {len({r['candidate_id'] for r in t45})}; "
+      f"status {dict(collections.Counter(r['review_status'] for r in t45))}")
+rows_tot = cand_tot = 0; both = []
+for f in ('review_decisions2.csv', 'review_decisions_t47.csv', 'review_decisions_t48.csv', 'review_decisions_t49.csv', 'review_decisions_t50.csv'):
+    rr = list(csv.DictReader(open(KEY / f, encoding='utf-8'))); c = len({r['candidate_id'] for r in rr})
+    rows_tot += len(rr); cand_tot += c
+    both += [r['reason'] for r in rr if r['reason_code'] == 'BOTH_CHANGED_TO_NEW_BEHAVIOUR']
+    print(f"   {f}: decision rows {len(rr)}; unique candidates {c}")
+print(f"   reason-coded rounds total: rows {rows_tot}; unique candidates {cand_tot}")
+print(f"   BOTH_CHANGED_TO_NEW_BEHAVIOUR rows {len(both)}; reason text mentions 'new behaviour' {sum('new behaviour' in x.lower() for x in both)}; "
+      f"mentions 'mismatch' {sum('mismatch' in x.lower() for x in both)}")
 print()
 d_impl = [r for r in D if r['gpt_kind'] == 'DELIBERATE' and r['direction'] == 'IMPL']
 print('   DELIBERATE->IMPL mismatch types (all):', dict(collections.Counter(r['mismatch_type'] for r in d_impl).most_common()))

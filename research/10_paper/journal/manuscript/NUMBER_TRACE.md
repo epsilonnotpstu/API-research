@@ -33,8 +33,8 @@ Paths are relative to `research/`. Abbreviations:
 
 | Claim | Source |
 |---|---|
-| 15 days, 13 industrial APIs, 63% of failures, 50% of faults | DRAFT l.58 ([P001]) |
-| >1,000 public specifications | DRAFT l.59 ([P004]) |
+| 15 days, 13 industrial APIs, 63% of failures, 50% of faults | DRAFT l.58 ([P001]) — ⚠️ not verified against P001 itself (AUDIT_P03 #9); supervisor to check |
+| >1,000 public specifications | DRAFT l.59 ([P004]) — ⚠️ not verified against P004 itself (AUDIT_P03 #9) |
 | 248 items, 174 fixes, 40 repositories | DRAFT l.10, l.39 |
 | 223 confirmatory items, five disjoint samples | RA l.1 |
 
@@ -154,7 +154,10 @@ Paths are relative to `research/`. Abbreviations:
 | 219 items; 0.422 (acc 0.557) vs 0.841 (acc 0.849); Claude 0.423 vs 0.891 | RA l.33, l.36 |
 | No-mention 108/130 vs 6/71, OR 48.6 [19.3, 122.6]; Claude 108/125 vs 2/69, OR 167.4 [43.0, 652.0] | RA l.34, l.37 |
 | Error-mention regex terms | `reanalysis.py` l.17 |
-| Funnel: 4,603; 134; 1,764; 989; 677; 348; 184; 0.58 | SEL l.7–8 |
+| Funnel: 4,603 decisions; 134; 1,764; 989; 677; 348; 184 (the 0.58 ratio was removed in revision 1) | SEL l.7–8 |
+| 4,498 unique candidates; S4 994 rows / 949 candidates; S5 1,007 / 947 | DI (7) |
+| First S1 round: 892 candidates, 15 accepted, 674 rejected, 203 deferred, no reason codes | DI (7) "T45" line |
+| 135 of 184 BOTH reason texts mention "new behaviour"; 4 mention "mismatch" | DI (7) last line |
 | Table 7 per-round rows | SEL l.2–6 |
 | Table 7 "Other" total 1,532 | derived: 593 + 300 + 146 + 221 + 272 = 1,532 (= 4,603 − 134 − 184 − 989 − 1,764) |
 | S5 947 of 12,832 (7.4%) | E13R "Sample"; Threats |
@@ -238,3 +241,25 @@ Paths are relative to `research/`. Abbreviations:
 - Corpus breakdown "E6 25, E7 45, T47 41, T48 40, T49 36, T50 61" (DRAFT l.39) replaced by Table 1.
 - Pooled E10 + E12 + E13 Fisher p = 4.2 × 10⁻¹⁶ and cluster p = 4.0 × 10⁻¹⁰ (DRAFT l.352): dropped, as both reviewers asked; replaced by the meta-analysis.
 - Pooled E10 + E12 numbers (DRAFT l.330): dropped as redundant.
+
+## Revision 1 (audit AUDIT_P03): new or changed numbers
+
+| Claim (section) | Source |
+|---|---|
+| GLMM planned model: 219 items, 35 repos, 147 fixes (GPT kinds); fix-cluster SD ≈ 49 (49.4) | `10_paper/journal/analysis/glmm_output.txt` (gpt_kind block) |
+| 0 of 147 fixes with mixed direction | `analysis/glmm_blme_output.txt` ("fixes with mixed direction: 0"); `analysis/GLMM_NOTE.md` |
+| Priors normal SD 2.5 (fixed effects), 10 (intercept) | `analysis/GLMM_NOTE.md` |
+| Fix-level penalised: 71/92 vs 4/55, OR 103.8 [22.2, 485.5] | `glmm_blme_output.txt` (gpt_kind fix-level line and 2×2: kind1 spec1 71, spec0 21; kind0 spec1 4, spec0 51) |
+| Fix-level Claude: 72/90 vs 2/54, OR 190.6 [35.1, 1034.9] | `glmm_blme_output.txt` (claude_kind block) |
+| BOTH item X17: GPT UNCLEAR, Claude ACCIDENTAL; S1 Claude accidental arm 0/12 or 1/12 | `analysis/items.csv` row X17; DI (1) (X_E7 Claude kinds ACCIDENTAL 12) and RA l.15 (0/11 without X17) |
+| 13 repositories in > 1 sample, three in three, none in S5 | DI (6b) |
+| Negative control Haldane OR 0.5 [0.1, 2.2] | derived from E14P l.5 counts (22/44 vs 6/9): a = 22.5, b = 22.5, c = 6.5, d = 3.5; OR = 0.54; SE = 0.727; CI exp(ln 0.54 ± 1.96·0.727) = [0.13, 2.24]; agrees with AUDIT_P03 #52 |
+| Elicitation 62/137 (45%): DIFFERENT 54 (39%), PARTIAL 3, NONE 5 | E14S l.2 (J3) |
+| Codebook misattributions 2/28 per labeller; abstained 15/28 and 13/28; bound 10% | E4R primary table and "মানদণ্ড" P1 |
+| Pilot: 11 rule-applied labels; adjudication recorded as human; one relabel delegated to LLM | `08_experiments/E2_labelling/FINAL_LABELS.md` l.10, l.23, l.58 |
+| 67/67 and 0.956 include the 25 Phase I items (W1 wrote for 70 items) | E8R runs table (W1 67 + 3 NONE) |
+| OM deviation: 15 GB GPU; qwen2.5:14b-instruct Q4_K_M; llama3.1:8b-instruct q8_0; 45,000 vs 60,000 characters | `10_paper/journal/open_models/OM_DEVIATIONS.md` D1; OMP |
+| CONTAM: probes, H-C1–H-C4, majority rate 0.559 (124/222) | `10_paper/journal/open_models/CONTAM_PLAN.md`; frozen in `contam_plan_freeze.sha256` |
+| Two CC BY-NC 4.0 items (one in S2, one in S3) | `10_paper/LICENSE_REVIEW.md` l.43 (W15), l.57 (V14) |
+| H-HV-3 against GPT kinds only | HVP H-HV-3 |
+| Pre-registered cluster criterion in S4, S5, cross-family re-coding; S3 cluster table post hoc | `E12_PLAN.md`, `E13_PLAN.md` l.27, `E11_PLAN.md` l.45–46; E10R "Exploratory" item 3 |

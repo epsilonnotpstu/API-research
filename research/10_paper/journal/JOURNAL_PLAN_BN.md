@@ -59,6 +59,17 @@ Claude, ২০২৬-১২-০৩। দুটি স্বাধীন review-
    - Post-hoc negative control: যেখানে blind writer অন্য একটি divergence বর্ণনা করেছে, সেখানে কোনো association নেই (p = ০.৯০)।
    - ফলে আপত্তি B-এর উত্তর এখন সব confirmatory নমুনায় আছে।
 
+6. **২০২৬-১২-০৪/০৫ (claude-pstu-র সাথে যৌথ কাজ):**
+   - **WP3 GLMM:** Colab-এ চালানো হয়েছে। Plan করা model ভেঙে পড়েছে, কারণ direction fix-স্তরের বৈশিষ্ট্য।
+     - Post-hoc penalised fix-level model: OR ১০৪ [২২, ৪৮৬] (GPT kind), ১৯১ [৩৫, ১০৩৫] (Claude kind)।
+     - বিস্তারিত: `analysis/GLMM_NOTE.md`।
+   - **WP4 open model:** Colab T4-এ চলছে (qwen2.5:14b আর llama3.1:8b; deviation D1)।
+     - Contamination check-এর plan আগেই freeze করা: `open_models/CONTAM_PLAN.md`।
+   - **WP9:** manuscript v1 তৈরি (`manuscript/R1_emse.md`, ~১৪.৭ হাজার শব্দ)।
+     - একটি স্বাধীন audit হয়েছে (`AUDIT_P03.md`), সেই অনুযায়ী revision চলছে।
+     - ⚠️ Audit একটা ভুল ধরেছে: ১৮৪টি "BOTH_CHANGED" candidate আসলে `BOTH_CHANGED_TO_NEW_BEHAVIOUR`। মানে দুই দিকই নতুন আচরণ নিয়েছে, পুরোনো mismatch মেরামত হয়নি। তাই আপত্তি C-এর বর্ণনা নতুন করে লিখতে হবে।
+   - **WP7:** plan আর script-এর খসড়া চলছে (`08_experiments/E15_ecosystems/`)।
+
 ## ৪. কাজের পরিকল্পনা (work packages; মূল্য আর পরিশ্রম অনুযায়ী সাজানো)
 
 | WP | কাজ | কোন আপত্তির উত্তর | কে বা কী লাগবে | আনুমানিক সময় |
