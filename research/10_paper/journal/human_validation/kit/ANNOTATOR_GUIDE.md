@@ -57,3 +57,14 @@ One short sentence, with the file and line you relied on.
 - নিশ্চিত না হলে UNCLEAR দিন।
 - কোন দিকটা ঠিক, সেটা বিচার করবেন না।
 - কোনো AI ব্যবহার করবেন না, আর অন্য annotator-এর সাথে আলোচনা করবেন না (calibration-এর ১০টি item বাদে)।
+
+## Amendment 1 (2026-12-05): cue-free items `F01`–`F24`
+- Code these **after** you finish the 120 main items. Use `annotator_A_cuefree.csv` or `annotator_B_cuefree.csv`.
+- The task and the rules are exactly the same. The only difference: the proposition (in `cuefree_items.csv`) was written by a different author, who described only observable behaviour. It may be phrased differently from the main items.
+- Some of these items may resemble main items from the same repository. Judge each item only from its own material.
+- Disagreements are settled by joint discussion between the two annotators, after both sheets are complete. Record them in `adjudication_cuefree.csv`.
+
+### বাংলা
+- প্রথমে মূল ১২০টি item শেষ করুন। তারপর `F01`–`F24` (cuefree_items.csv) একই নিয়মে কোড করুন। শিট: `annotator_A_cuefree.csv` / `annotator_B_cuefree.csv`।
+- এই item-গুলোর proposition অন্য একজন লেখক লিখেছেন, যিনি শুধু দৃশ্যমান আচরণ বর্ণনা করেছেন।
+- দুজনের শিট পুরো হওয়ার পরে মতভেদ আলোচনা করে মীমাংসা করুন, আর `adjudication_cuefree.csv`-এ লিখুন।
