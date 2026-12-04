@@ -1,0 +1,12 @@
+# P01 revision 1 (same chat; you wrote the manuscript)
+
+An independent auditor (separate context) checked every claim. Read `10_paper/journal/manuscript/AUDIT_P03.md` in full (scratch scripts in `audit_work/`).
+
+## Do
+1. **Fix every ERROR, MINOR and UNSUPPORTED-WORDING item** in `R1_emse.md`. Where you disagree with the auditor, re-check the source yourself; if you still disagree, keep your text and explain why in a new section "Audit responses" in `DECISIONS.md` (item number, your evidence). Do not silently skip any item.
+   In particular (auditor's top items): per-sample verdicts of the blind re-description (only S5 passed alone); the BOTH_CHANGED selection framing (184 candidates are `BOTH_CHANGED_TO_NEW_BEHAVIOUR`, i.e. both sides adopted new behaviour — reframe the threat accordingly, and do not claim "0.58 of mismatch-resolving candidates changed both"); "five disjoint pre-registered samples" (S2 has no pre-registered test of its own — state precisely); cluster-table labels; repository overlap (13 repos in >1 sample; the bootstrap resamples repositories within sample — adjust "cluster-robust" wording or describe exactly); memorisation probes are now planned (`10_paper/journal/open_models/CONTAM_PLAN.md`, frozen in `contam_plan_freeze.sha256`, run pending → `[[PENDING-CONTAM: …]]`); open-model tier (`open_models/OM_DEVIATIONS.md` D1: Colab T4, qwen2.5:14b + llama3.1:8b, below the pre-registered fallback tier; say so); codebook misattribution; X17 under Claude kinds; the negative-control wording (only 9 accidental items, OR 0.5 [0.1, 2.2] — describe as consistent with, not as showing); §6.1 provenance of 11/15 vs 0/10; mining-funnel counts (unique candidates vs review rows; S5 947 vs 1,007; T45 round).
+2. **Fill the GLMM placeholders** from `10_paper/journal/analysis/GLMM_NOTE.md`, `glmm_output.txt`, `glmm_blme_output.txt`: the planned GLMM is degenerate (direction is fix-level; 0 of 147 fixes mixed; cluster SD ≈ 49); post-hoc penalised fix-level GLMM OR 103.8 [22.2, 485.5] (GPT kinds; 71/92 vs 4/55 fixes) and 190.6 [35.1, 1034.9] (Claude kinds). Label post hoc. Keep the meta-analysis + bootstrap as primary.
+3. Update `NUMBER_TRACE.md` and `RESPONSE_MAP.md` for every changed number/claim.
+4. Same hard rules as before (no invented numbers; only edit files in `10_paper/journal/manuscript/`; no git).
+
+Reply with: counts of audit items fixed / disputed, list of disputed items with one-line reasons, new word count.
