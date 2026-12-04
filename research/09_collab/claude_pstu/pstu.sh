@@ -13,7 +13,7 @@ RESUME=()
 source ~/.zshrc >/dev/null 2>&1
 cd "$HERE/../.."   # repo research/ root
 claude-pstu -p "${RESUME[@]}" --output-format json --permission-mode acceptEdits \
-  --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(ls:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(grep:*),Bash(find:*),Bash(sha256sum:*),Bash(/usr/bin/python3:*),Bash(python3:*),Bash(mkdir:*),Bash(diff:*)" \
+  --allowedTools "${EXTRA_TOOLS:-}Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(ls:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(grep:*),Bash(find:*),Bash(sha256sum:*),Bash(/usr/bin/python3:*),Bash(python3:*),Bash(mkdir:*),Bash(diff:*)" \
   < "$PROMPT_FILE" \
   > "$HERE/logs/${NAME}_${TS}_result.json" 2> "$HERE/logs/${NAME}_${TS}_stderr.txt"
 RC=$?

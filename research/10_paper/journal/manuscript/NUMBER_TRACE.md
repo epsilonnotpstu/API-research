@@ -263,3 +263,44 @@ Paths are relative to `research/`. Abbreviations:
 | Two CC BY-NC 4.0 items (one in S2, one in S3) | `10_paper/LICENSE_REVIEW.md` l.43 (W15), l.57 (V14) |
 | H-HV-3 against GPT kinds only | HVP H-HV-3 |
 | Pre-registered cluster criterion in S4, S5, cross-family re-coding; S3 cluster table post hoc | `E12_PLAN.md`, `E13_PLAN.md` l.27, `E11_PLAN.md` l.45–46; E10R "Exploratory" item 3 |
+
+
+## Revision 2 (Review 3, P05): new or changed numbers
+
+New abbreviations: **INC** = `10_paper/journal/analysis/incremental_output.txt`; **INCN** = `analysis/INCREMENTAL_NOTE.md`; **CE** = `analysis/counterexamples.csv`; **TT** = `analysis/type_taxonomy.csv`; **COV** = `10_paper/journal/fixmeta/coverage_output.txt`; **FMN** = `fixmeta/FIXMETA_NOTE.md`; **FM** = `fixmeta/fix_meta.csv`; **R2C** = `manuscript/rev2_checks_output.txt` (script `rev2_checks.py`, this folder, post hoc, read-only on `items.csv`, `fix_meta.csv`, `E2_labelling/e14_match/match_J3.csv`, `match_J4.csv`); **SELO** = `analysis/selection_output.txt`; **CP** = `open_models/CONTAM_PLAN.md`; **E15P** = `08_experiments/E15_ecosystems/E15_PLAN.md`.
+
+Section numbers below are those of revision 2 (old §6 → §5, §7 → §6, §8 → §7, §9 → §8, §10 → §9, §11 → §10, §12 → §11; old §5 → Appendix B; old §6.5 → Appendix C; old Table 7 → Table D1).
+
+| Claim (section) | Source |
+|---|---|
+| Headline RD 0.733 [0.611, 0.840], pooled repository bootstrap, 10,000 reps, seed 1, 36 repos (abstract "0.73 (0.61–0.84)", §4.5, Table 4, §5 answer, §10) | INC §3 "GPT kinds (S1-S5), item-level" |
+| Fix-level 71/92 vs 4/55, RD 0.699 [0.567, 0.812] (Table 4, §5 answer "0.70 [0.57, 0.81]") | INC §3 "GPT kinds, fix-level" |
+| Claude item 118/138 vs 2/74, RD 0.828 [0.721, 0.915]; fix 72/90 vs 2/54, RD 0.763 [0.627, 0.880] (Table 4) | INC §3 Claude blocks |
+| Pooled-table Haldane OR 45.4 [18.4, 246.6] (shown 247) and Claude 167.6 [52.6, 1359.1] (shown 168 [53, 1359]) | INC §3 |
+| Within-sample bootstrap RD [0.618, 0.833] (§5.3) | RA (as in revision 1); repeated in INC §3 last line |
+| No fix commit in more than one sample; 13 of 36 repos shared (§4.5) | INC §3 header lines |
+| DL OR 40.3 [14.9, 109.4], 98.2 [29.4, 327.9]; MH 83.4, 346.8; Q 2.67, 2.22 (§5.3, now secondary) | RA (unchanged) |
+| "fix-level variance not identifiable" replaces "SD ≈ 49" (§5.3) | `analysis/glmm_output.txt` (unchanged; number dropped per Review 3 minor 11) |
+| Pooled leave-one-repository-out RD 0.719–0.756 (§5.2) | R2C §1 (GPT kinds; min without fineract, max without kratos) |
+| Deliberate arm by type: route 11/11, enum 11/11, auth/scope 9/9, required/optional 7/7 (= 38/38); response schema 48/59; status 8/15; parameter name/location 6/12 (abstract, §5.4, §8.1, §8.4, §10) | INC §1 gpt_kind type table (DELIB->SPEC column); TT for the mapping |
+| 9 coarse types from 67 labels; disclosure that the analyst had read the review (§6.6) | INCN §1; INC §1 header |
+| MH OR by type 48.7 [16.7, 141.7]; crude 45.4; MH RD 0.695 (shown 0.70); pooled-boot MH RD [0.542, 0.813] (shown [0.54, 0.81]); LOO-repo OR ≥ 39 (39.3–87.8); fine labels 52.9 [7.3, 383.1] (§6.6) | INC §1 gpt_kind |
+| LOO log-loss: kind 0.423, type 0.629, fine 0.475; kind added to type +0.232 [0.120, 0.337] (shown 0.23 [0.12, 0.34]; naive-Bayes combination, see DECISIONS D27); added to fine labels +0.071 [0.018, 0.124]; type added to kind +0.036 [−0.016, 0.093] ("nothing reliable") (§6.6) | INC §1 gpt_kind prediction block |
+| Kind rule = LLM-forced on 22/37 (V), 36/36 (U), 54/61 (Q) = 112/134 (§6.6) | INC §2 gpt_kind |
+| MH OR across LLM strata 8.9 [2.5, 31.1]; 9 kind-right/LLM-wrong items all fix V_E10:P2C11972; without that repository LLM-IMPL stratum 0/9 vs 3/47; fix-level MH OR 1.4 [0.1, 15.5]; 86 fixes; log-loss gain +0.044 [−0.063, 0.171] (shown 0.04 [−0.06, 0.17]) (§6.6) | INC §2 gpt_kind |
+| Direction keys: SPEC fixes touch contract tree 124/124; IMPL fixes touch impl tree 97/98; file-level rule on 180 items: agree 140, ambiguous 40, contradict 0 (abstract "checked", C3, §6.5, §9.1) | COV; FMN |
+| Package coverage: IMPL DELIB 27/27, IMPL ACCID 67/68 touch impl/; SPEC touch impl/ 49/124 (20 same-file annotation cases); median package size 3–4 impl / 1 contract; SPEC-ACCID median 1 (§6.5) | COV ("[SPEC]", "[IMPL]", "Package size" blocks); FMN |
+| Counter-examples DELIB→IMPL 27/145, 21 fixes, 15 repos, max 4 per repo (flagr); by type 7/15, 6/12, 11/59, 1/17, 2/4, 0 in route/enum/auth/required; contract kind spec_file 12/54, openapi 8/50, annotations 5/34; Claude 4 ACCIDENTAL + 3 UNCLEAR (§8.3) | INC §4 DELIBERATE -> IMPL block; CE |
+| Typical cases (success status differs; single object vs array; header/filter parameter) (§8.3) | CE rows X35/X39 (status), X66 (array vs single), W03/W12 (header), W24 (filter): descriptive paraphrase of the miner's propositions |
+| ACCID→SPEC 6/74, 4 fixes, 4 repos (kratos, harbor, dockstore, answer); types 3 request-body validation, 2 response schema, 1 parameter location; Claude agrees on 2/6; miner confidence 2 on 5/6 (§8.3) | INC §4 ACCIDENTAL -> SPEC block; CE |
+| Post-release split: cut-off 2024-09-19 (qwen2.5 release); 81 of 222 SPEC/IMPL items, 53 fixes, 24 repos; dates for 222/222; median 2023-03-30; range 2016-02-09 to 2026-11-08 (§6.4, §9.2) | R2C §3 (committer dates from FM); CP l.69 (release-date table). No kind × direction table computed on these items. |
+| Items from shared repositories per sample: S1 28/45, S2 41/41, S3 30/40, S4 26/36, S5 0/61; total 125/223 (§9.3) | R2C §2 |
+| SAME rate by original GPT kind: DELIBERATE 49/84, ACCIDENTAL 26/50 (§6.3) | R2C §4 |
+| Matchers both DIFFERENT on 54/54 of J3's DIFFERENT; J4 DIFFERENT 57 (§6.3) | R2C §4 |
+| Funnel "Other" 1,532 = 677 + 348 + 183 + 135 + 105 + 10 + 74 (Table D1 caption) | SELO l.7 |
+| "Every PASS verdict had at least 10 items in each arm" (§4.5) | smallest PASS arms: E8b pooled accidental 10 (§6.2); S1 accidental 11, S3 13 (Table 3); S4 GPT 17/19, Claude 17/17; S5 18 (Table 3, §6.4); cross-family 39; E14 26 (Table 5) |
+| Optional stopping: p = 1.8 × 10⁻⁶ < α/2 = 0.025 (§9.2) | E8b p (revision-0 trace: E8R) ; α split is arithmetic |
+| Table 8 values rounded to two decimals (0.845→0.85, 0.896→0.90, 0.903→0.90, 0.766→0.77, 0.575→0.58, 0.639→0.64, 0.646→0.65, 0.702→0.70, 0.744→0.74, 0.917→0.92, 0.820→0.82, 0.371→0.37); coverage 0.98 / 0.96 in pooled row | revision-0 trace rows for Table 8 (E9R, E10R, E12R, E13R); coverage from §7.2 text (unchanged) |
+| Intro pilot paragraph: 26 of 161 harness violations; 30 of 112 needed both sides | revision-0 trace for old §5 (E1/E2 sources), unchanged numbers |
+| E15 status "drafted for pre-registration; not run" (§8.5, §9.3, §10) | E15P "Status" paragraph |
+| Removed: "fix-cluster SD ≈ 49"; I² from abstract and §10; within-sample RD as headline; P015 citation sentence in §3.1 | — |

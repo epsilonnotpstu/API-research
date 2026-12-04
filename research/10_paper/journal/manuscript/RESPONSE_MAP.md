@@ -127,3 +127,87 @@ All 35 non-OK audit items (8 ERROR, 6 UNSUPPORTED-WORDING, 17 MINOR, 4 UNVERIFIA
 - R2-M5 (pre-registration status): S2 has no per-sample pre-registered test (§4.1, Table 3, §6.2, §10.4, §11, Table A2). Cluster tests: primary criterion in S4, S5 and the cross-family re-coding; S3 cluster table post hoc (§4.5, Table 3).
 - R2-M4: funnel units corrected (decision rows vs candidates; first S1 round without reason codes), Table 7.
 - R2-M9 / minor 28: licence statement for the two CC BY-NC items (§12).
+
+
+## Revision 2: Review 3 (`REVIEW_3_P05.md`)
+
+Section numbers are those of revision 2 (old §5 → Appendix B; §6–§12 → §5–§11; old §6.5 → Appendix C; old Table 7 → Table D1). RQs renumbered: old RQ2/RQ3/RQ4 → RQ1/RQ2/RQ3; old RQ1 (pilot) → Appendix B. "Not done" items are explained in `DECISIONS.md`, "Review 3 responses".
+
+### Major concerns
+
+| ID | Concern | Response | Where |
+|---|---|---|---|
+| R3-M1.1 | Package coverage of fix-touched files by direction × kind | Done (post hoc, `coverage.py`): IMPL DELIB 27/27, ACCID 67/68; sizes similar | §6.5 "The miner's choice of package files", §9.1 |
+| R3-M1.2 | Rebuild packages mechanically and re-run | Not done (needs new LLM runs); stated as the only way to close the path | §6.5, §9.1; DECISIONS R3 table |
+| R3-M1.3 | State the threat in §4.3 | Done | §4.3 "Packages" |
+| R3-M2.1–2 | Kind within an a priori divergence-type taxonomy | Done (post hoc): MH OR 48.7 [16.7, 141.7]; log-loss gain 0.23 [0.12, 0.34]; disclosure that the taxonomy is not fully blind | §6.6, §5.4 |
+| R3-M2.3 | Kind × direction conditional on LLM-forced | Done: not demonstrable (9 items, one fix); reframed kind as explaining what the LLM guess tracks | §6.6, abstract, C4, §7 answer, §8.4, §10 |
+| R3-M3.1 | Mechanical check of direction keys | Done: 140 agree / 40 ambiguous / 0 contradict (180 items) | §6.5, §9.1, C3 |
+| R3-M3.2 | Human audit of keys and acceptance | Partly: 40 undecided items planned for a hunk-level or human check with HV; acceptance audit not done | §9.1, §9.3 |
+| R3-M3.3 | Code 40 BOTH_CHANGED rejections | Not done; still planned | §6.5, §9.3 |
+| R3-M4.1 | Repository bootstrap pooled across samples as primary | Done: RD 0.733 [0.611, 0.840]; fix level 0.699 [0.567, 0.812] | abstract, §4.5, Table 4, §5 answer, §10 |
+| R3-M4.2 | Sparse-data method; promote penalised model | Partly: DL demoted to secondary; MH-by-sample shown via pooled bootstrap in INC; penalised model kept as check (disputed, see DECISIONS) | §5.3 |
+| R3-M4.3 | Drop I² from abstract | Done (also dropped from §10) | abstract, §5.3, §10 |
+| R3-M4.4 | RD first, OR second | Done | Table 4, §5.3, abstract |
+| R3-M5.1 | Accidental arm nearly definitional; say so in §1 and §9.4 | Done | §1.1, §5.4, §8.4, abstract, §10 |
+| R3-M5.2 | Systematic qualitative analysis of 33 counter-examples | Partly: descriptive analysis by type, contract style, repository, Claude disagreement, miner confidence (`counterexamples.csv`); human open coding not done, named as next step | §8.3, §10 |
+| R3-M5.3 | Reconsider title | Done: "Spec or Bug? Divergence Kind and the Side Developers Repair When a REST API and Its Contract Disagree" | title |
+| R3-M6.1 | Report fix-date distribution and S-post size | Done: 81/222 items, 53 fixes, 24 repos after 2024-09-19; median 2023-03-30; no result | §6.4, §9.2 |
+| R3-M6.2 | Make GPT kinds on S-post prominent | Done (to be reported with equal prominence; caveat on unrecorded cut-offs) | §6.4, §9.2 |
+| R3-M6.3 | Probes against proprietary models | Not done (no frozen design; owner decision) | DECISIONS R3 table |
+| R3-M6.4 | Contamination also for blind writers | Done | §9.2 |
+| R3-M7.1 | Frame OM as reproducibility artefact / lower bound | Done | §6.4, §10 |
+| R3-M7.2 | Truncation and parse failures prominently | Done (placeholder extended) | §6.4 |
+| R3-M7.3 | Run 32B tier | Not possible on current hardware; owner decision | DECISIONS R3 table |
+| R3-M7.4 | §11 must not say OM "completes" the evidence | Done | §10 |
+| R3-M8.1 | Cue-free human arm | Written as planned amendment, pending approval (`[[PENDING-HV-AMEND]]`) | §6.4 |
+| R3-M8.2 | Hypothesis-blind adjudicator; annotator-wise analyses | Written as planned amendment, pending approval | §6.4 |
+| R3-M8.3 | κ CI lower bound; AC1 | Not in text; forwarded to supervisor as a possible addition to the amendment | DECISIONS R3 table |
+| R3-M8.4 | Plan drafted by supervisor | Already disclosed; amendments added to the list | §9.2 |
+| R3-M8.5 | Recruitment, training, ethics | Still `[[AUTHORS: …]]` in §11 | §11 |
+
+### Minor concerns
+
+| ID | Response | Where |
+|---|---|---|
+| R3-m1 | Done: all reviewer references removed ("two independent reviews", "Reviewer 1 suggested", "Reviewers of an earlier version", "a reviewer also suggested") | §1.1, §6.5, §8.4, §9.2 |
+| R3-m2 | Done: §1.4 removed; one sentence in §11 ("the cover letter lists the differences") | §1.4 (now Structure), §11 |
+| R3-m3 | Partly: abstract reworked (I², MH OR, triage details removed; RD with CI; one robustness sentence). HV placeholder kept until HV completes | abstract |
+| R3-m4 | Done: uncited FDRRestTest, drift-tool and test-amplification sentences removed; RESTifAI kept with its arXiv key | §3.4 |
+| R3-m5 | Not done (cue rank not in `items.csv`) | DECISIONS |
+| R3-m6 | Placeholder `[[DATES-OF-USE]]` (git log needed; not run by us) | §4.3 |
+| R3-m7 | Done: BOTH paragraph is a footnote | §4.4 |
+| R3-m8 | Done: every PASS had ≥ 10 items per arm | §4.5 |
+| R3-m9 | Done: noise-floor dependence on replicates; 27% "indicative only" | Appendix B, §1 |
+| R3-m10 | Done: pooled LOO RD range 0.719–0.756 | §5.2 |
+| R3-m11 | Done: "non-identifiable", number dropped | §5.3 |
+| R3-m12 | Done: specificity → Appendix C | Appendix C |
+| R3-m13 | Partly: the three lists are explained (different purposes, all frozen in scripts); not unified because two are frozen instruments | §6.1 |
+| R3-m14 | Done: SAME by kind 49/84 vs 26/50 | §6.3 |
+| R3-m15 | Partly: matcher agreement on DIFFERENT (54/54); no examples (length) | §6.3 |
+| R3-m16 | Done: "Other" broken down | Table D1 |
+| R3-m17 | Partly: two decimals throughout; coverage in pooled row; verdicts pointed to Table A3; decided accuracy not added | Table 8 |
+| R3-m18 | Partly: cluster basis (2 of 21) in Table 8 row and §7.1 | Table 8, §7.1 |
+| R3-m19 | Done: "in our cue-ranked confirmatory samples" | §8.1 |
+| R3-m20 | Placeholder `[[AUTHORS: confirm deposit of the git history …]]` | §11 |
+| R3-m21 | Done: optional stopping named; α/2 bound (more conservative than Pocock) still passes | §9.2 |
+| R3-m22 | Done: items per sample from shared repositories | §9.3 |
+| R3-m23 | Done: archive lists SHA, dates, subject, changed files; full diffs `[[AUTHORS: …]]` | §11 |
+| R3-m24 | Baltes2026 verified in revision 0 (Crossref); arXiv2607_12101 and arXiv2609_27806 not re-verified in this round (flagged) | DECISIONS |
+
+### Section 5 and 6 suggestions (presentation)
+
+| Suggestion | Response |
+|---|---|
+| §5.1 incremental validity and pooled bootstrap | Done (§6.6, Table 4) |
+| §5.2 direction keys and package coverage | Done (§6.5) |
+| §5.3 HV amendments | Written as pending approval (§6.4) |
+| Cut ~2,000 words | Done: body (Introduction to Declarations) 14,299 → 13,993 words after adding ~1,500 words of new material; RQ1 → one paragraph in §1 + Appendix B; §1.4 removed; §6.5 → Appendix C; §8.1–8.2 → one paragraph (§7.1); Table 7 → Appendix D |
+| Merge §4.2 and §7.5 | Partly: funnel table moved to Appendix D; text kept in §6.5 |
+| Evidence-status table | Not done (length); Tables A2–A3 remain |
+| Figures: forest plot, PRISMA funnel, mosaic, pipeline diagram | Figure 2 spec revised (RD panel + OR panel); others not added (still specifications only) |
+| Figure 1 compact | Done |
+| Table 4 split | Done differently: 6 columns, RD first; τ², Q, MH to text |
+| Table 6 restructure | Not done |
+| Table 1 D/A/U duplicates Table 3 | Kept (convenience) |
+| Tables A1–A3 to supplementary | Kept as appendix; the decision is the editor's |

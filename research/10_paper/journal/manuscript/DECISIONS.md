@@ -96,3 +96,64 @@ Every non-OK row, plus OK rows that carried a suggestion. "Fixed" = text changed
 | 46, 58, 76 | OK (notes) | #58 regex list completed; #46 and #76 accepted as is (the auditor marked them acceptable). | §7.5 |
 
 **Counts.** 31 of 31 ERROR/UW/MINOR items fixed; of the 4 UNVERIFIABLE items, 1 resolved from a source (#33) and 3 kept with a flag because they cannot be checked inside the repository (#9, #15, #84). No item disputed; one numeric difference in method noted (#62: 135 vs 152, matching rule).
+
+
+## Revision 2 (Review 3, P05; 2026-12-05)
+
+- **D24 Title.** "Spec or Bug? Divergence Kind and the Side Developers Repair When a REST API and Its Contract Disagree". "What predicts" is dropped (Review 3 M5.3), because kind does not demonstrably add to an LLM's guess (§6.6).
+- **D25 Renumbering.** Old RQ1 (fuzzing pilot) became one paragraph in §1 plus Appendix B. RQ2–RQ4 became RQ1–RQ3, and RQ2e (incremental validity, post hoc) was added. Sections §6–§12 became §5–§11. Old §6.5 moved to Appendix C, and old Table 7 to Appendix D (Table D1). The renumbering was done mechanically: every "Section(s) N" reference was mapped by a script, with explicit cases 7.6 → 6.7, 8.1/8.2 → 7.1 and 8.3 → 7.2. The script printed the full mapping, which was checked. The revision-1 manuscript is kept as `R1_emse_rev1.md`.
+- **D26 Headline.** The primary interval is the pooled repository bootstrap of the risk difference. DL, MH, Q and the penalised model are secondary and appear in the §5.3 text. I² no longer appears in the abstract, §5.3 text or §10.
+- **D27 Log-loss figure.** The "+0.23 [0.12, 0.34]" given in the task matches INC's naive-Bayes type+kind model. The cell model ("cell→type") gives +0.242 [0.141, 0.342]. We report 0.23 because it was specified; both intervals exclude 0.
+- **D28 Contamination.** We report n = 81 for S-post, plus fixes, repositories and the date distribution, all from `rev2_checks.py`. No kind × direction table was computed on S-post, because that is the pending H-C4. The cut-off 2024-09-19 is the plan's latest open-model release date (CP l.69).
+- **D29 HV amendments.** They are written only as "planned amendment, pending approval", with `[[PENDING-HV-AMEND: …]]`. The text states that they are not part of the pre-registration until approved and frozen.
+- **D30 Placeholders added.** These are `[[PENDING-HV-AMEND]]`, `[[DATES-OF-USE]]`, and two `[[AUTHORS: …]]` items (full fix diffs; git-history deposit). Current counts: PENDING-HV 11, PENDING-HV-AMEND 1, PENDING-OM 8, PENDING-CONTAM 5, DATES-OF-USE 1, AUTHORS 4 (incl. byline), ARCHIVE-DOI 1.
+- **D31 Length.** The word count covers the body from "1 Introduction" to the end of "11 Declarations", before References. It is 13,993 words, against 14,299 in revision 1. Every cut is listed in RESPONSE_MAP (Revision 2, presentation). No number was dropped that the text still relies on. The P015 sentence in §3.1 was removed, and with it the [P015] key.
+- **D32 Counter-example examples.** These are paraphrases of the miner's propositions in `counterexamples.csv` (rows X35/X39, X66, W03/W12, W24). They introduce no new kind judgement and quote no upstream code.
+
+## Review 3 responses
+
+Every major and minor point, with its handling. "Not done" and "disputed" give the reason. The detail per item is in RESPONSE_MAP, "Revision 2".
+
+| Item | Status | Reason or note |
+|---|---|---|
+| M1.1 coverage | Done | `coverage.py` (FMN). |
+| M1.2 rebuild packages mechanically | **Not done** | It needs new packaging and LLM runs beyond this manuscript task. The text says that only mechanically rebuilt packages close the path (§6.5, §9.1). Recommended to the owner as the next robustness study. |
+| M1.3 threat in §4.3 | Done | |
+| M2.1–2.2 type taxonomy, kind within type | Done | The taxonomy is not fully blind: the analyst had read M2. This is disclosed in §6.6. |
+| M2.3 conditional on LLM | Done | The result is negative and reported as such. Kind is reframed throughout. |
+| M3.1 mechanical direction check | Done | The check is file-level, not hunk-level. The 40 ambiguous items are a stated limitation. |
+| M3.2 human audit | **Partly** | FMN plans a hunk-level or human check of the 40 undecided items with HV. A human audit of the acceptance decisions is not planned. Stated in §9.1 and §9.3. |
+| M3.3 code 40 BOTH rejections | **Not done** | Still planned (§6.5, §9.3). Not part of any frozen plan. |
+| M4.1, M4.3, M4.4 | Done | |
+| M4.2 sparse-data method; penalised model co-primary | **Disputed in part** | The fix-level penalised model has near-separation in the accidental arm (4/55; Claude 2/54), so its Wald interval (OR 103.8 [22.2, 485.5]) depends on the prior and is less robust than the bootstrap RD. We keep it as a check. MH statistics with a pooled repository bootstrap are in INC (MH RD 0.757 [0.615, 0.855]). They are not reported in the text, because the MH OR bound is infinite in 14% of resamples. A separate cluster-robust MH variance was not implemented (INCN §3). |
+| M5.1 definitional accidental arm | Done | |
+| M5.2 qualitative analysis of counter-examples | **Partly** | The descriptive, mechanical analysis is done (§8.3). Human open coding of diffs and messages is not done; it requires a human and is named as the next step (§8.3, §10). |
+| M5.3 title | Done | D24. |
+| M6.1, M6.2, M6.4 | Done | |
+| M6.3 probes against proprietary models | **Not done** | There is no frozen design for proprietary probes, and adding one is an owner decision under the pre-registration rules. Recommended to the owner. The text says the probes test the open models only. |
+| M7.1, M7.2, M7.4 | Done | |
+| M7.3 run 32B tier | **Not done** | The available GPU (15 GB) cannot run it (OM_DEVIATIONS D1). Owner decision: faculty PC or rented GPU. |
+| M8.1, M8.2 | Done as **planned amendment, pending approval** | As instructed. Nothing is presented as done. |
+| M8.3 κ CI lower bound, AC1 | **Not done in text** | Forwarded to the supervisor as a candidate third element of the HV amendment. The H-HV-1 placeholder already asks for the CI. |
+| M8.4 | Done (disclosure extended, §9.2) | |
+| M8.5 recruitment, ethics | **Open** | `[[AUTHORS: …]]` in §11. |
+| m1, m2, m4, m7–m12, m14, m16, m19, m21–m22 | Done | |
+| m3 abstract placeholder | **Disputed in part** | The density points are done. The HV placeholder must stay until HV is complete, because the result cannot be written before it exists. Submission is to wait for HV, as the reviewer says. |
+| m5 cue-rank terciles | **Not done** | `items.csv` holds no candidate rank. It would have to be joined from the frozen S5 pool and review logs, and that join has not been specified. Suggested as a supervisor task. |
+| m6 dates of use | **Placeholder** | It needs the git log, and the hard rules forbid running git. `[[DATES-OF-USE]]` is in §4.3. |
+| m13 one lexicon | **Partly** | Two of the three lists are frozen instruments (E14 banned list; leakage-check list), so they cannot be unified after the fact. §6.1 explains why they differ. |
+| m15 DIFFERENT examples | **Partly** | Matcher agreement was added (54/54). Examples were not added, for length and because they would quote writer propositions at length. |
+| m17 Table 8 | **Partly** | Decimals harmonised. Coverage was added for the pooled row; decided accuracy was not added, because it is not available per labeller for every row from one source. |
+| m18 S3 clusters in table | **Partly** | "2 of 21 clusters" was added to the row label. A full cluster table was not added. |
+| m20 deposit git history | **Placeholder** | `[[AUTHORS]]` in §11 (owner decision). |
+| m23 diffs in archive | **Placeholder** | Changed-file lists are archived. Full diffs are an owner decision (licences). |
+| m24 references | **Flag** | Baltes2026 was verified by Crossref in revision 0. arXiv2607_12101 and arXiv2609_27806 come from the existing bibliography and were not re-verified this round; check before submission. |
+| §6 evidence-status table | **Not done** | Length. Tables A2–A3 serve this purpose. |
+| §6 figures (PRISMA, mosaic, pipeline) | **Not done** | Figures 1–2 remain specifications. Figure 1 was compacted, and Figure 2 now has an RD panel. Drawing the figures is left to the conversion to svjour3. |
+| §6 Table 6 restructure | **Not done** | Length and time. Suggested for the next round. |
+
+**Disputed points (summary).**
+1. M4.2: the penalised fix-level model is not promoted to co-primary, because of near-separation.
+2. m3: the HV placeholder stays in the abstract until HV is complete.
+
+Everything else is done, partly done for a stated reason, or left as a placeholder for an owner decision.
