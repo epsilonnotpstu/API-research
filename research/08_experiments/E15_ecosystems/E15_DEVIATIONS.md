@@ -70,3 +70,12 @@
   - E15TS000439: the operation path does not match the contract key at the parent.
   - E15TS000921: the privacy scan.
   - Each correction is disclosed below as P07 reports it.
+
+### ED7 resolution (2026-12-05): corrections applied, packages built (F4)
+- P07's corrected records are in `key/e15_items_corrections/`.
+  - **E15PY000545: corrected.** Only "a fixed default" was changed to "a constant default" in the proposition; the meaning is the same.
+  - **E15TS000439: withdrawn.** The divergence is exactly that the documented path lacks `{phone}`, so the projection cannot select it.
+  - **E15TS000921: withdrawn.** The projected contract excerpt itself trips the privacy scan (category `structured_private_value`), and no record field can avoid it.
+- **How the corrections were applied.** The three original records were moved, unchanged, to `key/e15_items_superseded/`, and the corrected E15PY000545 was placed in `key/e15_items/`. Hashes of all three folders are in `e15_review_freeze_corrections.sha256`, an addendum to F3.
+- **Result.** 64 items in total: ts 32 (34 − 2 withdrawn; both are wppconnect items) and py 32. `build_e15.py --stage items` and `--stage verify` succeeded (verified true, 313 files), and F4 is in `e15_packages_freeze.sha256`.
+- **Timing.** No blind role had started.
