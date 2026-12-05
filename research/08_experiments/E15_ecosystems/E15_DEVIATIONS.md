@@ -36,3 +36,8 @@
 - **Correction:**
   - For E15PY000929, the third facet is staged before `finish`, so the frozen byte-order rule makes the choice.
   - For earlier candidates, P07 reports every finished candidate where more valid operations existed than were staged. The count goes in the E15 report as a disclosed deviation. Finished candidates are not unwound.
+- **ED5 detail:** the repository that reached REPO_CAP was spoo-me/spoo (via E15PY000929). The patched `finish` kept 2 operations and capped 0.
+- **ED6 audit result (P07, turn 9):** no finished candidate left a valid operation unstaged.
+  - The only extra facets were the 2 same-operation collisions already recorded under ED2: E15TS000429 and E15PY000113.
+  - E15TS000015 staged 3 operations, and the script capped 1 (FIX_CAP), as intended.
+  - On E15PY000929, the third facet turned out not to be a valid parent mismatch: its route is excluded from the schema, and part of it is redacted. ED6 therefore had no effect on any item.
