@@ -48,3 +48,25 @@
 - **Effect on items: none.** A duplicate cannot add an item, because of the dedupe ruling. Decisions are append-only, so the record is not changed.
 - In the reason-code counts of the review report, this decision will be listed as a duplicate of E15TS001077.
 - Before deciding any candidate, the miner must now check whether its `patch_sha256` matches a candidate that has already been decided.
+
+### Note (2026-12-05, supervisor, at F3): plan-freeze check after ED5
+- `sha256sum -c e15_plan_freeze.sha256` reports exactly one failure: `review_e15.py`. This is the ED5 patch, and the current hash is the 9eb8a784… recorded in ED5.
+- F0 is left unchanged. The patched hash is recorded in `e15_plan_freeze_ed5_addendum.sha256`.
+- The scoring gate in RUNBOOK §8 is applied as follows:
+  - every F0 entry must be OK except `review_e15.py`;
+  - `review_e15.py` must be OK against the addendum.
+
+## ED7 (2026-12-05, supervisor, before any package existed): exact-path precedence in the JSON contract projection
+- **What happened.** `build_e15.py --stage items` refused E15TS000311 with "Cannot identify operation in large JSON contract".
+  - The inherited `E7_mining/build.py:project_json` selects path keys with `target == p or target.endswith(p)`.
+  - For `GET /queues/{name}/jobs`, both `/queues/{name}/jobs` and `/jobs` qualify, so the requirement of a single candidate fails. The item record is correct; the matching rule is too loose.
+- **Change.** `build_e15.py` gets an adapter in the same way as the existing `project_yaml` adapter. When the operation's path is an exact key of `paths`, the adapter passes exactly that key's pointers (`/paths/<p>/<method>`, plus `/paths/<p>/parameters` if present). These are the pointers the default branch copies. Otherwise the original function runs unchanged.
+  - Every item that already built gets the same excerpt, because its single candidate was the exact key or was found by the unchanged branch.
+  - `test_e15.py` passes 40/40.
+  - The `build_e15.py` hash is appended to `e15_plan_freeze_ed5_addendum.sha256`.
+- **Timing.** No package, writer, matcher or coder output existed. The items stage writes nothing until it succeeds, apart from the random shuffle salt, which is not related to any outcome.
+- **The other three refusals are handled by P07 with corrected item records, as the runbook requires.**
+  - E15PY000545: a forbidden legacy word in the miner proposition.
+  - E15TS000439: the operation path does not match the contract key at the parent.
+  - E15TS000921: the privacy scan.
+  - Each correction is disclosed below as P07 reports it.

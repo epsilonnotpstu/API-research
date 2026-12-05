@@ -245,9 +245,24 @@ def base_builder():
                 operation = method + ' ' + mounted[0][1]
         return original_project_yaml(raw, path, operation, fragments)
 
+    original_project_json = B['project_json']
+
+    def project_json(raw, path, operation, fragments=()):
+        # ED7 (2026-12-05): build.py matches `target == p or target.endswith(p)`, so a shorter key such as '/jobs'
+        # also matches '/queues/{name}/jobs'. When the operation's path is an exact key, select exactly that key
+        # (same pointers the default branch copies); otherwise the original behaviour is unchanged.
+        if not fragments:
+            method, target = operation.split(' ', 1)
+            paths = json.loads(raw).get('paths', {})
+            if target in paths:
+                esc = target.replace('~', '~0').replace('/', '~1')
+                fragments = (f'/paths/{esc}/{method.lower()}',) + ((f'/paths/{esc}/parameters',) if 'parameters' in paths[target] else ())
+        return original_project_json(raw, path, operation, fragments)
+
     g = B['prepare'].__globals__
     g['sanitize'] = sanitize; g['helper_selection'] = helper_selection
     B['contract_files'].__globals__['project_yaml'] = project_yaml
+    B['contract_files'].__globals__['project_json'] = project_json
     return B, MINE
 
 
