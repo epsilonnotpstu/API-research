@@ -1,0 +1,37 @@
+items 222; SPEC 124; majority-class rate 0.559
+
+== coder O1 (qwen2.5-14b-instruct-long); parse failures {'fam': 6, 'commit_named': 1}
+   H-C1 dir_bare accuracy 98/222 = 0.441 vs 0.559; binomial p=1 -> no signal; within-repo permutation p=1; answered SPEC 0; remembered=yes 0
+   H-C2 dir_named 104/222 vs dir_anon 102/222; discordant 3:1; exact McNemar one-sided p=0.312 -> no signal
+   H-C3 subject DiD (named - anon excess over same-repo fixes): n=213, mean 0.0149, sign-flip p=0.0267; named near-exact (F1>=0.8) 0/222, exact 0 (threshold 11.1) -> SIGNAL
+   (secondary) changed-path DiD: n=213, mean 0.0120, p=0.0685
+   per repo (items/near-exact/exact): Iced-Latte 10/0/0; answer 4/0/0; apicurio-registry 10/0/0; authelia 3/0/0; basyx-java-server-sdk 5/0/0; casdoor 1/0/0; cwms-data-api 10/0/0; datarhei-core 6/0/0; dependency-track 4/0/0; ditto 10/0/0; dockstore 10/0/0; fess 5/0/0; fineract 10/0/0; flagr 8/0/0; gravitee-api-management 10/0/0; halo 1/0/0; harbor 10/0/0; harness 2/0/0; hydra 10/0/0; kapua 10/0/0; keto 9/0/0; keycloak 2/0/0; kratos 10/0/0; microcks 1/0/0; nessie 5/0/0; nifi 5/0/0; open-banking-gateway 5/0/0; pay-publicapi 3/0/0; photoprism 3/0/0; polaris 2/0/0; rhsm-subscriptions 10/0/0; service-api 10/0/0; strimzi-kafka-bridge 10/0/0; traccar 5/0/0; tyk 3/0/0
+   (descriptive) fam: owner/name identified for 15/35 repositories
+   (descriptive) proposition-only direction accuracy (dir_anon) 0.459
+
+== coder O2 (llama3.1-8b-instruct-q8_0-long); parse failures 0
+   H-C1 dir_bare accuracy 98/222 = 0.441 vs 0.559; binomial p=1 -> no signal; within-repo permutation p=1; answered SPEC 0; remembered=yes 0
+   H-C2 dir_named 98/222 vs dir_anon 98/222; discordant 0:0; exact McNemar one-sided p=1 -> no signal
+   H-C3 subject DiD (named - anon excess over same-repo fixes): n=213, mean -0.0099, sign-flip p=0.842; named near-exact (F1>=0.8) 0/222, exact 0 (threshold 11.1) -> no signal
+   (secondary) changed-path DiD: n=213, mean 0.0188, p=0.0153
+   per repo (items/near-exact/exact): Iced-Latte 10/0/0; answer 4/0/0; apicurio-registry 10/0/0; authelia 3/0/0; basyx-java-server-sdk 5/0/0; casdoor 1/0/0; cwms-data-api 10/0/0; datarhei-core 6/0/0; dependency-track 4/0/0; ditto 10/0/0; dockstore 10/0/0; fess 5/0/0; fineract 10/0/0; flagr 8/0/0; gravitee-api-management 10/0/0; halo 1/0/0; harbor 10/0/0; harness 2/0/0; hydra 10/0/0; kapua 10/0/0; keto 9/0/0; keycloak 2/0/0; kratos 10/0/0; microcks 1/0/0; nessie 5/0/0; nifi 5/0/0; open-banking-gateway 5/0/0; pay-publicapi 3/0/0; photoprism 3/0/0; polaris 2/0/0; rhsm-subscriptions 10/0/0; service-api 10/0/0; strimzi-kafka-bridge 10/0/0; traccar 5/0/0; tyk 3/0/0
+   (descriptive) fam: owner/name identified for 14/35 repositories
+   (descriptive) proposition-only direction accuracy (dir_anon) 0.441
+
+CONTAMINATION SIGNAL (any of H-C1..H-C3, any coder, uncorrected by design): YES: H-C3 O1
+
+release dates {'llama3.1-8b-instruct-q8_0-long': '2024-07-23', 'qwen2.5-14b-instruct-long': '2024-09-19'}; S-post = fix committed after 2024-09-19; dated items 222/222
+   (descriptive) O1 dir_bare accuracy pre 58/141 vs post 40/81; one-sided Fisher p=0.908
+   (descriptive) O2 dir_bare accuracy pre 58/141 vs post 40/81; one-sided Fisher p=0.908
+
+H-C4 kind x direction on contamination-free subsets; kinds: OM final kinds O1/O2
+   S-post (primary): 14/19 vs 0/0 (n=81) -> INSUFFICIENT
+      gpt_kind: 38/51 vs 3/30 (n=81); p=9.44e-09; RD 0.645 [0.411, 0.840] (PASS)
+   S-unguessed: 35/35 vs 1/1 (n=124) (INSUFFICIENT, sensitivity)
+      gpt_kind: 118/118 vs 6/6 (n=124) (INSUFFICIENT)
+   S-norecall: 0/0 vs 0/0 (n=0) (INSUFFICIENT, sensitivity)
+      gpt_kind: 0/0 vs 0/0 (n=0) (INSUFFICIENT)
+   S-unfamiliar: 14/24 vs 0/3 (n=113) (INSUFFICIENT, sensitivity)
+      gpt_kind: 62/79 vs 3/34 (n=113); p=2.25e-12; RD 0.697 [0.503, 0.853] (PASS)
+   all items (reference): 35/49 vs 1/4 (n=222) (INSUFFICIENT, sensitivity)
+      gpt_kind: 118/145 vs 6/74 (n=222); p=4.47e-27; RD 0.733 [0.612, 0.838] (PASS)
