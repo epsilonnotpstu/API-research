@@ -58,3 +58,24 @@
 - **Why a full rerun:** a full rerun gives one file from one runtime, so the Colab partial file does not need to be moved by hand.
   - The Colab O4 partial (171 rows) is kept, unused, for a **determinism check**: it will be compared with the Kaggle O4 on the overlapping items.
   - This check also bears on O3, which was resumed across two Colab VMs: 79 rows came from the first VM and the rest from the second, both T4 with the same Ollama version.
+
+## D5 (2026-12-05, ~17:50 UTC): the frozen scorer skipped H-OM-2; addendum script
+- **What happened:** `score_om.py` was run once, after the output freeze (`om_outputs_freeze.sha256`, commit 484a9b5). Its output is in `om_score_output.txt`. Both pairs were INSUFFICIENT for H-OM-1 because fewer than 10 items were ACCIDENTAL.
+  - In the frozen script, the INSUFFICIENT branch ends with `continue`, and the H-OM-2 block comes after it, so H-OM-2 was never printed.
+  - `OM_PLAN.md` defines H-OM-2 independently of H-OM-1, so skipping it is a control-flow defect in the scorer, not a planned rule.
+- **Decision:** the frozen script stays unchanged. `score_om_h2_addendum.py` imports the frozen module (`KINDS`, `kappa`, paths) and runs the H-OM-2 block **verbatim**, with the same final-kind rule, the same both-decided filter and the same 0.60 threshold. It was run once, and its output is in `om_score_h2_addendum_output.txt`.
+  - The addendum also prints the marginal composition of the both-decided set. This is labelled descriptive and is not part of the plan.
+- **Results (confirmatory, per plan):**
+
+  | Pair | H-OM-1 | Final kinds | H-OM-2 vs GPT | Claude (reported) | Within-pair κ |
+  |---|---|---|---|---|---|
+  | O1/O2 | INSUFFICIENT: DELIBERATE 49, ACCIDENTAL 4 | UNCLEAR 169 | κ = 0.245 (41/53 agree) → **FAIL** | κ = 0.265 | 0.096 |
+  | O3/O4 (secondary) | INSUFFICIENT: DELIBERATE 150, ACCIDENTAL 1 | UNCLEAR 71 | κ = 0.033 (109/151) → **FAIL** | κ = 0.037 | 0.302 |
+
+  - Parse failures: 5 in O1/O2 (all from O2), 0 in O3/O4.
+  - Reading: the open models almost never assign ACCIDENTAL, so a kind × direction test is not possible with them, and they do not reproduce the proprietary coders' kinds. This is reported as a negative robustness result, not as evidence against H1.
+- **Determinism check (descriptive, D4):** the Colab O4 partial and the Kaggle O4 were compared on the 171 overlapping items.
+  - The divergence kind is the same on 169/171 items (κ = 0.949). The two that differ are X67 (UNCLEAR → DELIBERATE) and W40 (UNCLEAR → ACCIDENTAL).
+  - Contract specificity agrees on 165/171 items (κ = 0.926), and confidence on 168/171 (κ = 0.942).
+  - The raw responses are byte-identical for only 96/171 items. Even at temperature 0, with a fixed seed and the same Ollama version, GPU runs on different VMs are not bit-reproducible.
+  - The O3 resume across VMs is therefore treated as near-deterministic at the label level. This is disclosed as a threat.
