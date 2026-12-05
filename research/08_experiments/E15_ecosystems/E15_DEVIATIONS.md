@@ -21,3 +21,18 @@
 ## ED4: label vocabulary for `contract_kind` and `family` set by the miner (2026-12-05)
 - **What happens:** the scripts do not fix these values. P07 keeps a running vocabulary in `key/P07_LOG.md`.
 - **Effect:** these fields are descriptive only. Neither the hypotheses nor the scoring depend on them.
+
+## ED5: `finish` crashed when an accept brought the repository to REPO_CAP; script patched (2026-12-05, during review)
+- **What happened:** `finish E15PY000929` wrote its 2 kept items, then called `decide(_final=True)`. `decide` calls `evidence`, which calls `require_current`. With the new items counted, the repository had reached REPO_CAP (10), so `next_candidate` skipped this candidate and the assertion "Candidate is not the one under final decision" fired. The result was a half-finished transaction: items written, no decision.
+- **Patch:** a pure reorder. `finish` now records the decision **before** writing the items, and no logic changed.
+  - `review_e15.py` sha256 changed from `fd6e3366…0ce53` (as frozen in F0, `e15_plan_freeze.sha256`) to `9eb8a784…f8fb8`.
+  - `test_e15.py` passes 40/40.
+- **Rollback:** the 2 item files written by the crashed call (`N15_E15PY000929_3147f3914a71.json` and `N15_E15PY000929_5c765fbace3d.json`) were moved, unchanged, to `key/ed5_rolled_back/`. The staged operations in `key/e15_valid/E15PY000929/` were kept. The candidate is current again and is finished with the patched script.
+- **Effect on earlier decisions:** none. The bug can only fire on the candidate that fills a repository, and this was the first time that happened (`status` returned `next` for both ecosystems throughout).
+
+## ED6: staging fewer than all valid operations (2026-12-05; extent to be confirmed by P07)
+- **The rule:** runbook §5 says to stage one JSON per **valid** operation, and plan §5 says caps drop operations "in byte order of the operation string (direction is never read)".
+- **What happened:** on E15PY000929 the miner staged only the first 2 valid facets in diff order and left a third, of the other direction, unstaged. This pre-empted the script's byte-order selection.
+- **Correction:**
+  - For E15PY000929, the third facet is staged before `finish`, so the frozen byte-order rule makes the choice.
+  - For earlier candidates, P07 reports every finished candidate where more valid operations existed than were staged. The count goes in the E15 report as a disclosed deviation. Finished candidates are not unwound.

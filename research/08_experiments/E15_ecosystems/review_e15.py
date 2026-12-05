@@ -383,13 +383,15 @@ def finish(cid, reason):
     slots = REPO_CAP - sum(i['repo'] == row['repo'] for i in eco_items)
     keep, fix_cap, repo_cap = select_operations(valid, slots)
     kept, both_cap = apply_both_cap(keep, eco_items)
+    # ED5 (2026-12-05): record the final decision BEFORE writing items. Writing first could bring the repository to REPO_CAP,
+    # after which require_current() (called again inside decide -> evidence) no longer sees this candidate as current.
+    decide(cid, decision_code(kept, both_cap), reason, _final=True)
     for r in kept:
         private_json(KEY / 'e15_items' / (r['item_id'] + '.json'), r)
     for code, group in (('FIX_CAP', fix_cap), ('REPO_CAP', repo_cap), ('BOTH_CAP', both_cap)):
         for r in group:
             private_json(KEY / 'e15_capped' / (r['item_id'] + '.json'), dict(r, review_status='accepted_capped', reason_code=code,
                          reason='Valid operation excluded by a direction-neutral cap.' if code != 'BOTH_CAP' else 'BOTH item recorded; ecosystem BOTH package cap reached.'))
-    decide(cid, decision_code(kept, both_cap), reason, _final=True)
     return len(kept), len(fix_cap) + len(repo_cap), len(both_cap)
 
 
