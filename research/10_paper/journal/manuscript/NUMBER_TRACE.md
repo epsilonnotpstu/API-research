@@ -339,3 +339,10 @@ Section numbers below are those of revision 2 (old §6 → §5, §7 → §6, §8
 | H-C3 O1 mean 0.0149, p 0.0267; O2 p 0.842; near-exact 0/222, exact 0 | same |
 | H-C4 S-post open kinds 14/19 vs 0/0 (n = 81) INSUFFICIENT; GPT kinds 38/51 vs 3/30, p 9.44e-09, RD 0.645 [0.411, 0.840] PASS | same |
 | 81 items / 53 fixes / 24 repositories post 2024-09-19 | unchanged (fix_meta; earlier revision) |
+
+## Revision 3.1: S6 (E15)
+| Number | Source |
+|---|---|
+| 16 repos; ts 1,500 / py 1,393 decisions; 64 items (SPEC 35, IMPL 27, BOTH 2) | `08_experiments/E15_ecosystems/summary_e15.json`, `e15_score_output.txt`, E15_DEVIATIONS ED7 resolution |
+| matcher κ 0.944; coder κ 0.922 | `e15_score_output.txt` |
+| H-E15-1 20/24 vs 0/12, p 1.45e-06, RD [0.588, 1.000]; py 12/15 vs 0/7; ts 8/9 vs 0/5 | same |

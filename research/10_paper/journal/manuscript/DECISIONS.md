@@ -238,3 +238,14 @@ Everything else is done, partly done for a stated reason, or left as a placehold
 - **D43 CONTAM results (2026-12-05).** The `[[PENDING-CONTAM]]` placeholders were filled from `open_models/contam_score_output.txt`, the single frozen run (CONTAM_DEVIATIONS CD2).
   - The changes are in §6.4, §3.6, the Phase III line and the Fig. 1 text, the Answer to RQ2, §9 (contamination), §10, Table A2 and Table A3, where an H-C4 row was added.
   - §6.4 and §9 were tightened to stay within length: the duplicated setup sentences were removed, and so were the median and range of the fix dates. Body 13,992 words.
+- **D44 S6, the E15 TypeScript/Python sample (2026-12-05).** The results come from `08_experiments/E15_ecosystems/e15_score_output.txt` (one run after F6; `E15_RESULTS.md`).
+  - **Where it appears.** A paragraph in §6.7 ("New ecosystems"), plus mentions in the RQ2 answer, the Phase III line and Fig. 1, §8 scope, §9.3, §10, the Abstract results, Table A1 and Table A3.
+  - **How it is described.** S6 is not pooled with S1–S5. It is reported as a separate pre-registered sample, coded by one model family only, and with per-ecosystem tests that are INSUFFICIENT.
+  - **Length.** Cuts offset it:
+    - in §6.7, the S5 design details already given in §4;
+    - in §6.6, the fine-label OR;
+    - in §7, the sentence on the S3 drop of the abstaining LLM;
+    - in the RQ3 answer, the single-repository swing;
+    - in §8.1, the prevalence implication, as the independent review asked;
+    - in §8.3, the open-coding sentence, shortened.
+  - **Counts.** Body 13,990 words; abstract 299.
