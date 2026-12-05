@@ -79,3 +79,16 @@
 - **How the corrections were applied.** The three original records were moved, unchanged, to `key/e15_items_superseded/`, and the corrected E15PY000545 was placed in `key/e15_items/`. Hashes of all three folders are in `e15_review_freeze_corrections.sha256`, an addendum to F3.
 - **Result.** 64 items in total: ts 32 (34 − 2 withdrawn; both are wppconnect items) and py 32. `build_e15.py --stage items` and `--stage verify` succeeded (verified true, 313 files), and F4 is in `e15_packages_freeze.sha256`.
 - **Timing.** No blind role had started.
+
+### Note (2026-12-05, supervisor, at F6): blind roles completed; matcher J5 rationales
+- **Roles.** All blind roles ran as fresh-context Claude Sonnet subagents, launched with the RUNBOOK §7 template:
+  - W4: 5 batches, 64 items, 5 NONE;
+  - J5 and J6: independent of each other;
+  - K9 and K10: 5 batches each, 59 items.
+- **Boundary audit.** The audit looked at tool-call inputs only, because the launch prompts themselves name the forbidden paths. No role touched `key/`, P07 logs, `accepted_full`, `e15_key` or `pairs.csv` (coders); another role's file; or the other matcher's or coder's file.
+  - The only path outside an agent's own directory was one failed `cd` by a writer into a directory that does not exist (`08_experiments/E5_dummy`). Nothing was read through it.
+- **Matcher J5 rationales.** J5 wrote one generic rationale per category, not one per item. Its labels agree with J6's on 62/64 items; the two disagreements are G008 (DIFFERENT vs PARTIAL) and G030 (PARTIAL vs DIFFERENT).
+  - J5 was not re-run. A re-run chosen after seeing outputs would be a selection step, and the rationale column is not scored.
+  - This is disclosed as a quality limitation of J5.
+- **G060.** W4's proposition for G060 quotes the literal error message "Failed to update card". It is left as written, and H-E15-2 counts it mechanically.
+- **F6.** The hashes are in `e15_outputs_freeze.sha256`.
