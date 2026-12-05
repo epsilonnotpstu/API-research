@@ -11,3 +11,19 @@
 - **What does not change:** items, task text, the scorer, hypotheses and decision rules. `om_plan_freeze.sha256` was verified OK on Colab before the runs.
 - **Consequence.** These are smaller models than planned. A FAIL or INSUFFICIENT result may reflect model capacity, not the absence of the effect. The paper must report it that way. A 32B or 70B run on an L4, an A100 or the faculty PC remains the stronger test.
 - Ollama version: 0.40.21.
+
+## D2 (2026-12-05, runtime change during the O3 run; no scoring done)
+- **What happened:**
+  - The first Colab runtime lost its Drive mount and then hit the account's GPU usage limit.
+  - O1 and O2 had already finished: 222/222 codes each, with 222 complete raw JSON lines each, all unique item ids.
+  - O3 stopped after 24 codes and 23 raw lines.
+  - O4 never started (`FileExistsError` on the outputs link).
+  - The contamination probes never started.
+- **Handling:**
+  - The partial O3 files are moved, unused, to `R1_open/aborted_O3_runtime1/` and kept for disclosure.
+  - O3 restarts from item 1 on a new Colab runtime (another account, also a T4 with the same Ollama version and model tags), followed by O4 and the contamination probes O1 and O2.
+  - O1 and O2 are not rerun.
+- **Integrity:**
+  - Both freeze files (`om_plan_freeze.sha256`, `contam_plan_freeze.sha256`) were re-verified OK on the new runtime.
+  - Outputs are now written to local disk and copied to Drive every 2 minutes, so another Drive drop cannot interrupt a run.
+- **Consequence:** the O1/O2 pair and the O3/O4 pair each come from a single runtime, but the two pairs come from different runtimes. Every within-pair statistic is unaffected.
