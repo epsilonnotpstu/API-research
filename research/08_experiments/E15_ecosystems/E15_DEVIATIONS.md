@@ -41,3 +41,10 @@
   - The only extra facets were the 2 same-operation collisions already recorded under ED2: E15TS000429 and E15PY000113.
   - E15TS000015 staged 3 operations, and the script capped 1 (FIX_CAP), as intended.
   - On E15PY000929, the third facet turned out not to be a valid parent mismatch: its route is excluded from the schema, and part of it is redacted. ED6 therefore had no effect on any item.
+
+### Note (2026-12-05, supervisor): E15TS001319 duplicates E15TS001077
+- E15TS001319 (rank 107) has the same patch as E15TS001077 (rank 88): both have `patch_sha256` 12b5d683…, 13 lines, in the same repository (kanbn/kan).
+- E15TS001077 was accepted in turn 13. In turn 14, E15TS001319 was decided as NO_PARENT_MISMATCH instead of being coded like its first copy, as the duplicate rule requires. P07 flagged the inconsistency itself.
+- **Effect on items: none.** A duplicate cannot add an item, because of the dedupe ruling. Decisions are append-only, so the record is not changed.
+- In the reason-code counts of the review report, this decision will be listed as a duplicate of E15TS001077.
+- Before deciding any candidate, the miner must now check whether its `patch_sha256` matches a candidate that has already been decided.
