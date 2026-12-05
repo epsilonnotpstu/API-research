@@ -220,3 +220,13 @@ Everything else is done, partly done for a stated reason, or left as a placehold
 | §2(a) | FDRRestTest, drift tools, test amplification | — | Not reinstated (removed in revision 2). |
 | §2(a) | Mantel–Haenszel, Haldane | — | Not cited. REFCHECK did not verify these references. |
 | §3 | Ed-douibi EDOC 2018 | not verified | Not cited. |
+
+## Revision 3.1 (open-weight results filled in; 2026-12-05)
+- **D39 OM results.** The `[[PENDING-OM]]` placeholders were filled from `open_models/om_score_output.txt` (the single frozen-scorer run, after `om_outputs_freeze.sha256`) and `om_score_h2_addendum_output.txt` (OM_DEVIATIONS D5).
+  - The changes are in §6.4, Table 6, the Answer to RQ2, §9 (reproducibility), §10, Table A2 and Table A3, plus the Phase III line of the Fig. 1 text and §4.1.
+  - The FAIL and INSUFFICIENT results are stated plainly, as the plan promised. They are framed as a failed replication with small models, not as evidence against the association.
+- **D40 Post hoc context counts.** The truncation counts (176 truncated; 119 with no implementation text visible) and the 46-item breakdown come from `om_truncation_posthoc.py`, which is labelled post hoc. The sentence carries no inferential claim.
+- **D41 Length.** The new text added about 130 words. Cuts:
+  - the contamination paragraph in §6.4 was tightened, with no number dropped;
+  - one sentence each in §3.3 (Herzig) and §6.6 (kind vs LLM guess), and in the threats paragraph on LLM labels and the §8.3 counter-example paragraph.
+  - Body 13,998 words, by the D31 method.

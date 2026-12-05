@@ -322,3 +322,12 @@ Section numbers below are those of revision 2 (old §6 → §5, §7 → §6, §8
 | Bavaresco2025: 20 NLP evaluation tasks (§3.5) | RC §3(iii) |
 | Cochran's Q 2.67 / 2.22 (unchanged), now attributed to Cochran1954 (§5.3) | RA; RC row 48 |
 | Removed in the trims: the full error-mention and banned lexicons (they are in `leakage_check.py` and `score_e14.py`) | — |
+
+## Revision 3.1: open-weight replication (§6.4, Table 6, A3)
+| Number | Source |
+|---|---|
+| H-OM-1 INSUFFICIENT; primary final 49 DELIBERATE / 4 ACCIDENTAL / 169 UNCLEAR; SPEC 35/49 vs 1/4; within-pair κ 0.096; parse failures 5 | `open_models/om_score_output.txt`, pair O1/O2 |
+| Secondary 150 / 1 / 71; κ 0.302; parse failures 0 | `om_score_output.txt`, pair O3/O4 |
+| H-OM-2 κ 0.245 (41/53), Claude 0.265; secondary 0.033 (109/151), Claude 0.037 | `om_score_h2_addendum_output.txt` (D5) |
+| 176 truncated, 119 with no implementation visible, 46 complete; 20 vs 1 and 39 vs 1 on complete items | `om_truncation_posthoc_output.txt` (post hoc) |
+| Determinism 169/171 kinds, κ 0.949, 96/171 raw identical | `OM_DEVIATIONS.md` D5 (computed from `codes_O4*.csv`, `raw_O4*.jsonl`) |
