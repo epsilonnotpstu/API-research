@@ -23,3 +23,14 @@
 For these commits, the GitHub time does not by itself show that the freeze came before the data it governs. This is disclosed.
 
 **From 2026-12-05.** Every freeze commit is pushed immediately. A snapshot of the repository (Software Heritage and/or Zenodo) is taken at submission.
+
+## Line endings of frozen CSV files (fixed 2026-12-05, commit be9ef95)
+- Python's `csv` module writes CRLF line endings, and the repository had `core.autocrlf=input`. So 156 frozen CSV files (blind codes and propositions from R3, R4, E8–E15 and others) were committed with LF endings, while their freeze manifests hash the original CRLF bytes, which are kept in the working tree.
+- A fresh clone of commits before be9ef95 therefore fails `sha256sum -c` for those files. The content is the same once line endings are normalised.
+- Commit be9ef95 adds `.gitattributes` (`*.csv -text`) and stores the original bytes again. From then on, every tracked file listed in a freeze manifest verifies byte for byte, 582 files in all.
+- Ten files are the exception. Each changed after its freeze for a documented reason:
+  - E15 ED5/ED7: `review_e15.py`, `build_e15.py` (addendum hashes);
+  - E12 D1: `score_e12.py`;
+  - HV amendment 1: `ANNOTATOR_GUIDE.md` (re-frozen in `hv_amendment1_freeze.sha256`);
+  - append-only deviation and amendment logs, and the README;
+  - the paused `kind_spotcheck.csv`.
