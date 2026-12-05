@@ -37,3 +37,15 @@
   - The runner checks that a GPU was detected before it starts.
   - O3 starts from item 1.
   - Outputs are written to `/content/om_outputs` and copied to that account's Drive (`R1_open/outputs`) every 2 minutes.
+
+## D3 (2026-12-05, ~07:05 UTC): contamination probes moved to Kaggle after a second Colab runtime loss
+- **What happened:** Colab runtime 2 was recycled at about 07:04 UTC. The last check, at 06:16, had O4 at 170/222. Outputs were copied to that account's Drive every 2 minutes, so the state of O4, and of any contamination probes that had started on Colab, will be read from Drive.
+- **Decision:** following the owner's instruction (use Kaggle if Colab fails), the contamination probes now run on Kaggle, from item 1 for both O1 and O2.
+  - Any contamination rows produced on Colab are set aside, unused, so that each probe file comes from a single runtime.
+  - The kernel is `mdafridialompranto/r1-contam` (private). Its script is `open_models/kaggle_contam/run_contam_kaggle.py`.
+- **Setup:**
+  - Kaggle provides 2 × Tesla T4. One Ollama server runs per GPU, pinned with `CUDA_VISIBLE_DEVICES`: O1 (qwen2.5:14b-instruct, Q4_K_M) on GPU0 and O2 (llama3.1:8b-instruct-q8_0) on GPU1. Each model therefore runs on a single T4, as on Colab.
+  - The Modelfile variants and the seed (20261203) are the same as on Colab, and so is the Ollama version (0.40.21; the runner logs it).
+  - Before any probe runs, the bundle hash (`9d7bcbbd…`) and both freeze files are checked.
+  - The bundle is unpacked outside `/kaggle/working`, so it is never part of the kernel output.
+- **Unchanged:** the probe set, prompts, scorer and decision rules.
