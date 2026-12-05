@@ -27,3 +27,13 @@
   - Both freeze files (`om_plan_freeze.sha256`, `contam_plan_freeze.sha256`) were re-verified OK on the new runtime.
   - Outputs are now written to local disk and copied to Drive every 2 minutes, so another Drive drop cannot interrupt a run.
 - **Consequence:** the O1/O2 pair and the O3/O4 pair each come from a single runtime, but the two pairs come from different runtimes. Every within-pair statistic is unaffected.
+- **Addendum (runtime 2 set-up, 2026-12-05 ~01:20 UTC):**
+  - The first replacement runtime had no GPU. It was stopped after 1 O3 item: X01 had an empty response (`parse_ok=False`). That row was deleted and has not been used.
+  - The runtime that is actually used is a T4 under a different Google account.
+    - The bundle was uploaded directly to `/content/`. Its sha256 is `9d7bcbbd…`, identical to the repo copy.
+    - The contamination files came from repo commit 7fa2053.
+    - Both freeze files verified OK.
+    - Ollama 0.40.21 reports `library=CUDA` (Tesla T4).
+  - The runner checks that a GPU was detected before it starts.
+  - O3 starts from item 1.
+  - Outputs are written to `/content/om_outputs` and copied to that account's Drive (`R1_open/outputs`) every 2 minutes.
