@@ -49,3 +49,12 @@
   - Before any probe runs, the bundle hash (`9d7bcbbd…`) and both freeze files are checked.
   - The bundle is unpacked outside `/kaggle/working`, so it is never part of the kernel output.
 - **Unchanged:** the probe set, prompts, scorer and decision rules.
+
+## D4 (2026-12-05, ~08:20 UTC): O4 rerun from item 1 on Kaggle
+- **Colab state:** the Colab Drive holds O4 rows 1–171, with codes and raw lines consistent and no parse failures. The last copy to Drive was at 06:16 UTC, and the runtime was lost right after it. A new Colab VM had **no GPU** (the account's GPU quota appears to be used up). The resume runner aborted because of its GPU check before it coded anything.
+- **Decision:** O4 runs again **from item 1** on Kaggle (`mdafridialompranto/r1-o4`, private, one T4 pinned with `CUDA_VISIBLE_DEVICES=0`). The script is `open_models/kaggle_o4/run_o4_kaggle.py`.
+  - The model, Modelfile, variant b, `--ctx-chars 45000` and default seed are all unchanged.
+  - The bundle hash and `om_plan_freeze.sha256` are verified before the run.
+- **Why a full rerun:** a full rerun gives one file from one runtime, so the Colab partial file does not need to be moved by hand.
+  - The Colab O4 partial (171 rows) is kept, unused, for a **determinism check**: it will be compared with the Kaggle O4 on the overlapping items.
+  - This check also bears on O3, which was resumed across two Colab VMs: 79 rows came from the first VM and the rest from the second, both T4 with the same Ollama version.
