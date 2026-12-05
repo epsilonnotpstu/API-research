@@ -1,0 +1,172 @@
+item_id,sample,divergence_kind,contract_specificity,confidence,rationale,parse_ok,model,variant
+X01,X_E7,DELIBERATE,SPECIFIC,3,TreeApi.java requires expectedHash with validation annotations,True,qwen2.5-14b-instruct-long,b
+X03,X_E7,DELIBERATE,SPECIFIC,3,Implementation returns SingleReferenceResponse wrapping Reference object as per contract.,True,qwen2.5-14b-instruct-long,b
+X04,X_E7,DELIBERATE,SPECIFIC,3,Implementation requires both start and end parameters explicitly.,True,qwen2.5-14b-instruct-long,b
+X05,X_E7,DELIBERATE,SPECIFIC,3,"Implementation serializes single object, contract specifies list wrapping",True,qwen2.5-14b-instruct-long,b
+X06,X_E7,DELIBERATE,SPECIFIC,3,Implementation dereferences null status before validation,True,qwen2.5-14b-instruct-long,b
+X07,X_E7,DELIBERATE,SPECIFIC,3,"Implementation uses 204 for PUT requests, differing from contract's 201 with body.",True,qwen2.5-14b-instruct-long,b
+X12,X_E7,DELIBERATE,SPECIFIC,3,"ApiOperation specifies DeviceSnapshots, but returns DevicePackages.",True,qwen2.5-14b-instruct-long,b
+X13,X_E7,DELIBERATE,SPECIFIC,3,assetIds is nullable and used in stream call,True,qwen2.5-14b-instruct-long,b
+X19,X_E7,DELIBERATE,SPECIFIC,3,"Contract specifies 201 with JSON body, implementation returns 201 without body.",True,qwen2.5-14b-instruct-long,b
+X20,X_E7,DELIBERATE,SPECIFIC,3,Code explicitly uses clob-id query param to override path identifier,True,qwen2.5-14b-instruct-long,b
+X21,X_E7,UNCLEAR,UNCLEAR,1,No specific contract for headers in POST /groups/{groupId}/artifacts,True,qwen2.5-14b-instruct-long,b
+X22,X_E7,DELIBERATE,GENERIC,3,Contract lacks specific error handling details. Implementation deliberately handles duplicate credentials with 500.,True,qwen2.5-14b-instruct-long,b
+X24,X_E7,DELIBERATE,SPECIFIC,3,"Implementation serializes RecentValue objects, contract specifies Tsv objects.",True,qwen2.5-14b-instruct-long,b
+X25,X_E7,DELIBERATE,SPECIFIC,3,"Implementation returns 201 for duplicate submodel references, contract specifies 409 for conflict.",True,qwen2.5-14b-instruct-long,b
+X26,X_E7,DELIBERATE,GENERIC,3,"Implementation maps CommitStateUnknownException to 400, not 500 as contract might imply.",True,qwen2.5-14b-instruct-long,b
+X27,X_E7,DELIBERATE,SPECIFIC,3,"KeycloakConfig schema specifies public-client as string, but implementation serializes as boolean true.",True,qwen2.5-14b-instruct-long,b
+X30,X_E7,DELIBERATE,GENERIC,2,"Implementation uses BigDecimal for annualInterestRate, not an integer as implied by contract.",True,qwen2.5-14b-instruct-long,b
+X31,X_E7,DELIBERATE,SPECIFIC,3,"Contract specifies _links, implementation uses getLinks without annotation.",True,qwen2.5-14b-instruct-long,b
+X32,X_E7,DELIBERATE,GENERIC,3,Implementation deliberately uses GroupMemberEntity with roles as a map of strings.,True,qwen2.5-14b-instruct-long,b
+X34,X_E7,DELIBERATE,SPECIFIC,3,"Contract specifies /water-users, implementation uses /water-user",True,qwen2.5-14b-instruct-long,b
+X35,X_E7,DELIBERATE,SPECIFIC,3,"PUT /shells/{aasIdentifier}/asset-information returns 200 in implementation, 204 in contract",True,qwen2.5-14b-instruct-long,b
+X39,X_E7,DELIBERATE,GENERIC,3,API response code 204 for PUT but implementation returns 200,True,qwen2.5-14b-instruct-long,b
+X41,X_E7,DELIBERATE,SPECIFIC,3,"Implementation uses /api/v1/rating/product, contract specifies /api/v1/products/rating.",True,qwen2.5-14b-instruct-long,b
+X42,X_E7,DELIBERATE,SPECIFIC,3,ApiServlet.java:475 shows deliberate list serialization for GET /basins/{basin-id},True,qwen2.5-14b-instruct-long,b
+X43,X_E7,DELIBERATE,GENERIC,3,"Implementation maps CommitStateUnknownException to 400, not 500 as might be inferred from generic error handling.",True,qwen2.5-14b-instruct-long,b
+X44,X_E7,DELIBERATE,SPECIFIC,3,"DELETE method returns void, contract expects 204 with RoleEntity body",True,qwen2.5-14b-instruct-long,b
+X45,X_E7,DELIBERATE,SPECIFIC,3,"Implementation uses error_code and message objects, contract specifies OffsetRecordSent schema.",True,qwen2.5-14b-instruct-long,b
+X46,X_E7,DELIBERATE,SPECIFIC,3,"Implementation deserializes to Boolean map, contract specifies nested map structure.",True,qwen2.5-14b-instruct-long,b
+X47,X_E7,DELIBERATE,SPECIFIC,3,"Implementation processes permission-map values as Boolean, contract specifies string type",True,qwen2.5-14b-instruct-long,b
+X50,X_E7,DELIBERATE,GENERIC,3,Contract does not specify non-null string schema explicitly. Implementation emits null values deliberately.,True,qwen2.5-14b-instruct-long,b
+X51,X_E7,DELIBERATE,SPECIFIC,3,Implementation requires expectedHash through validation annotation.,True,qwen2.5-14b-instruct-long,b
+X53,X_E7,DELIBERATE,GENERIC,3,Implementation requires expectedHash through validation annotation.,True,qwen2.5-14b-instruct-long,b
+X54,X_E7,DELIBERATE,SPECIFIC,3,Implementation explicitly converts sortAttribute to lowercase and checks against case-insensitive set,True,qwen2.5-14b-instruct-long,b
+X55,X_E7,DELIBERATE,SPECIFIC,3,"Contract specifies ConsumerRecord.value as string, but examples show structured JSON.",True,qwen2.5-14b-instruct-long,b
+X57,X_E7,UNCLEAR,UNCLEAR,2,Contract lacks specific details about dryRun behavior and implementation details are unclear.,True,qwen2.5-14b-instruct-long,b
+X59,X_E7,DELIBERATE,SPECIFIC,3,"Contract specifies language as ENUM [ENGLISH, WELSH], but implementation validates ISO codes en, cy.",True,qwen2.5-14b-instruct-long,b
+X60,X_E7,DELIBERATE,SPECIFIC,3,GET /forecast-spec uses designator instead of designator-mask,True,qwen2.5-14b-instruct-long,b
+X62,X_E7,DELIBERATE,SPECIFIC,3,Implementation deliberately wraps response in JsonGenericResponseMessage,True,qwen2.5-14b-instruct-long,b
+X63,X_E7,DELIBERATE,SPECIFIC,3,"Implementation uses /api/v1/rating/product, contract specifies /api/v1/products/rating.",True,qwen2.5-14b-instruct-long,b
+X64,X_E7,DELIBERATE,SPECIFIC,3,"Implementation updates 'value' field, contract specifies 'description'.",True,qwen2.5-14b-instruct-long,b
+X65,X_E7,DELIBERATE,GENERIC,3,expectedHash marked as non-null in TreeApi.java,True,qwen2.5-14b-instruct-long,b
+X66,X_E7,DELIBERATE,SPECIFIC,3,"Contract specifies array response, implementation returns single object when identifier matches.",True,qwen2.5-14b-instruct-long,b
+X67,X_E7,UNCLEAR,GENERIC,2,No specific implementation details provided to determine if sorting parameters are ignored deliberately or accidentally.,True,qwen2.5-14b-instruct-long,b
+X68,X_E7,DELIBERATE,SPECIFIC,3,Implementation directly maps metadata to external metadata without intermediate object.,True,qwen2.5-14b-instruct-long,b
+W01,W_T47,DELIBERATE,SPECIFIC,3,Implementation uses configured default values for size and sort_direction,True,qwen2.5-14b-instruct-long,b
+W02,W_T47,DELIBERATE,SPECIFIC,3,"Implementation uses LocationLevelRefs with identifiers and dates, not full LocationLevel objects as contract suggests.",True,qwen2.5-14b-instruct-long,b
+W03,W_T47,DELIBERATE,GENERIC,3,"Headers not explicitly handled in contract, implementation shows specific handling.",True,qwen2.5-14b-instruct-long,b
+W04,W_T47,ACCIDENTAL,SPECIFIC,3,"Contract specifies default true, but implementation parses absent query param as false.",True,qwen2.5-14b-instruct-long,b
+W05,W_T47,DELIBERATE,GENERIC,3,"Implementation uses hydra.warden.groups, contract does not specify scope.",True,qwen2.5-14b-instruct-long,b
+W06,W_T47,DELIBERATE,SPECIFIC,3,"Contract specifies array of ToolContainerfile, implementation returns single object.",True,qwen2.5-14b-instruct-long,b
+W07,W_T47,DELIBERATE,GENERIC,3,"Implementation uses projectReq struct with project_name, not a name property in request body",True,qwen2.5-14b-instruct-long,b
+W08,W_T47,DELIBERATE,GENERIC,3,"Implementation uses hydra.warden.groups, contract does not specify required scope.",True,qwen2.5-14b-instruct-long,b
+W09,W_T47,DELIBERATE,SPECIFIC,3,Implementation returns SourceFile directly for additional descriptor paths,True,qwen2.5-14b-instruct-long,b
+W10,W_T47,DELIBERATE,SPECIFIC,3,"Contract specifies Office_CSV schema, but implementation uses XMLv1Office wrapper",True,qwen2.5-14b-instruct-long,b
+W11,W_T47,DELIBERATE,SPECIFIC,3,EditableMetaData schema specifies only name and description are editable.,True,qwen2.5-14b-instruct-long,b
+W12,W_T47,DELIBERATE,SPECIFIC,3,"Headers override metadata if non-empty, implementation checks trimmed values.",True,qwen2.5-14b-instruct-long,b
+W13,W_T47,DELIBERATE,SPECIFIC,3,Implementation sets default python_version to 3.,True,qwen2.5-14b-instruct-long,b
+W14,W_T47,DELIBERATE,GENERIC,3,Implementation explicitly checks for hydra.warden.groups scope,True,qwen2.5-14b-instruct-long,b
+W15,W_T47,DELIBERATE,SPECIFIC,3,Implementation uses snake_case for parameter names as seen in the code.,True,qwen2.5-14b-instruct-long,b
+W16,W_T47,DELIBERATE,SPECIFIC,3,"Contract specifies 200 with null fields, implementation throws NotFoundException for missing review",True,qwen2.5-14b-instruct-long,b
+W17,W_T47,DELIBERATE,SPECIFIC,3,GET /workflows/published passes limit=0 to db query without lower bound guard,True,qwen2.5-14b-instruct-long,b
+W18,W_T47,DELIBERATE,GENERIC,3,"Implementation updates rule from body, not path id. Swagger lacks specific rule ID usage.",True,qwen2.5-14b-instruct-long,b
+W19,W_T47,DELIBERATE,SPECIFIC,3,Implementation parses text using dateFormat and locale explicitly.,True,qwen2.5-14b-instruct-long,b
+W20,W_T47,DELIBERATE,SPECIFIC,3,"Contract specifies 410 response for handled requests, but implementation continues with original request serialization.",True,qwen2.5-14b-instruct-long,b
+W21,W_T47,DELIBERATE,SPECIFIC,3,"GET /containers/published allows limit=0, contract specifies range 1-100",True,qwen2.5-14b-instruct-long,b
+W22,W_T47,UNCLEAR,UNCLEAR,2,No specific contract for Repository.id type. Implementation detail not clear.,True,qwen2.5-14b-instruct-long,b
+W23,W_T47,DELIBERATE,SPECIFIC,3,"POST /groups/{groupId}/artifacts/{artifactId}/rules/{ruleType} has 409 and 400 responses, but no 422.",True,qwen2.5-14b-instruct-long,b
+W24,W_T47,DELIBERATE,SPECIFIC,3,"Query condition allows null minPrice or maxPrice, disabling the price predicate when either bound is absent.",True,qwen2.5-14b-instruct-long,b
+W25,W_T47,DELIBERATE,SPECIFIC,3,"LocalDateAdapter serializes LocalDate as array, contract specifies string type",True,qwen2.5-14b-instruct-long,b
+W26,W_T47,DELIBERATE,SPECIFIC,3,Implementation fetches log globally without application context,True,qwen2.5-14b-instruct-long,b
+W27,W_T47,DELIBERATE,SPECIFIC,3,"Implementation serializes CwmsIdLocationKind, not Location as contract specifies.",True,qwen2.5-14b-instruct-long,b
+W28,W_T47,DELIBERATE,SPECIFIC,3,"Contract specifies LocalDate, but implementation parses as scalar text",True,qwen2.5-14b-instruct-long,b
+W29,W_T47,DELIBERATE,GENERIC,3,"Implementation parses text date, contract lacks LocalDate array example specificity",True,qwen2.5-14b-instruct-long,b
+W30,W_T47,DELIBERATE,SPECIFIC,3,Implementation continues to serialize request after writing 410 object.,True,qwen2.5-14b-instruct-long,b
+W31,W_T47,DELIBERATE,SPECIFIC,3,Implementation constructs sortBy directly without validation,True,qwen2.5-14b-instruct-long,b
+W32,W_T47,DELIBERATE,GENERIC,3,"Implementation raises NotFoundException for missing product, mapped to 404 status",True,qwen2.5-14b-instruct-long,b
+W33,W_T47,DELIBERATE,GENERIC,3,Swagger file lacks specific OAuth scope for POST /warden/groups/{id}/members,True,qwen2.5-14b-instruct-long,b
+W34,W_T47,DELIBERATE,GENERIC,3,Swagger file lacks specific OAuth scope for DELETE /warden/groups/{id}/members,True,qwen2.5-14b-instruct-long,b
+W35,W_T47,DELIBERATE,SPECIFIC,3,Contract specifies 410 response for handled requests. Implementation writes 410 but continues with original request serialization.,True,qwen2.5-14b-instruct-long,b
+W36,W_T47,DELIBERATE,GENERIC,3,Implementation checks for hydra.warden.groups scope explicitly.,True,qwen2.5-14b-instruct-long,b
+W37,W_T47,DELIBERATE,SPECIFIC,3,"LocalDateAdapter serializes LocalDate as array, contract specifies string type",True,qwen2.5-14b-instruct-long,b
+W38,W_T47,DELIBERATE,SPECIFIC,3,Implementation fetches log globally without api context,True,qwen2.5-14b-instruct-long,b
+W39,W_T47,DELIBERATE,SPECIFIC,3,Implementation queries events by alert ID and time bounds without API reference check,True,qwen2.5-14b-instruct-long,b
+W40,W_T47,UNCLEAR,UNCLEAR,1,"No explicit validation in implementation, contract lacks specific metadata constraints.",True,qwen2.5-14b-instruct-long,b
+W41,W_T47,DELIBERATE,SPECIFIC,3,"Contract specifies 409 and no 422 for rule-processing failures, implementation maps unprocessable Avro schema to 422.",True,qwen2.5-14b-instruct-long,b
+V01,V_E10,DELIBERATE,SPECIFIC,3,Implementation explicitly handles keys and values as JsonNode before base64 decoding.,True,qwen2.5-14b-instruct-long,b
+V02,V_E10,UNCLEAR,UNCLEAR,1,No relevant contract or implementation details provided.,True,qwen2.5-14b-instruct-long,b
+V03,V_E10,DELIBERATE,SPECIFIC,3,Handler uses credentials_identifier_similar instead of preview_credentials_identifier_similar,True,qwen2.5-14b-instruct-long,b
+V04,V_E10,DELIBERATE,SPECIFIC,3,"Implementation parses expires_in with time.ParseDuration, allowing fractional durations.",True,qwen2.5-14b-instruct-long,b
+V05,V_E10,UNCLEAR,SPECIFIC,2,No implementation file provided to determine if the response is deliberate or accidental.,True,qwen2.5-14b-instruct-long,b
+V06,V_E10,DELIBERATE,SPECIFIC,3,"Implementation uses constant PAYMENT_PRODUCT_SEPA, ignoring path parameter.",True,qwen2.5-14b-instruct-long,b
+V07,V_E10,UNCLEAR,UNCLEAR,1,No relevant contract or implementation details provided.,True,qwen2.5-14b-instruct-long,b
+V08,V_E10,DELIBERATE,SPECIFIC,3,"Contract specifies 409 for conflicting subscription modes, but implementation checks only simultaneous topics and topic_pattern.",True,qwen2.5-14b-instruct-long,b
+V09,V_E10,DELIBERATE,SPECIFIC,3,"Contract specifies references=REWRITE, implementation rewrites to metadata URLs.",True,qwen2.5-14b-instruct-long,b
+V10,V_E10,DELIBERATE,SPECIFIC,3,"Implementation uses constant PAYMENT_PRODUCT_SEPA, ignoring path parameter.",True,qwen2.5-14b-instruct-long,b
+V11,V_E10,DELIBERATE,SPECIFIC,3,"Implementation returns 404 when banks list is empty, contract specifies 200 with BankSearchResult.",True,qwen2.5-14b-instruct-long,b
+V12,V_E10,DELIBERATE,SPECIFIC,3,Implementation uses time.ParseDuration allowing compound and fractional durations,True,qwen2.5-14b-instruct-long,b
+V13,V_E10,DELIBERATE,GENERIC,2,"Generic error response in contract, specific error serialization in implementation.",True,qwen2.5-14b-instruct-long,b
+V14,V_E10,DELIBERATE,SPECIFIC,3,"Contract specifies 404 for unknown session, but implementation throws IllegalArgumentException leading to 500.",True,qwen2.5-14b-instruct-long,b
+V15,V_E10,DELIBERATE,GENERIC,2,"Contract does not specify error response format, implementation serializes single Error object.",True,qwen2.5-14b-instruct-long,b
+V16,V_E10,DELIBERATE,GENERIC,2,"Implementation includes username webauthn, contract does not restrict identifiers.",True,qwen2.5-14b-instruct-long,b
+V17,V_E10,DELIBERATE,GENERIC,2,ErrorResponse is referenced but not defined specifically.,True,qwen2.5-14b-instruct-long,b
+V18,V_E10,UNCLEAR,GENERIC,2,"No specific contract for keystore naming, generic schema used.",True,qwen2.5-14b-instruct-long,b
+V19,V_E10,UNCLEAR,SPECIFIC,2,"Contract specifies JSON body handling, but implementation details not evident.",True,qwen2.5-14b-instruct-long,b
+V20,V_E10,ACCIDENTAL,SPECIFIC,3,"Contract specifies JSON body for seek to end, but implementation lacks body handler due to CORS setup.",True,qwen2.5-14b-instruct-long,b
+V21,V_E10,DELIBERATE,GENERIC,3,"Implementation extracts token from header, not query string as implied by contract.",True,qwen2.5-14b-instruct-long,b
+V22,V_E10,UNCLEAR,UNCLEAR,1,No specific contract for event action restriction.,True,qwen2.5-14b-instruct-long,b
+V23,V_E10,DELIBERATE,GENERIC,2,"Generic error response in contract, specific error serialization in implementation.",True,qwen2.5-14b-instruct-long,b
+V24,V_E10,DELIBERATE,GENERIC,2,"Generic error response in contract, specific error serialization in implementation.",True,qwen2.5-14b-instruct-long,b
+V25,V_E10,DELIBERATE,GENERIC,2,Default response uses ErrorResponse ref without specific schema details.,True,qwen2.5-14b-instruct-long,b
+V26,V_E10,DELIBERATE,GENERIC,2,"Implementation maps collections to singular names, likely deliberate choice.",True,qwen2.5-14b-instruct-long,b
+V27,V_E10,DELIBERATE,GENERIC,2,"Implementation includes username webauthn, contract does not restrict identifiers.",True,qwen2.5-14b-instruct-long,b
+V28,V_E10,ACCIDENTAL,SPECIFIC,3,"No validation for sortAttribute, allowing invalid values to pass without 400 response",True,qwen2.5-14b-instruct-long,b
+V29,V_E10,DELIBERATE,SPECIFIC,3,"Contract specifies 409 for conflicting subscriptions, but implementation does not check for existing subscriptions before assignment.",True,qwen2.5-14b-instruct-long,b
+V30,V_E10,DELIBERATE,GENERIC,3,Swagger does not specify claims_supported and scopes_supported explicitly.,True,qwen2.5-14b-instruct-long,b
+V31,V_E10,ACCIDENTAL,SPECIFIC,3,"Contract specifies JSON body for partitions, but implementation lacks body handler when CORS enabled.",True,qwen2.5-14b-instruct-long,b
+V32,V_E10,DELIBERATE,GENERIC,2,"Generic error response in contract, specific error serialization in implementation.",True,qwen2.5-14b-instruct-long,b
+V33,V_E10,DELIBERATE,SPECIFIC,3,"Contract specifies allowed autocomplete values, implementation includes webauthn explicitly.",True,qwen2.5-14b-instruct-long,b
+V34,V_E10,DELIBERATE,SPECIFIC,3,"Contract specifies references=REWRITE, implementation rewrites to metadata URL instead of content.",True,qwen2.5-14b-instruct-long,b
+V35,V_E10,DELIBERATE,SPECIFIC,3,Implementation explicitly handles keys and values as text before base64 decoding.,True,qwen2.5-14b-instruct-long,b
+V36,V_E10,DELIBERATE,GENERIC,2,ErrorResponse is referenced but not defined in the contract.,True,qwen2.5-14b-instruct-long,b
+V37,V_E10,DELIBERATE,SPECIFIC,3,"Implementation registers password login handler only for POST, not GET as contract suggests.",True,qwen2.5-14b-instruct-long,b
+V38,V_E10,DELIBERATE,GENERIC,2,"Contract does not specify error response format, implementation serializes single Error object.",True,qwen2.5-14b-instruct-long,b
+V39,V_E10,ACCIDENTAL,GENERIC,2,"Contract lacks specific error handling for missing scope, implementation dereferences missing scope causing error.",True,qwen2.5-14b-instruct-long,b
+V40,V_E10,UNCLEAR,GENERIC,2,Contract lacks specific detail on unit correspondence. Implementation behavior unclear from provided code snippet.,True,qwen2.5-14b-instruct-long,b
+U01,U_E12,DELIBERATE,SPECIFIC,3,"ConnectionStatus is defined as ConnectivityStatus enum in implementation, not as object schema",True,qwen2.5-14b-instruct-long,b
+U02,U_E12,DELIBERATE,GENERIC,3,"Description field not mapped in model, likely deliberate omission",True,qwen2.5-14b-instruct-long,b
+U03,U_E12,ACCIDENTAL,SPECIFIC,3,"Contract requires query param, but implementation lacks QueryParam annotation for long entity parameter.",True,qwen2.5-14b-instruct-long,b
+U04,U_E12,DELIBERATE,SPECIFIC,3,Code uses 'name' instead of 'slug' for equality condition.,True,qwen2.5-14b-instruct-long,b
+U05,U_E12,DELIBERATE,SPECIFIC,3,"Category lookup does not check envId, matches implementation.",True,qwen2.5-14b-instruct-long,b
+U06,U_E12,DELIBERATE,SPECIFIC,3,Implementation uses projectId instead of projectName for the path variable.,True,qwen2.5-14b-instruct-long,b
+U07,U_E12,DELIBERATE,SPECIFIC,3,Implementation requires projectId instead of projectName for DELETE /{projectName}/external-system/{systemId},True,qwen2.5-14b-instruct-long,b
+U08,U_E12,DELIBERATE,SPECIFIC,3,"Implementation resolves IDs as users and deletes them, matching contract's specific statement.",True,qwen2.5-14b-instruct-long,b
+U09,U_E12,DELIBERATE,GENERIC,3,"ConnectionType enum includes mqtt-5, not restricted by contract",True,qwen2.5-14b-instruct-long,b
+U10,U_E12,DELIBERATE,SPECIFIC,3,"API declares single Token, but implementation returns List<Token>.",True,qwen2.5-14b-instruct-long,b
+U11,U_E12,DELIBERATE,GENERIC,3,"Implementation returns 400 for invalid UUID, not in contract but deliberate in code",True,qwen2.5-14b-instruct-long,b
+U12,U_E12,DELIBERATE,SPECIFIC,3,Contract specifies export scoped to projectKey; implementation loads launchId globally without project membership check.,True,qwen2.5-14b-instruct-long,b
+U13,U_E12,DELIBERATE,GENERIC,3,"ConnectionType enum includes mqtt-5, not restricted by contract",True,qwen2.5-14b-instruct-long,b
+U14,U_E12,DELIBERATE,SPECIFIC,3,"Router registers plural path for manifests, contract specifies singular path.",True,qwen2.5-14b-instruct-long,b
+U15,U_E12,DELIBERATE,SPECIFIC,3,Implementation returns TOSVersion enum including TOS_VERSION_2,True,qwen2.5-14b-instruct-long,b
+U16,U_E12,DELIBERATE,SPECIFIC,3,DELETE method does not check envId before deleting category,True,qwen2.5-14b-instruct-long,b
+U17,U_E12,ACCIDENTAL,SPECIFIC,2,Implementation maps creditorAddress without translating townName to city property,True,qwen2.5-14b-instruct-long,b
+U18,U_E12,DELIBERATE,SPECIFIC,3,"Implementation returns List<Token>, contract specifies single Token.",True,qwen2.5-14b-instruct-long,b
+U19,U_E12,DELIBERATE,SPECIFIC,3,"Contract specifies WRITE permission on root resource, implementation allows partial permissions if all leaves have unrestricted WRITE.",True,qwen2.5-14b-instruct-long,b
+U20,U_E12,DELIBERATE,SPECIFIC,3,"Implementation serializes _metadata as JSON object, contract specifies string type.",True,qwen2.5-14b-instruct-long,b
+U21,U_E12,DELIBERATE,SPECIFIC,3,Implementation omits allowedImportAdditions in createPolicyEntryForPut method,True,qwen2.5-14b-instruct-long,b
+U22,U_E12,DELIBERATE,SPECIFIC,3,Implementation explicitly converts connectionStatus to string enum,True,qwen2.5-14b-instruct-long,b
+U23,U_E12,DELIBERATE,SPECIFIC,3,"Implementation returns full TOSVersion enum, contract specifies NONE and TOS_VERSION_1 only.",True,qwen2.5-14b-instruct-long,b
+U24,U_E12,DELIBERATE,SPECIFIC,3,"Code uses 'name' instead of 'slug' for filtering, indicating deliberate behavior.",True,qwen2.5-14b-instruct-long,b
+U25,U_E12,DELIBERATE,GENERIC,3,"Implementation maps widgets without description field, contract silent on this behavior.",True,qwen2.5-14b-instruct-long,b
+U26,U_E12,DELIBERATE,SPECIFIC,3,"Contract specifies InstanceCreatedResp, but implementation returns 201 without payload.",True,qwen2.5-14b-instruct-long,b
+U27,U_E12,UNCLEAR,UNCLEAR,2,No specific error response format for DELETE /projects/{project_name}/preheat/policies/{preheat_policy_name}.,True,qwen2.5-14b-instruct-long,b
+U28,U_E12,DELIBERATE,SPECIFIC,3,"Implementation passes null attributes as empty array, contract says attributes are optional.",True,qwen2.5-14b-instruct-long,b
+U29,U_E12,DELIBERATE,SPECIFIC,3,Implementation uses city instead of townName,True,qwen2.5-14b-instruct-long,b
+U30,U_E12,DELIBERATE,SPECIFIC,3,"Implementation requires projectKey, contract allows projectName for preference route.",True,qwen2.5-14b-instruct-long,b
+U31,U_E12,UNCLEAR,UNCLEAR,2,No specific error response format for DELETE /p2p/preheat/instances/{preheat_instance_name}.,True,qwen2.5-14b-instruct-long,b
+U32,U_E12,DELIBERATE,SPECIFIC,3,"Contract specifies featureId path param, but implementation routes PATCH /things/{thingId}/features without extracting featureId.",True,qwen2.5-14b-instruct-long,b
+U33,U_E12,DELIBERATE,SPECIFIC,3,Implementation loads IDs globally and updates descriptions without projectKey scope check,True,qwen2.5-14b-instruct-long,b
+U34,U_E12,DELIBERATE,SPECIFIC,3,"Implementation ignores userId, uses keyId only",True,qwen2.5-14b-instruct-long,b
+U35,U_E12,DELIBERATE,SPECIFIC,3,"Contract specifies InstanceDeletedResp, but implementation returns empty success response.",True,qwen2.5-14b-instruct-long,b
+U36,U_E12,DELIBERATE,GENERIC,3,"Implementation serializes _metadata as JSON object, not string as contract does not specify type explicitly.",True,qwen2.5-14b-instruct-long,b
+Q01,Q_E13,DELIBERATE,GENERIC,3,"Implementation binds to singular user/activation, contract mentions plural users/activation route.",True,qwen2.5-14b-instruct-long,b
+Q02,Q_E13,DELIBERATE,GENERIC,3,"Implementation requires application/json, contract mentions text/event-stream or application/x-json-stream.",True,qwen2.5-14b-instruct-long,b
+Q03,Q_E13,DELIBERATE,SPECIFIC,3,"Contract specifies error codes, implementation returns 409 Conflict.",True,qwen2.5-14b-instruct-long,b
+Q04,Q_E13,UNCLEAR,SPECIFIC,2,Error handling for malformed URL is unclear in implementation.,True,qwen2.5-14b-instruct-long,b
+Q05,Q_E13,DELIBERATE,SPECIFIC,3,"Implementation writes error object then success object, contract specifies single Response object",True,qwen2.5-14b-instruct-long,b
+Q06,Q_E13,DELIBERATE,SPECIFIC,3,"Mapper deliberately maps displayName, appUrl, appRedirectUrls to name, baseUrl, redirectUris",True,qwen2.5-14b-instruct-long,b
+Q07,Q_E13,DELIBERATE,GENERIC,2,"Implementation enforces a character limit, not specified in the contract.",True,qwen2.5-14b-instruct-long,b
+Q08,Q_E13,DELIBERATE,SPECIFIC,3,Implementation verifies context but deletes asset using ID alone,True,qwen2.5-14b-instruct-long,b
+Q09,Q_E13,DELIBERATE,SPECIFIC,3,"Handler reads namespace, object, relation, and subject filters from query parameters for deletion.",True,qwen2.5-14b-instruct-long,b
+Q10,Q_E13,DELIBERATE,SPECIFIC,3,Contract specifies 404 for missing resource; implementation returns 500 for resource-not-found error.,True,qwen2.5-14b-instruct-long,b
