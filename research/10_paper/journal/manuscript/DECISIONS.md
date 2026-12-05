@@ -235,3 +235,6 @@ Everything else is done, partly done for a stated reason, or left as a placehold
   - **Table numbering.** Table 8 is now Table 7, because no Table 7 existed.
   
   Body 13,998 words by the D31 method.
+- **D43 CONTAM results (2026-12-05).** The `[[PENDING-CONTAM]]` placeholders were filled from `open_models/contam_score_output.txt`, the single frozen run (CONTAM_DEVIATIONS CD2).
+  - The changes are in §6.4, §3.6, the Phase III line and the Fig. 1 text, the Answer to RQ2, §9 (contamination), §10, Table A2 and Table A3, where an H-C4 row was added.
+  - §6.4 and §9 were tightened to stay within length: the duplicated setup sentences were removed, and so were the median and range of the fix dates. Body 13,992 words.

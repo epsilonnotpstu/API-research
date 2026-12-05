@@ -331,3 +331,11 @@ Section numbers below are those of revision 2 (old §6 → §5, §7 → §6, §8
 | H-OM-2 κ 0.245 (41/53), Claude 0.265; secondary 0.033 (109/151), Claude 0.037 | `om_score_h2_addendum_output.txt` (D5) |
 | 176 truncated, 119 with no implementation visible, 46 complete; 20 vs 1 and 39 vs 1 on complete items | `om_truncation_posthoc_output.txt` (post hoc) |
 | Determinism 169/171 kinds, κ 0.949, 96/171 raw identical | `OM_DEVIATIONS.md` D5 (computed from `codes_O4*.csv`, `raw_O4*.jsonl`) |
+
+## Revision 3.1: contamination (§6.4, §9, A3)
+| Number | Source |
+|---|---|
+| dir_bare 98/222 = 0.441 vs 0.559, answered SPEC 0 (both coders); McNemar p 0.312 (O1), 1 (O2) | `open_models/contam_score_output.txt` |
+| H-C3 O1 mean 0.0149, p 0.0267; O2 p 0.842; near-exact 0/222, exact 0 | same |
+| H-C4 S-post open kinds 14/19 vs 0/0 (n = 81) INSUFFICIENT; GPT kinds 38/51 vs 3/30, p 9.44e-09, RD 0.645 [0.411, 0.840] PASS | same |
+| 81 items / 53 fixes / 24 repositories post 2024-09-19 | unchanged (fix_meta; earlier revision) |

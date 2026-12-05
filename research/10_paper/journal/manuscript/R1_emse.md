@@ -124,7 +124,7 @@ LLMs are increasingly used to annotate research data. In social science, Gilardi
 
 ### 3.6 Leakage and contamination in evaluation
 
-Data leakage, where information about the outcome enters the predictors, is a recognised cause of irreproducible results in machine-learning-based science [Kapoor2023]. In our setting the main channel is *authoring leakage*: the miner who writes a divergence description knows how it was fixed. A second channel is *contamination*: models may have seen the repositories, and even the fixes, during training. Golchin and Surdeanu propose methods to detect such contamination [Golchin2024], and Sainz et al. argue that contamination should be measured per benchmark [Sainz2023]. We address authoring leakage directly (Sections 6.1–6.3) and contamination only partly: a pre-registered split by fix date relative to model release and memorisation probes of open-weight models are in progress (Sections 6.4 and 9.2).
+Data leakage, where information about the outcome enters the predictors, is a recognised cause of irreproducible results in machine-learning-based science [Kapoor2023]. In our setting the main channel is *authoring leakage*: the miner who writes a divergence description knows how it was fixed. A second channel is *contamination*: models may have seen the repositories, and even the fixes, during training. Golchin and Surdeanu propose methods to detect such contamination [Golchin2024], and Sainz et al. argue that contamination should be measured per benchmark [Sainz2023]. We address authoring leakage directly (Sections 6.1–6.3) and contamination only partly (Sections 6.4, 9.2): open-weight models showed no recall of the fixes, and GPT kinds held on later fixes.
 
 ### 3.7 Pre-registration in software engineering
 
@@ -144,7 +144,7 @@ The study grew in stages, and we report it as three phases with different eviden
 
 - **Phase I: exploration (not confirmatory).** A fuzzing pilot on four systems under test (SUTs) with injected contract and code faults (Appendix B); two pre-registered triage benchmarks, one with injected faults and one with 18 real fixes (RQ3); and post-hoc coding of the first 25 real-fix items, from which the kind hypothesis was formed. Nothing from Phase I enters the confirmatory tables.
 - **Phase II: confirmation (pre-registered).** Four disjoint samples of real contract-alignment fixes, S1–S4, mined after the hypothesis was frozen (RQ1). S1, S3 and S4 have their own pre-registered kind × direction test; S2 extends S1's frozen pool, and its pre-registered test is the direction-blind test pooled with S1 (Section 6.2). Triage tests (RQ3), a direction-blind re-description of S1 and S2, and a re-coding of S1–S3 by a second model family also ran in this phase.
-- **Phase III: robustness and generalisation.** S5, the fifth disjoint sample with its own pre-registered test, comes from 20 repositories selected mechanically and never used before (RQ2d). A second pre-registered direction-blind re-description, with a stricter cue-free wording rule, covers S3–S5 (RQ2a). Post-hoc analyses, labelled as such, pool all disjoint data, test simpler baselines, check the direction keys against the fix diffs and report the selection funnel (RQ1, RQ2c, RQ2e). An open-weight replication is complete; human validation and a contamination study are in progress (RQ2b).
+- **Phase III: robustness and generalisation.** S5, the fifth disjoint sample with its own pre-registered test, comes from 20 repositories selected mechanically and never used before (RQ2d). A second pre-registered direction-blind re-description, with a stricter cue-free wording rule, covers S3–S5 (RQ2a). Post-hoc analyses, labelled as such, pool all disjoint data, test simpler baselines, check the direction keys against the fix diffs and report the selection funnel (RQ1, RQ2c, RQ2e). An open-weight replication and a contamination study are complete; a human validation is in progress (RQ2b).
 
 **Figure 1 (specification).** Study overview, one box per phase with sample sizes; to be redrawn as a vector figure.
 
@@ -154,7 +154,7 @@ PHASE I   Exploration    pilot (4 SUTs) · triage benchmarks (injected faults; 1
 PHASE II  Confirmation   S1 45 · S2 41 · S3 40 · S4 36 items; blind GPT coders; blind re-description I (S1+S2);
                          Claude re-coding (S1-S3); triage tests
 PHASE III Robustness     S5 61 items (new repositories) · cue-free re-description II (S3-S5) · post-hoc analyses
-                         open-weight re-coding (222) · pending: human validation (120 + 24 cue-free) · contamination (222)
+                         open-weight re-coding (222) · contamination (222) · pending: human validation (120 + 24 cue-free)
 ```
 
 ### 4.2 Mining real contract-alignment fixes
@@ -375,9 +375,10 @@ In the main 120 items the annotators read the miner's propositions, as the LLM c
 
 This is a failed replication with small models, not evidence against the association; a 32B- or 70B-class run with full context would be stronger.
 
-**Contamination (pre-registered, in progress).** All repositories are public, and a coder that had seen a post-fix file could in principle recognise which side changed. The *main control* is a split by date: H-C4 re-tests the association on items fixed after the latest release date of the open models (2024-09-19), which those models cannot have seen. Fix dates are known for all 222 SPEC/IMPL items (median 2023-03-30, range 2016–2026); 81 items from 53 fixes in 24 repositories fall after that date. The primary H-C4 uses the open-model kinds. The same split on the GPT kinds, a secondary analysis, is the only date-based check on the coders behind the main result, and we will report it with equal prominence; it protects them only if their unrecorded training cut-offs precede the fixes. The *memorisation probes* (H-C1 to H-C3) ask the open models only, without item files, for the direction and the fix commit's subject line, with and without the repository name.
-- H-C1 to H-C3: [[PENDING-CONTAM: direction-memory accuracy vs 0.559; named-minus-anonymised McNemar; subject-recall difference-in-differences; per-repository near-exact recall]]
-- H-C4 and the GPT-kind secondary analysis: [[PENDING-CONTAM: post-release items n; …/… vs …/…; p; RD CI; verdict; the same for GPT kinds]]
+**Contamination (pre-registered).** All repositories are public, so a coder that had seen a post-fix file could recognise which side changed. The *main control*, H-C4, re-tests the association on the 81 items (53 fixes, 24 repositories) fixed after the open models' latest release date (2024-09-19); fix dates are known for all 222 items. H-C4 uses the open-model kinds; the same split on the GPT kinds is a secondary analysis and protects those coders only if their unrecorded training cut-offs precede the fixes. The *memorisation probes* (H-C1 to H-C3) ask the open models, without item files, for the direction and the fix commit's subject line, with and without the repository name.
+- H-C1 and H-C2: no signal. Given only repository and operation, both models always answered IMPL (accuracy 0.441; majority rate 0.559), and naming the repository did not raise accuracy (McNemar p = 0.31 and 1).
+- H-C3: a small signal for Qwen, whose guessed fix subjects overlapped the true ones slightly more when the repository was named (mean excess token F1 0.015, p = 0.027; Llama p = 0.84), but no subject was reproduced exactly or near-exactly (0 of 222): familiarity with the repositories, not recall of the fixes.
+- H-C4: INSUFFICIENT with open-model kinds (14/19 vs 0/0). With GPT kinds the association held on the post-release items: 38/51 vs 3/30 (p = 9.4 × 10⁻⁹; RD 0.645 [0.411, 0.840]).
 
 ### 6.5 Trivial cues, direction keys, packages and selection (RQ2c)
 
@@ -405,7 +406,7 @@ Two consequences follow. First, the study cannot estimate how often each directi
 
 S5 is the strongest single replication: 20 repositories selected by metadata only and never used before, a new frozen pool, round-robin review with caps of 2 items per fix and 10 per repository, and licence checks at each parent commit. It yielded 61 items (SPEC 34, IMPL 27) from 42 fixes in 15 of the 20 repositories. The association held with both families at item and cluster level (Sections 5.2 and 6.4), when leaving out any single repository (largest p 8.7 × 10⁻⁶), and under the cue-free re-description (24/30 vs 0/10, Table 5).
 
-**Answer to RQ2.** We found no measurement artefact that explains the association. It survived direction-blind re-description in two pooled tests that together cover every sample (cue-free in S3–S5, where only S5 was large enough to pass alone), a second model family, the removal of server-error vocabulary, both miner-confidence strata, both contract styles and stratification by divergence type, and it replicates on mechanically selected repositories. The direction keys never contradict the fix diffs where the diff decides. Kind does not, however, demonstrably add information beyond a forced-choice LLM's direction guess. Two checks are open: human labels ([[PENDING-HV]]) and contamination ([[PENDING-CONTAM]]); small open-weight models could not test the association (Section 6.4). The largest unresolved threats are that no human has yet coded kind or audited the 40 direction keys that the diffs cannot decide, and selection: candidates that changed both sides to a new behaviour were rejected.
+**Answer to RQ2.** We found no measurement artefact that explains the association. It survived direction-blind re-description in two pooled tests that together cover every sample (cue-free in S3–S5, where only S5 was large enough to pass alone), a second model family, the removal of server-error vocabulary, both miner-confidence strata, both contract styles and stratification by divergence type, and it replicates on mechanically selected repositories. The direction keys never contradict the fix diffs where the diff decides. Kind does not, however, demonstrably add information beyond a forced-choice LLM's direction guess. Human labels are pending ([[PENDING-HV]]). Small open-weight models could not test the association; with GPT kinds it held on fixes after their release (Section 6.4). The largest unresolved threats are that no human has yet coded kind or audited the 40 direction keys that the diffs cannot decide, and selection: candidates that changed both sides to a new behaviour were rejected.
 
 ---
 
@@ -504,7 +505,7 @@ We follow the taxonomy of Wohlin et al. [Wohlin2012].
 
 **Decisions taken by LLM agents.** The project used an LLM supervisor (Claude) that had access to the keys. Several methodological decisions were drafted by that supervisor under delegation from the human author: the single further look in the first direction-blind study, the S3 cluster addendum, the S5 mining continuation, the plans of the cue-free re-description, the human validation and the open-model replication, and the amendment to the human-validation plan, approved by the project owner before any human label existed (Section 6.4). Each was frozen before the data it governs were collected; the decision log is archived. The supervisor made no item-level judgement after opening the keys.
 
-**Contamination and memorisation (pending).** All repositories are public, and many fixes predate the models' training cut-offs. A coder, or a blind writer of Sections 6.2–6.3, that had seen the post-fix version of a file could in principle recognise which side changed; stripping messages, dates and SHAs does not prevent this. The main control is the pre-registered split by fix date (81 of 222 items fixed after 2024-09-19; Section 6.4), applied to the open-model kinds and, as a secondary analysis, to the GPT kinds ([[PENDING-CONTAM: H-C4 verdict; GPT-kind post-release result]]). It protects the proprietary coders only to the extent that their training cut-offs precede the fixes, which we did not record. The memorisation probes test the open models only. Identifier obfuscation is not planned.
+**Contamination and memorisation.** Many fixes predate the models' training cut-offs, and a coder or blind writer that had seen a post-fix file could recognise the changed side; stripping messages, dates and SHAs does not prevent this. The pre-registered split by fix date (Section 6.4) was INSUFFICIENT with open-model kinds and passed with GPT kinds (38/51 vs 3/30), but it protects the proprietary coders only if their unrecorded cut-offs precede the fixes. The memorisation probes, which test the open models only, found no verbatim recall. Identifier obfuscation is not planned.
 
 ### 9.3 External validity
 
@@ -536,7 +537,7 @@ When a REST API and its contract disagree, the side developers repair is strongl
 
 Kind does not beat a forced-choice LLM as a triage rule, and it adds no measurable information beyond that LLM's guess. It is best read as an interpretable account of what such a guess tracks, and as a check on automated triage. Testing and repair tools should treat contract repair as a first-class outcome and surface the evidence for the divergence kind.
 
-Two pre-registered studies are pending: a human validation of the kind codes ([[PENDING-HV]]), the decisive test of the construct, and a contamination study whose main control is a split by fix date ([[PENDING-CONTAM]]). Re-coding with 14B/8B open-weight models was inconclusive. The most valuable extensions are an end-to-end study from fuzzer reports on replayed parent versions, a mechanical operationalisation of kind, human open coding of the counter-examples, kind coding of the both-sided candidates, a TypeScript and Python replication, and a study of whether showing the kind helps developers.
+A pre-registered human validation of the kind codes is pending ([[PENDING-HV]]); it is the decisive test of the construct. Re-coding with 14B/8B open-weight models was inconclusive, and memorisation probes found no recall of the fixes. The most valuable extensions are an end-to-end study from fuzzer reports on replayed parent versions, a mechanical operationalisation of kind, human open coding of the counter-examples, kind coding of the both-sided candidates, a TypeScript and Python replication, and a study of whether showing the kind helps developers.
 
 ---
 
@@ -626,7 +627,7 @@ Two pre-registered studies are pending: a human validation of the kind codes ([[
 | III | Contract-specificity exploration | X_specificity | S3–S5 | Appendix C | post hoc |
 | III | Human validation | HV | 120 + 10 calibration items | RQ2b | pre-registered, **pending** |
 | III | Open-weight replication | OM (deviations D1: 14B/8B models; D5: H-OM-2 addendum) | 222 items | RQ2b | pre-registered |
-| III | Contamination: memorisation probes and post-release split | CONTAM | 222 items (81 post-release) | RQ2b, contamination | pre-registered, **pending** |
+| III | Contamination: memorisation probes and post-release split | CONTAM | 222 items (81 post-release) | RQ2b, contamination | pre-registered |
 | III | Mixed-effects models | `glmm.R` (planned; degenerate), `glmm_blme.R` (penalised, fix level) | 219 items / 147 fixes (GPT kinds) | RQ1 | prepared before run; penalised model post hoc |
 
 **Table A2.** Pre-registered minimum sizes for the kind × direction tests.
@@ -643,6 +644,7 @@ Two pre-registered studies are pending: a human validation of the kind codes ([[
 | Cue-free re-description II (S3–S5) | 8 | PASS (S3, S4 alone: INSUFFICIENT) |
 | Human validation | 10 | [[PENDING-HV]] |
 | Open-weight replication | 10 | INSUFFICIENT (both pairs); H-OM-2 FAIL |
+| Contamination H-C4, post-release items | 10 | INSUFFICIENT (open-model kinds); PASS with GPT kinds (secondary) |
 
 **Table A3.** Pre-registered triage tests.
 
