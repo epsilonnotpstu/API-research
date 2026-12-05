@@ -230,3 +230,8 @@ Everything else is done, partly done for a stated reason, or left as a placehold
   - the contamination paragraph in §6.4 was tightened, with no number dropped;
   - one sentence each in §3.3 (Herzig) and §6.6 (kind vs LLM guess), and in the threats paragraph on LLM labels and the §8.3 counter-example paragraph.
   - Body 13,998 words, by the D31 method.
+- **D42 Independent review fixes (2026-12-05).** A fresh reviewer agent (it did not read the earlier reviews) found two mechanical errors:
+  - **§8.3 counter-examples by contract style.** The text gave the counts as 5 of 34 "with annotations". The `annotations` label was counted alone, without the `jvm_annotation` and `jvm_annotations` variants, which `describe_items.py` already merges, so the text now reads 7 of 41. The three groups now add up to 27 of 145, matching §6.5.
+  - **Table numbering.** Table 8 is now Table 7, because no Table 7 existed.
+  
+  Body 13,998 words by the D31 method.
